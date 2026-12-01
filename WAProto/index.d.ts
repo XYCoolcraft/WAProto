@@ -18487,6 +18487,7 @@ export namespace proto {
                 isLottie?: (boolean|null);
                 mimetype?: (string|null);
                 premium?: (number|null);
+                audio?: (proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null);
                 static create(properties: proto.Message.StickerPackMessage.Sticker.$Shape): proto.Message.StickerPackMessage.Sticker & proto.Message.StickerPackMessage.Sticker.$Shape;
                 static create(properties?: proto.Message.StickerPackMessage.Sticker.$Properties): proto.Message.StickerPackMessage.Sticker;
                 static encode(m: proto.Message.StickerPackMessage.Sticker.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -18506,9 +18507,41 @@ export namespace proto {
                     isLottie?: (boolean|null);
                     mimetype?: (string|null);
                     premium?: (number|null);
+                    audio?: (proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null);
                     $unknowns?: Uint8Array[];
                 }
                 type $Shape = proto.Message.StickerPackMessage.Sticker.$Properties;
+
+                interface IAudio extends proto.Message.StickerPackMessage.Sticker.Audio.$Properties {
+                }
+
+                class Audio {
+                    constructor(p?: proto.Message.StickerPackMessage.Sticker.Audio.$Properties);
+                    $unknowns?: Uint8Array[];
+                    fileName?: (string|null);
+                    fileSha256?: (Uint8Array|null);
+                    mimetype?: (string|null);
+                    waveform?: (Uint8Array|null);
+                    static create(properties: proto.Message.StickerPackMessage.Sticker.Audio.$Shape): proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                    static create(properties?: proto.Message.StickerPackMessage.Sticker.Audio.$Properties): proto.Message.StickerPackMessage.Sticker.Audio;
+                    static encode(m: proto.Message.StickerPackMessage.Sticker.Audio.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                    static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                    static fromObject(d: { [k: string]: any }): proto.Message.StickerPackMessage.Sticker.Audio;
+                    static toObject(m: proto.Message.StickerPackMessage.Sticker.Audio, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                    toJSON(): { [k: string]: any };
+                    static getTypeUrl(prefix?: string): string;
+                }
+
+                namespace Audio {
+                    interface $Properties {
+                        fileName?: (string|null);
+                        fileSha256?: (Uint8Array|null);
+                        mimetype?: (string|null);
+                        waveform?: (Uint8Array|null);
+                        $unknowns?: Uint8Array[];
+                    }
+                    type $Shape = proto.Message.StickerPackMessage.Sticker.Audio.$Properties;
+                }
             }
 
             enum StickerPackOrigin {

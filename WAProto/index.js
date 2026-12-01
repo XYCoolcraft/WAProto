@@ -117179,6 +117179,7 @@ export const proto = $root.proto = (() => {
                 Sticker.prototype.isLottie = null;
                 Sticker.prototype.mimetype = null;
                 Sticker.prototype.premium = null;
+                Sticker.prototype.audio = null;
 
                 let $oneOfFields;
 
@@ -117218,6 +117219,12 @@ export const proto = $root.proto = (() => {
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Sticker.prototype, "_audio", {
+                    get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
                 Sticker.create = function(properties) {
                     return new Sticker(properties);
                 };
@@ -117245,6 +117252,8 @@ export const proto = $root.proto = (() => {
                         w.uint32(50).string(m.mimetype);
                     if (m.premium != null && $Object.hasOwnProperty.call(m, "premium"))
                         w.uint32(56).int32(m.premium);
+                    if (m.audio != null && $Object.hasOwnProperty.call(m, "audio"))
+                        $root.proto.Message.StickerPackMessage.Sticker.Audio.encode(m.audio, w.uint32(66).fork(), q + 1).ldelim();
                     if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                         for (var i = 0; i < m.$unknowns.length; ++i)
                             w.raw(m.$unknowns[i]);
@@ -117328,6 +117337,13 @@ export const proto = $root.proto = (() => {
                                 m._premium = "premium";
                                 continue;
                             }
+                        case 8: {
+                                if (u !== 2)
+                                    break;
+                                m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.decode(r, r.size(), $undefined, q + 1, m.audio);
+                                m._audio = "audio";
+                                continue;
+                            }
                         }
                         r.skipType(u, q, t);
                         if (!r.discardUnknown) {
@@ -117381,6 +117397,11 @@ export const proto = $root.proto = (() => {
                     if (d.premium != null) {
                         m.premium = d.premium | 0;
                     }
+                    if (d.audio != null) {
+                        if (!$util.isObject(d.audio))
+                            throw $TypeError(".proto.Message.StickerPackMessage.Sticker.audio: object expected");
+                        m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.fromObject(d.audio, q + 1);
+                    }
                     return m;
                 };
 
@@ -117419,6 +117440,9 @@ export const proto = $root.proto = (() => {
                     if (m.premium != null && $Object.hasOwnProperty.call(m, "premium")) {
                         d.premium = m.premium;
                     }
+                    if (m.audio != null && $Object.hasOwnProperty.call(m, "audio")) {
+                        d.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.toObject(m.audio, o, q + 1);
+                    }
                     return d;
                 };
 
@@ -117431,6 +117455,210 @@ export const proto = $root.proto = (() => {
                         prefix = "type.googleapis.com";
                     return prefix + "/proto.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    const Audio = function (p) {
+                        if (p)
+                            for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                                if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                    this[ks[i]] = p[ks[i]];
+                    };
+
+                    Audio.prototype.fileName = null;
+                    Audio.prototype.fileSha256 = null;
+                    Audio.prototype.mimetype = null;
+                    Audio.prototype.waveform = null;
+
+                    let $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_fileName", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_fileSha256", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_mimetype", {
+                        get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_waveform", {
+                        get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    Audio.create = function(properties) {
+                        return new Audio(properties);
+                    };
+
+                    Audio.encode = function (m, w, q) {
+                        if (!w)
+                            w = $Writer.create();
+                        if (q === $undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        if (m.fileName != null && $Object.hasOwnProperty.call(m, "fileName"))
+                            w.uint32(10).string(m.fileName);
+                        if (m.fileSha256 != null && $Object.hasOwnProperty.call(m, "fileSha256"))
+                            w.uint32(18).bytes(m.fileSha256);
+                        if (m.mimetype != null && $Object.hasOwnProperty.call(m, "mimetype"))
+                            w.uint32(26).string(m.mimetype);
+                        if (m.waveform != null && $Object.hasOwnProperty.call(m, "waveform"))
+                            w.uint32(34).bytes(m.waveform);
+                        if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                            for (var i = 0; i < m.$unknowns.length; ++i)
+                                w.raw(m.$unknowns[i]);
+                        return w;
+                    };
+
+                    Audio.decode = function (r, l, z, q, g) {
+                        if (!(r instanceof $Reader))
+                            r = $Reader.create(r);
+                        if (q === $undefined)
+                            q = 0;
+                        if (q > $Reader.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var c, m;
+                        if (l === $undefined)
+                            c = r.len;
+                        else {
+                            c = r.pos + l;
+                            if (c > r.len)
+                                throw $RangeError("index out of range");
+                            l = r.len;
+                            r.len = c;
+                        }
+                        m = g || new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        while (r.pos < c) {
+                            var s = r.pos;
+                            var t = r.tag();
+                            if (t === z) {
+                                z = $undefined;
+                                break;
+                            }
+                            var u = t & 7;
+                            switch (t >>>= 3) {
+                            case 1: {
+                                    if (u !== 2)
+                                        break;
+                                    m.fileName = r.stringVerify();
+                                    m._fileName = "fileName";
+                                    continue;
+                                }
+                            case 2: {
+                                    if (u !== 2)
+                                        break;
+                                    m.fileSha256 = r.bytes();
+                                    m._fileSha256 = "fileSha256";
+                                    continue;
+                                }
+                            case 3: {
+                                    if (u !== 2)
+                                        break;
+                                    m.mimetype = r.stringVerify();
+                                    m._mimetype = "mimetype";
+                                    continue;
+                                }
+                            case 4: {
+                                    if (u !== 2)
+                                        break;
+                                    m.waveform = r.bytes();
+                                    m._waveform = "waveform";
+                                    continue;
+                                }
+                            }
+                            r.skipType(u, q, t);
+                            if (!r.discardUnknown) {
+                                $util.makeProp(m, "$unknowns", false);
+                                (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                            }
+                        }
+                        if (l !== $undefined) {
+                            if (r.pos !== c)
+                                throw $RangeError("index out of range");
+                            r.len = l;
+                        }
+                        if (z !== $undefined)
+                            throw $Error("missing end group");
+                        return m;
+                    };
+
+                    Audio.fromObject = function (d, q) {
+                        if (d instanceof $root.proto.Message.StickerPackMessage.Sticker.Audio)
+                            return d;
+                        if (!$util.isObject(d))
+                            throw $TypeError(".proto.Message.StickerPackMessage.Sticker.Audio: object expected");
+                        if (q === $undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var m = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        if (d.fileName != null) {
+                            m.fileName = $String(d.fileName);
+                        }
+                        if (d.fileSha256 != null) {
+                            if (typeof d.fileSha256 === "string")
+                                $util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
+                            else if (d.fileSha256.length >= 0)
+                                m.fileSha256 = d.fileSha256;
+                        }
+                        if (d.mimetype != null) {
+                            m.mimetype = $String(d.mimetype);
+                        }
+                        if (d.waveform != null) {
+                            if (typeof d.waveform === "string")
+                                $util.base64.decode(d.waveform, m.waveform = $util.newBuffer($util.base64.length(d.waveform)), 0);
+                            else if (d.waveform.length >= 0)
+                                m.waveform = d.waveform;
+                        }
+                        return m;
+                    };
+
+                    Audio.toObject = function (m, o, q) {
+                        if (!o)
+                            o = {};
+                        if (q === $undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var d = {};
+                        if (m.fileName != null && $Object.hasOwnProperty.call(m, "fileName")) {
+                            d.fileName = m.fileName;
+                        }
+                        if (m.fileSha256 != null && $Object.hasOwnProperty.call(m, "fileSha256")) {
+                            d.fileSha256 = o.bytes === $String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
+                        }
+                        if (m.mimetype != null && $Object.hasOwnProperty.call(m, "mimetype")) {
+                            d.mimetype = m.mimetype;
+                        }
+                        if (m.waveform != null && $Object.hasOwnProperty.call(m, "waveform")) {
+                            d.waveform = o.bytes === $String ? $util.base64.encode(m.waveform, 0, m.waveform.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.waveform) : m.waveform;
+                        }
+                        return d;
+                    };
+
+                    Audio.prototype.toJSON = function() {
+                        return Audio.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    Audio.getTypeUrl = function(prefix) {
+                        if (prefix === $undefined)
+                            prefix = "type.googleapis.com";
+                        return prefix + "/proto.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();

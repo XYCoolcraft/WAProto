@@ -31776,6 +31776,11 @@
                       "oneof": [
                         "premium"
                       ]
+                    },
+                    "_audio": {
+                      "oneof": [
+                        "audio"
+                      ]
                     }
                   },
                   "fields": {
@@ -31824,6 +31829,69 @@
                       "id": 7,
                       "options": {
                         "proto3_optional": true
+                      }
+                    },
+                    "audio": {
+                      "type": "Audio",
+                      "id": 8,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    }
+                  },
+                  "nested": {
+                    "Audio": {
+                      "oneofs": {
+                        "_fileName": {
+                          "oneof": [
+                            "fileName"
+                          ]
+                        },
+                        "_fileSha256": {
+                          "oneof": [
+                            "fileSha256"
+                          ]
+                        },
+                        "_mimetype": {
+                          "oneof": [
+                            "mimetype"
+                          ]
+                        },
+                        "_waveform": {
+                          "oneof": [
+                            "waveform"
+                          ]
+                        }
+                      },
+                      "fields": {
+                        "fileName": {
+                          "type": "string",
+                          "id": 1,
+                          "options": {
+                            "proto3_optional": true
+                          }
+                        },
+                        "fileSha256": {
+                          "type": "bytes",
+                          "id": 2,
+                          "options": {
+                            "proto3_optional": true
+                          }
+                        },
+                        "mimetype": {
+                          "type": "string",
+                          "id": 3,
+                          "options": {
+                            "proto3_optional": true
+                          }
+                        },
+                        "waveform": {
+                          "type": "bytes",
+                          "id": 4,
+                          "options": {
+                            "proto3_optional": true
+                          }
+                        }
                       }
                     }
                   }

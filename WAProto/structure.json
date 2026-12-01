@@ -1,7 +1,7 @@
 {
- "protoVersion": "2.3000.1056409569",
+ "protoVersion": "2.3000.1056643362",
  "counts": {
-  "messages": 821,
+  "messages": 822,
   "enums": 236
  },
  "fields": "[nomor, tipe, label]",
@@ -3592,7 +3592,14 @@
    "accessibilityLabel": [4, "string", "optional"],
    "isLottie": [5, "bool", "optional"],
    "mimetype": [6, "string", "optional"],
-   "premium": [7, "int32", "optional"]
+   "premium": [7, "int32", "optional"],
+   "audio": [8, "Audio", "optional"]
+  },
+  "Message.StickerPackMessage.Sticker.Audio": {
+   "fileName": [1, "string", "optional"],
+   "fileSha256": [2, "bytes", "optional"],
+   "mimetype": [3, "string", "optional"],
+   "waveform": [4, "bytes", "optional"]
   },
   "Message.StickerSyncRMRMessage": {
    "filehash": [1, "string", "repeated"],
