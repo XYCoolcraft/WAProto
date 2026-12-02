@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1056643362",
+ "protoVersion": "2.3000.1056795695",
  "counts": {
-  "messages": 822,
-  "enums": 236
+  "messages": 917,
+  "enums": 257
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -42,6 +42,27 @@
    "accountSignature": [2, "bytes", "optional"],
    "accountSignatureKey": [3, "bytes", "optional"]
   },
+  "AIAgentsChatRequest": {
+   "message": [1, "string", "optional"],
+   "conversationContext": [2, "PSIConversationContext", "optional"],
+   "toolResponse": [3, "PSIToolQueryData", "optional"],
+   "psiChatRequestMetadata": [4, "bytes", "optional"],
+   "previousTurnDestination": [5, "AIAgentsChatDestination", "optional"],
+   "enableSuggestedPrompts": [6, "bool", "optional"],
+   "configOverrides": [7, "AIConfigOverrides", "optional"]
+  },
+  "AIAgentsChatResponse": {
+   "response": [1, "string", "optional"],
+   "psiMetadata": [2, "PSIMetadata", "optional"],
+   "status": [3, "TEEResponseStatus", "optional"],
+   "psiChatResponseMetadata": [4, "bytes", "optional"],
+   "unifiedResponse": [5, "AIRichResponseUnifiedResponse", "optional"]
+  },
+  "AIConfigOverrides": {
+   "useCase": [1, "string", "optional"],
+   "callQp": [2, "bool", "optional"],
+   "enableWebSearch": [3, "bool", "optional"]
+  },
   "AIHomeState": {
    "lastFetchTime": [1, "int64", "optional"],
    "capabilityOptions": [2, "AIHomeOption", "repeated"],
@@ -69,6 +90,12 @@
   "AIMetadataOperation": {
    "hatchMetadataSync": [1, "HatchMetadataSync", "optional"],
    "bizAiMetadataSync": [2, "BizAIMetadataSync", "optional"]
+  },
+  "AIPersonaMetadata": {
+   "botFbid": [1, "string", "optional"],
+   "personaId": [2, "string", "optional"],
+   "displayName": [3, "string", "optional"],
+   "descriptionText": [4, "string", "optional"]
   },
   "AIProvenance": {
    "c2PaMetadata": [1, "Metadata", "optional"],
@@ -193,6 +220,19 @@
   "AISubscriptionUpsellMetadata": {
    "requestType": [1, "AISubscriptionRequestType", "optional"]
   },
+  "AISuggestedPromptsRequest": {
+   "conversations": [1, "ConversationContext", "repeated"],
+   "config_overrides": [2, "map<string, ConfigOverrideValue>", ""],
+   "quotedMessageId": [3, "string", "optional"],
+   "conversationHistory": [4, "ConversationContext", "optional"],
+   "additionalContext": [5, "TeeChatContext", "optional"],
+   "senderName": [6, "string", "optional"]
+  },
+  "AISuggestedPromptsResponse": {
+   "suggestedPrompts": [1, "SuggestedPrompt", "repeated"],
+   "additionalResponse": [2, "AIRichResponseUnifiedResponse", "optional"],
+   "config_overrides": [3, "map<string, ConfigOverrideValue>", ""]
+  },
   "AIThreadInfo": {
    "serverInfo": [1, "AIThreadServerInfo", "optional"],
    "clientInfo": [2, "AIThreadClientInfo", "optional"]
@@ -221,6 +261,16 @@
    "url": [1, "string", "optional"],
    "buttonTitle": [2, "string", "optional"]
   },
+  "ActionSuggestionsRequest": {
+   "messages": [1, "TEEMessage", "repeated"],
+   "actionsShown": [2, "ClientAction", "repeated"],
+   "viewerName": [3, "string", "optional"],
+   "currentTime": [4, "string", "optional"]
+  },
+  "ActionSuggestionsResponse": {
+   "status": [1, "TEEResponseStatus", "optional"],
+   "actions": [2, "ClientAction", "repeated"]
+  },
   "AddDeviceKeysOutput": {
    "devicePublicKey": [1, "bytes", "optional"],
    "epochAuthPublicKey": [2, "bytes", "optional"],
@@ -236,6 +286,38 @@
    "encryptedEpochKey": [3, "bytes", "optional"],
    "senderAuthPubKey": [4, "bytes", "optional"],
    "nextEpochId": [5, "uint64", "optional"]
+  },
+  "AggregationData": {
+   "key": [1, "bytes", "optional"],
+   "value": [2, "int32", "optional"]
+  },
+  "AggregationRequest": {
+   "aggregationData": [1, "AggregationData", "optional"]
+  },
+  "AletheiaRequest": {
+   "userRequests": [1, "AletheiaUserRequest", "repeated"],
+   "mockSoteriaLookup": [2, "bool", "optional"],
+   "loadTestQps": [3, "int32", "optional"],
+   "loadTestRunningPeriodInSec": [4, "int32", "optional"]
+  },
+  "AletheiaResponse": {
+   "results": [1, "ValidationResult", "repeated"]
+  },
+  "AletheiaResponse.ValidationResult": {
+   "requestId": [1, "string", "optional"],
+   "success": [2, "bool", "optional"],
+   "failureReason": [3, "string", "optional"],
+   "timestamp": [4, "uint64", "optional"],
+   "resultCode": [5, "ResultCode", "optional"]
+  },
+  "AletheiaUserRequest": {
+   "requestId": [1, "string", "optional"],
+   "userId": [2, "string", "optional"],
+   "cikPub": [3, "bytes", "optional"]
+  },
+  "AskMetaAIAction": {
+   "prompt": [1, "string", "optional"],
+   "title": [2, "string", "optional"]
   },
   "AutoDownloadSettings": {
    "downloadImages": [1, "bool", "optional"],
@@ -662,6 +744,28 @@
    "hideLockedChats": [1, "bool", "optional"],
    "secretCode": [2, "UserPassword", "optional"]
   },
+  "ChatMessage": {
+   "role": [1, "ChatRole", "optional"],
+   "content": [2, "string", "optional"]
+  },
+  "ChatParticipationRequest": {
+   "teeChatRequest": [1, "TeeChatRequest", "optional"],
+   "aiPersonaMetadata": [2, "AIPersonaMetadata", "optional"],
+   "chatJid": [3, "string", "optional"],
+   "senderJid": [4, "string", "optional"],
+   "messageSecret": [5, "bytes", "optional"],
+   "deviceIdentityToken": [6, "bytes", "optional"],
+   "senderDeviceId": [7, "uint32", "optional"],
+   "expiration": [8, "uint32", "optional"],
+   "disappearingMode": [9, "DisappearingMode", "optional"],
+   "threadKey": [10, "string", "optional"],
+   "aiThreadInfo": [11, "AIThreadInfo", "optional"],
+   "afterReadDuration": [12, "uint32", "optional"],
+   "responseStanzaIdOverride": [13, "string", "optional"],
+   "teeClientRoutingSecret": [14, "bytes", "optional"],
+   "meLocalizedString": [15, "string", "optional"],
+   "labyrinthContext": [16, "TEELabyrinthContext", "optional"]
+  },
   "ChatRowOpaqueData": {
    "draftMessage": [1, "DraftMessage", "optional"]
   },
@@ -692,11 +796,23 @@
    "icebreaker": [3, "string", "optional"],
    "phone": [4, "string", "optional"]
   },
+  "CheckIntegrityRequest": {
+   "messages": [1, "TEEMessage", "repeated"]
+  },
+  "CheckIntegrityResponse": {
+   "text": [1, "string", "optional"],
+   "status": [2, "TEEResponseStatus", "optional"]
+  },
   "Citation": {
    "title": [1, "string", "optional"],
    "subtitle": [2, "string", "optional"],
    "cmsId": [3, "string", "optional"],
    "imageUrl": [4, "string", "optional"]
+  },
+  "ClientAction": {
+   "askMetaAiAction": [1, "AskMetaAIAction", ""],
+   "createATaskAction": [2, "CreateATaskAction", ""],
+   "createAPollAction": [3, "CreateAPollAction", ""]
   },
   "ClientPairingProps": {
    "isChatDbLidMigrated": [1, "bool", "optional"],
@@ -877,6 +993,12 @@
   "Config": {
    "field": [1, "map<uint32, Field>", ""],
    "version": [2, "uint32", "optional"]
+  },
+  "ConfigOverrideValue": {
+   "longConfigValue": [1, "int64", ""],
+   "boolConfigValue": [2, "bool", ""],
+   "stringConfigValue": [3, "string", ""],
+   "bytesConfigValue": [4, "bytes", ""]
   },
   "ContextInfo": {
    "stanzaId": [1, "string", "optional"],
@@ -1146,10 +1268,27 @@
    "unreadReplyToMyMessageCount": [70, "uint32", "optional"],
    "draft": [71, "ConversationDraft", "optional"]
   },
+  "ConversationContext": {
+   "type": [1, "ConversationType", "optional"],
+   "conversationName": [2, "string", "optional"],
+   "messages": [3, "TEEMessage", "repeated"],
+   "isAgentConversation": [4, "bool", "optional"],
+   "chatJid": [5, "string", "optional"],
+   "chatInfo": [6, "TEEChatInfo", "optional"]
+  },
   "ConversationDraft": {
    "content": [1, "Message", "optional"],
    "editTimestampMs": [2, "int64", "optional"],
    "editorDeviceId": [3, "uint32", "optional"]
+  },
+  "CreateAPollAction": {
+   "title": [1, "string", "optional"],
+   "options": [2, "string", "repeated"]
+  },
+  "CreateATaskAction": {
+   "title": [1, "string", "optional"],
+   "datetime": [2, "string", "optional"],
+   "repeat": [3, "Repeat", "optional"]
   },
   "CreateBackupInput": {
    "recoveryCode": [1, "string", "optional"],
@@ -1487,6 +1626,10 @@
    "draft": [5, "Message", "optional"],
    "clearReason": [6, "ClearReason", "optional"]
   },
+  "DynamicArtifactDigest": {
+   "rawDigest": [1, "string", "optional"],
+   "namespace": [2, "string", "optional"]
+  },
   "EmbeddedContent": {
    "embeddedMessage": [1, "EmbeddedMessage", ""],
    "embeddedMusic": [2, "EmbeddedMusic", ""]
@@ -1620,6 +1763,10 @@
    "mailboxAuthPk": [5, "bytes", "optional"],
    "previousEpochHead": [6, "bytes", "optional"]
   },
+  "EpochRoot": {
+   "epochId": [1, "string", "optional"],
+   "rootKey": [2, "bytes", "optional"]
+  },
   "EpochSignatures": {
    "selfSignature": [1, "bytes", "optional"],
    "prevSignature": [2, "bytes", "optional"]
@@ -1715,6 +1862,29 @@
    "botJid": [2, "string", "optional"],
    "creatorName": [3, "string", "optional"]
   },
+  "GaiaRequest": {
+   "chatParticipationRequest": [1, "ChatParticipationRequest", "optional"],
+   "gaiaRequestV1": [2, "GaiaRequestV1", "optional"]
+  },
+  "GaiaRequestV1": {
+   "chatJid": [1, "string", "optional"],
+   "messages": [2, "WAMessage", "repeated"],
+   "conversation": [3, "WAConversation", "optional"],
+   "additionalConversations": [4, "WAConversation", "repeated"],
+   "deviceIdentityToken": [5, "bytes", "optional"],
+   "config_overrides": [6, "map<string, ConfigOverrideValue>", ""],
+   "aiPersonaMetadata": [7, "AIPersonaMetadata", "optional"],
+   "clientToolSpecs": [8, "TEEClientToolSpec", "repeated"],
+   "clientSkills": [9, "TEEClientSkill", "repeated"],
+   "clientToolResponses": [10, "TEEClientToolResponse", "repeated"],
+   "personalizationInfo": [11, "PersonalizationInfo", "optional"],
+   "labyrinthContext": [12, "TEELabyrinthContext", "optional"],
+   "responseStanzaIdOverride": [13, "string", "optional"],
+   "teeClientRoutingSecret": [14, "bytes", "optional"],
+   "meLocalizedString": [15, "string", "optional"],
+   "anchorMessageId": [16, "string", "optional"],
+   "messageSecret": [17, "bytes", "optional"]
+  },
   "GenerateMekInput": {
    "epochHeads": [1, "bytes", "repeated"]
   },
@@ -1726,6 +1896,12 @@
   },
   "GenerateMekRosterHashResult": {
    "rosterHash": [1, "bytes", "optional"]
+  },
+  "GenericRequest": {
+   "requestData": [1, "bytes", "optional"]
+  },
+  "GenericResponse": {
+   "responseData": [1, "string", "optional"]
   },
   "GlobalSettings": {
    "lightThemeWallpaper": [1, "WallpaperSettings", "optional"],
@@ -1800,6 +1976,38 @@
    "userJid": [1, "string", "optional"],
    "rank": [2, "Rank", "optional"],
    "memberLabel": [3, "MemberLabel", "optional"]
+  },
+  "GroupParticipationInferenceRequest": {
+   "message": [1, "TEEMessage", "optional"],
+   "conversationHistory": [2, "ConversationContext", "optional"],
+   "config_overrides": [3, "map<string, ConfigOverrideValue>", ""],
+   "aiPersonaMetadata": [4, "AIPersonaMetadata", "optional"],
+   "teeChatRequest": [5, "TeeChatRequest", "optional"]
+  },
+  "GroupParticipationInferenceResponse": {
+   "response": [1, "string", "optional"],
+   "unifiedResponse": [2, "AIRichResponseUnifiedResponse", "optional"],
+   "groupParticipationResponse": [3, "GroupParticipationResponse", "optional"],
+   "reaction": [4, "GroupParticipationReactionResponse", "repeated"],
+   "teeChatResponse": [5, "TeeChatResponse", "optional"]
+  },
+  "GroupParticipationReactionResponse": {
+   "reaction": [1, "string", "optional"],
+   "targetMessageId": [2, "string", "optional"]
+  },
+  "GroupParticipationRequest": {
+   "inferenceRequest": [1, "GroupParticipationInferenceRequest", "optional"],
+   "groupJid": [2, "string", "optional"],
+   "senderJid": [3, "string", "optional"],
+   "messageSecret": [4, "bytes", "optional"],
+   "deviceIdentityToken": [5, "bytes", "optional"],
+   "senderDeviceId": [6, "uint32", "optional"],
+   "expiration": [25, "uint32", "optional"],
+   "disappearingMode": [32, "DisappearingMode", "optional"]
+  },
+  "GroupParticipationResponse": {
+   "triggeredReason": [1, "GroupParticipationResponse.TriggeredReason", ""],
+   "notTriggeredReason": [2, "GroupParticipationResponse.NotTriggeredReason", ""]
   },
   "GroupRootKey": {
    "keyId": [1, "string", "optional"],
@@ -1909,6 +2117,11 @@
   "IdentityKeyPairStructure": {
    "publicKey": [1, "bytes", "optional"],
    "privateKey": [2, "bytes", "optional"]
+  },
+  "IdentityToken": {
+   "senderJid": [1, "string", "optional"],
+   "deviceIdentityToken": [2, "bytes", "optional"],
+   "senderDeviceId": [3, "uint32", "optional"]
   },
   "IdentityVerificationState": {
    "verified": [1, "bool", "optional"],
@@ -2176,6 +2389,9 @@
   "MediaData": {
    "localPath": [1, "string", "optional"]
   },
+  "MediaDigestsResponse": {
+   "messages": [1, "TEEMessage", "repeated"]
+  },
   "MediaDomainInfo": {
    "mediaKeyDomain": [1, "MediaKeyDomain", "optional"],
    "e2EeMediaKey": [2, "bytes", "optional"]
@@ -2373,7 +2589,8 @@
    "requestLocationUpdateMessage": [138, "RequestLocationUpdateMessage", "optional"],
    "vpcRequestMessage": [139, "VpcRequestMessage", "optional"],
    "instantVideoMessage": [140, "VideoMessage", "optional"],
-   "paymentDetailsMessage": [141, "PaymentDetailsMessage", "optional"]
+   "paymentDetailsMessage": [141, "PaymentDetailsMessage", "optional"],
+   "audioStickerPackMessage": [142, "FutureProofMessage", "optional"]
   },
   "Message.AlbumMessage": {
    "expectedImageCount": [2, "uint32", "optional"],
@@ -2423,7 +2640,8 @@
    "waveform": [19, "bytes", "optional"],
    "backgroundArgb": [20, "fixed32", "optional"],
    "viewOnce": [21, "bool", "optional"],
-   "accessibilityLabel": [22, "string", "optional"]
+   "accessibilityLabel": [22, "string", "optional"],
+   "caption": [24, "string", "optional"]
   },
   "Message.BCallMessage": {
    "sessionId": [1, "string", "optional"],
@@ -3318,7 +3536,8 @@
    "correctAnswer": [8, "Option", "optional"],
    "endTime": [9, "int64", "optional"],
    "hideParticipantName": [10, "bool", "optional"],
-   "allowAddOption": [11, "bool", "optional"]
+   "allowAddOption": [11, "bool", "optional"],
+   "shuffleOptions": [12, "bool", "optional"]
   },
   "Message.PollCreationMessage.Option": {
    "optionName": [1, "string", "optional"],
@@ -3478,7 +3697,8 @@
    "noteMessage": [2, "Message", "optional"],
    "requestMessageKey": [3, "MessageKey", "optional"],
    "background": [4, "PaymentBackground", "optional"],
-   "transactionData": [5, "string", "optional"]
+   "transactionData": [5, "string", "optional"],
+   "gift": [6, "PaymentGift", "optional"]
   },
   "Message.SenderKeyDistributionMessage": {
    "groupId": [1, "string", "optional"],
@@ -3972,7 +4192,8 @@
    "sharableEventInviteStatus": [65, "string", "optional"],
    "sharableEventInviteLocationName": [66, "string", "optional"],
    "sharableEventInviteCoverImageHandle": [67, "string", "optional"],
-   "sharableEventInviteLastUpdatedTsUsec": [68, "int64", "optional"]
+   "sharableEventInviteLastUpdatedTsUsec": [68, "int64", "optional"],
+   "reportingTokenContentInfo": [69, "ReportingTokenContentInfo", "optional"]
   },
   "MsgOpaqueData.EventLocation": {
    "degreesLatitude": [1, "double", "optional"],
@@ -4029,6 +4250,10 @@
   },
   "MsgOpaqueData.PollVotesSnapshot": {
    "pollVotes": [1, "MsgOpaqueData.PollVoteSnapshot", "repeated"]
+  },
+  "MsgOpaqueData.ReportingTokenContentInfo": {
+   "content": [1, "bytes", "optional"],
+   "version": [2, "uint32", "optional"]
   },
   "MsgRowOpaqueData": {
    "currentMsg": [1, "MsgOpaqueData", "optional"],
@@ -4094,6 +4319,48 @@
   "OrfThreadIdSuccess": {
    "orfThreadId": [1, "bytes", "optional"]
   },
+  "PSIConversation": {
+   "messages": [1, "TEEMessage", "repeated"],
+   "conversationName": [2, "string", "optional"],
+   "conversationType": [3, "PSIConversationType", "optional"]
+  },
+  "PSIConversationContext": {
+   "messages": [1, "ChatMessage", "repeated"]
+  },
+  "PSIMetadata": {
+   "toolRequest": [1, "PSIToolRequest", "optional"],
+   "nextTurnDestination": [2, "AIAgentsChatDestination", "optional"],
+   "skipReplayPrompt": [3, "bool", "optional"],
+   "suggestedPrompts": [4, "SuggestedPrompt", "repeated"]
+  },
+  "PSIToolQueryData": {
+   "conversations": [1, "PSIConversation", "repeated"]
+  },
+  "PSIToolQueryPlan": {
+   "conversations": [1, "string", "repeated"],
+   "timeStart": [2, "string", "optional"],
+   "timeEnd": [3, "string", "optional"],
+   "queries": [4, "string", "repeated"],
+   "maxRelevant": [5, "int32", "optional"],
+   "minRelevantPerQuery": [6, "int32", "optional"],
+   "maxRelevantPerQuery": [7, "int32", "optional"],
+   "distanceThreshold": [8, "double", "optional"],
+   "windowAbove": [9, "int32", "optional"],
+   "windowBelow": [10, "int32", "optional"],
+   "includeLastNMessages": [11, "int32", "optional"],
+   "maxTotal": [12, "int32", "optional"],
+   "queryScope": [13, "PSIToolQueryPlanScope", "optional"],
+   "unreadOnly": [14, "bool", "optional"],
+   "searchStrategy": [15, "PSIToolQueryPlanSearchStrategy", "optional"],
+   "rrfK": [16, "int32", "optional"],
+   "rrfListDepth": [17, "int32", "optional"],
+   "includeLastNScope": [18, "PSIToolQueryPlanLastNScope", "optional"],
+   "recencyTimeRankWeight": [22, "double", "optional"],
+   "recencyTimeRankPool": [23, "int32", "optional"]
+  },
+  "PSIToolRequest": {
+   "queryPlan": [1, "PSIToolQueryPlan", "repeated"]
+  },
   "PairingRequest": {
    "companionPublicKey": [1, "bytes", "optional"],
    "companionIdentityKey": [2, "bytes", "optional"],
@@ -4150,6 +4417,13 @@
    "fileEncSha256": [4, "bytes", "optional"],
    "directPath": [5, "string", "optional"]
   },
+  "PaymentGift": {
+   "version": [1, "uint32", "optional"],
+   "look": [2, "string", "optional"],
+   "design": [3, "uint32", "optional"],
+   "seed": [4, "int64", "optional"],
+   "occasion": [5, "Occasion", "optional"]
+  },
   "PaymentInfo": {
    "currencyDeprecated": [1, "Currency", "optional"],
    "amount1000": [2, "uint64", "optional"],
@@ -4164,6 +4438,10 @@
    "useNoviFiatFormat": [11, "bool", "optional"],
    "primaryAmount": [12, "Money", "optional"],
    "exchangeAmount": [13, "Money", "optional"]
+  },
+  "PersonalizationInfo": {
+   "identityToken": [1, "bytes", "optional"],
+   "useTomm": [2, "bool", "optional"]
   },
   "PhoneNumberToLIDMapping": {
    "pnJid": [1, "string", "optional"],
@@ -4583,6 +4861,18 @@
    "keyType": [2, "KeyType", "optional"],
    "displayName": [3, "string", "optional"]
   },
+  "StickerAudio": {
+   "url": [1, "string", "optional"],
+   "mimetype": [2, "string", "optional"],
+   "fileSha256": [3, "bytes", "optional"],
+   "fileLength": [4, "uint64", "optional"],
+   "seconds": [5, "uint32", "optional"],
+   "mediaKey": [7, "bytes", "optional"],
+   "fileEncSha256": [8, "bytes", "optional"],
+   "directPath": [9, "string", "optional"],
+   "mediaKeyTimestamp": [10, "int64", "optional"],
+   "waveform": [19, "bytes", "optional"]
+  },
   "StickerMetadata": {
    "url": [1, "string", "optional"],
    "fileSha256": [2, "bytes", "optional"],
@@ -4597,11 +4887,27 @@
    "lastStickerSentTs": [11, "int64", "optional"],
    "isLottie": [12, "bool", "optional"],
    "imageHash": [13, "string", "optional"],
-   "isAvatarSticker": [14, "bool", "optional"]
+   "isAvatarSticker": [14, "bool", "optional"],
+   "audio": [15, "StickerAudio", "optional"]
   },
   "SubProtocol": {
    "payload": [1, "bytes", "optional"],
    "version": [2, "int32", "optional"]
+  },
+  "SuggestedPrompt": {
+   "prompt": [1, "string", "optional"],
+   "category": [2, "SuggestedPromptAction", "optional"]
+  },
+  "SummaryRequest": {
+   "messages": [1, "TEEMessage", "repeated"],
+   "addAttribution": [2, "bool", "optional"],
+   "config_overrides": [3, "map<string, ConfigOverrideValue>", ""],
+   "conversations": [4, "ConversationContext", "repeated"]
+  },
+  "SummaryResponse": {
+   "text": [1, "string", "optional"],
+   "status": [2, "TEEResponseStatus", "optional"],
+   "unifiedResponse": [3, "AIRichResponseUnifiedResponse", "optional"]
   },
   "SyncActionData": {
    "index": [1, "bytes", "optional"],
@@ -5100,7 +5406,8 @@
    "deviceIdHint": [10, "uint32", "optional"],
    "isLottie": [11, "bool", "optional"],
    "imageHash": [12, "string", "optional"],
-   "isAvatarSticker": [13, "bool", "optional"]
+   "isAvatarSticker": [13, "bool", "optional"],
+   "audio": [14, "StickerAudio", "optional"]
   },
   "SyncActionValue.SubscriptionAction": {
    "isDeactivated": [1, "bool", "optional"],
@@ -5146,7 +5453,8 @@
    "definition": [1, "bytes", "optional"]
   },
   "SyncActionValue.UnarchiveChatsSetting": {
-   "unarchiveChats": [1, "bool", "optional"]
+   "unarchiveChats": [1, "bool", "optional"],
+   "unarchiveChannels": [2, "bool", "optional"]
   },
   "SyncActionValue.UserStatusMuteAction": {
    "muted": [1, "bool", "optional"]
@@ -5218,9 +5526,253 @@
   "SyncdVersion": {
    "version": [1, "uint64", "optional"]
   },
+  "TEEChatInfo": {
+   "description": [1, "string", "optional"],
+   "participants": [2, "TEEChatParticipantInfo", "repeated"],
+   "participantCount": [3, "uint32", "optional"]
+  },
+  "TEEChatParticipantInfo": {
+   "name": [1, "string", "optional"],
+   "userId": [2, "string", "optional"],
+   "isAdmin": [3, "bool", "optional"]
+  },
+  "TEEClientSkill": {
+   "name": [1, "string", "optional"],
+   "content": [2, "string", "optional"],
+   "version": [3, "string", "optional"]
+  },
+  "TEEClientToolResponse": {
+   "toolCallId": [1, "string", "optional"],
+   "toolName": [2, "string", "optional"],
+   "responseJson": [3, "string", "optional"],
+   "error": [4, "string", "optional"],
+   "errorMessage": [5, "string", "optional"],
+   "planStatuses": [6, "PlanStatus", "repeated"]
+  },
+  "TEEClientToolSpec": {
+   "name": [1, "string", "optional"],
+   "description": [2, "string", "optional"],
+   "argsSchemaJson": [3, "string", "optional"]
+  },
+  "TEEEncryptedMediaInfo": {
+   "type": [1, "TEEMessage.TEEMessageType", "optional"],
+   "mimetype": [2, "string", "optional"],
+   "fileSha256": [3, "bytes", "optional"],
+   "fileLength": [4, "uint64", "optional"],
+   "fileEncSha256": [5, "bytes", "optional"],
+   "directPath": [6, "string", "optional"],
+   "mediaKey": [7, "bytes", "optional"],
+   "mediaKeyTimestamp": [8, "int64", "optional"],
+   "mediaDigest": [9, "bytes", "optional"],
+   "fileName": [10, "string", "optional"]
+  },
+  "TEEFetchPrekeyBundleRequest": {
+   "identityToken": [1, "IdentityToken", "optional"],
+   "identifier": [2, "string", "optional"]
+  },
+  "TEEFetchPrekeyBundleResponse": {
+   "identityKey": [1, "bytes", "optional"],
+   "signedPrekeyPublic": [2, "bytes", "optional"],
+   "signedPrekeySignature": [3, "bytes", "optional"],
+   "signedPrekeyId": [4, "uint32", "optional"],
+   "registrationId": [5, "uint32", "optional"],
+   "deviceId": [6, "uint32", "optional"],
+   "identifier": [7, "string", "optional"],
+   "status": [8, "TEEResponseStatus", "optional"]
+  },
+  "TEELabyrinthContext": {
+   "labyrinthReadBundle": [1, "TEELabyrinthReadBundle", "optional"],
+   "labyrinthDeletedMessageIds": [2, "string", "repeated"]
+  },
+  "TEELabyrinthReadBundle": {
+   "graphqlAccessToken": [1, "bytes", "optional"],
+   "threadKeys": [2, "TEELabyrinthThreadKeys", "repeated"],
+   "backupDeviceId": [3, "uint64", "optional"],
+   "epochs": [4, "EpochRoot", "repeated"],
+   "orfClientKey": [5, "bytes", "optional"]
+  },
+  "TEELabyrinthThreadKeys": {
+   "chatJid": [1, "string", "optional"],
+   "orfThreadId": [2, "bytes", "optional"],
+   "message_keys": [3, "map<uint64, bytes>", ""],
+   "threadKey": [4, "string", "optional"]
+  },
+  "TEEMediaInfo": {
+   "mimetype": [1, "string", "optional"],
+   "data": [2, "bytes", "optional"],
+   "mediaDigest": [3, "bytes", "optional"],
+   "fileSha256": [4, "bytes", "optional"],
+   "directPath": [5, "string", "optional"],
+   "fileName": [6, "string", "optional"]
+  },
+  "TEEMessage": {
+   "type": [1, "TEEMessageType", "optional"],
+   "text": [2, "string", "optional"],
+   "senderName": [3, "string", "optional"],
+   "timestampSeconds": [4, "int64", "optional"],
+   "timezoneOffsetHour": [5, "int32", "optional"],
+   "distances": [6, "double", "repeated"],
+   "messageId": [7, "string", "optional"],
+   "expandedFromMessageIds": [8, "string", "repeated"],
+   "role": [9, "ChatRole", "optional"],
+   "messageAddOns": [10, "TEEMessageAddon", "repeated"],
+   "senderJid": [11, "string", "optional"],
+   "quotedMessageId": [12, "string", "optional"],
+   "isUnreadMessage": [13, "bool", "optional"],
+   "mediaInfo": [14, "TEEEncryptedMediaInfo", "repeated"],
+   "teeMediaInfo": [15, "TEEMediaInfo", "repeated"],
+   "toolCallInfo": [16, "TEEToolCallInfo", "repeated"],
+   "e2EMessage": [17, "bytes", "optional"],
+   "retrievalRank": [19, "int32", "optional"]
+  },
+  "TEEMessageAddon": {
+   "targetMessageId": [1, "string", "optional"],
+   "timestampMs": [2, "int64", "optional"],
+   "senderName": [3, "string", "optional"],
+   "reaction": [4, "TeeChatReaction", ""]
+  },
+  "TEEModelConfig": {
+   "promptId": [1, "int64", "optional"],
+   "modelId": [2, "int64", "optional"]
+  },
+  "TEEPrefixCacheContext": {
+   "cacheSalt": [1, "bytes", "optional"],
+   "routingKey": [2, "bytes", "optional"]
+  },
+  "TEERequest": {
+   "commonMetadata": [1, "TEERequestMetadata", "optional"],
+   "summaryRequest": [2, "SummaryRequest", ""],
+   "chatRequest": [3, "AIAgentsChatRequest", ""],
+   "wwaiRequest": [4, "WriteWithAIRequest", ""],
+   "testRequest": [5, "TestRequest", ""],
+   "voiceSessionRequest": [6, "VoiceSessionRequest", ""],
+   "actionSuggestionsRequest": [7, "ActionSuggestionsRequest", ""],
+   "checkIntegrityRequest": [8, "CheckIntegrityRequest", ""],
+   "teeLabRequest": [9, "TeeLabRequest", ""],
+   "teeChatRequest": [10, "TeeChatRequest", ""],
+   "suggestedPromptsRequest": [11, "AISuggestedPromptsRequest", ""],
+   "groupParticipationRequest": [12, "GroupParticipationRequest", ""],
+   "groupParticipationInferenceRequest": [13, "GroupParticipationInferenceRequest", ""],
+   "aletheiaRequest": [14, "AletheiaRequest", ""],
+   "chatParticipationRequest": [15, "ChatParticipationRequest", ""],
+   "attributionSummaryRequest": [16, "SummaryRequest", ""],
+   "gaiaRequest": [17, "GaiaRequest", ""],
+   "userDataAccessProvisioningRequest": [19, "UserDataAccessProvisioningRequest", ""]
+  },
+  "TEERequestKVStorageKeys": {
+   "miStoreEncKey": [1, "bytes", "optional"]
+  },
+  "TEERequestMetadata": {
+   "identifier": [1, "string", "optional"],
+   "locale": [2, "string", "optional"],
+   "serializedClientPolicy": [3, "bytes", "optional"],
+   "enableTransparencyReporting": [4, "bool", "optional"],
+   "timezoneOffsetHour": [5, "int32", "optional"],
+   "timestampSeconds": [6, "int32", "optional"],
+   "phoneNumberCountryCode": [7, "string", "optional"],
+   "clientSurface": [8, "TEEClientSurface", "optional"],
+   "requestFormatVersion": [9, "int32", "optional"],
+   "violationState": [10, "ViolationState", "optional"],
+   "ageStatus": [11, "AgeStatus", "optional"],
+   "userAccountCountryCode": [12, "string", "optional"],
+   "kvStorageKeys": [13, "TEERequestKVStorageKeys", "optional"],
+   "timezoneName": [19, "string", "optional"]
+  },
+  "TEEResponse": {
+   "commonMetadata": [1, "TEEResponseMetadata", "optional"],
+   "summaryResponse": [2, "SummaryResponse", ""],
+   "chatResponse": [3, "AIAgentsChatResponse", ""],
+   "wwaiResponse": [4, "WriteWithAIResponse", ""],
+   "testResponse": [5, "TestResponse", ""],
+   "voiceSessionResponse": [6, "VoiceSessionResponse", ""],
+   "actionSuggestionsResponse": [7, "ActionSuggestionsResponse", ""],
+   "checkIntegrityResponse": [8, "CheckIntegrityResponse", ""],
+   "teeLabResponse": [9, "TeeLabResponse", ""],
+   "teeChatResponse": [10, "TeeChatResponse", ""],
+   "suggestedPromptsResponse": [11, "AISuggestedPromptsResponse", ""],
+   "groupParticipationResponse": [12, "GroupParticipationResponse", ""],
+   "groupParticipationInferenceResponse": [13, "GroupParticipationInferenceResponse", ""],
+   "aletheiaResponse": [14, "AletheiaResponse", ""],
+   "mediaDigestsResponse": [15, "MediaDigestsResponse", "optional"],
+   "userDataAccessProvisioningResponse": [17, "UserDataAccessProvisioningResponse", ""]
+  },
+  "TEEResponseMetadata": {
+   "identifier": [1, "string", "optional"],
+   "attestationBundles": [2, "bytes", "repeated"],
+   "teeModelConfig": [3, "TEEModelConfig", "optional"],
+   "status": [4, "TEEResponseStatus", "optional"],
+   "dynamicArtifactDigests": [5, "DynamicArtifactDigest", "repeated"],
+   "violationSignal": [6, "ViolationSignal", "optional"],
+   "telemetry": [7, "TEETelemetry", "optional"],
+   "isLastChunk": [8, "bool", "optional"]
+  },
+  "TEERoutingRT2DispatchPayload": {
+   "teeIkId": [1, "string", "optional"],
+   "pkmsg": [2, "bytes", "optional"],
+   "messageId": [3, "string", "optional"],
+   "senderJid": [4, "string", "optional"],
+   "senderDeviceId": [5, "uint32", "optional"],
+   "chatJid": [6, "string", "optional"],
+   "botFbid": [7, "string", "optional"],
+   "encCount": [8, "int32", "optional"],
+   "threadKey": [9, "string", "optional"]
+  },
+  "TEETelemetry": {
+   "toolCalls": [1, "TEEToolCallInfo", "repeated"],
+   "extra_fields": [2, "map<string, string>", ""]
+  },
+  "TEEToolCallInfo": {
+   "name": [1, "string", "optional"],
+   "extra_fields": [2, "map<string, string>", ""]
+  },
   "TapLinkAction": {
    "title": [1, "string", "optional"],
    "tapUrl": [2, "string", "optional"]
+  },
+  "TeeChatContext": {
+   "conversationContext": [1, "ConversationContext", "repeated"],
+   "anchorMessageId": [2, "string", "optional"]
+  },
+  "TeeChatReaction": {
+   "reaction": [1, "string", "optional"],
+   "targetMessageId": [2, "string", "optional"]
+  },
+  "TeeChatRequest": {
+   "message": [1, "TEEMessage", "optional"],
+   "conversationHistory": [2, "ConversationContext", "optional"],
+   "additionalContext": [3, "TeeChatContext", "optional"],
+   "config_overrides": [4, "map<string, ConfigOverrideValue>", ""],
+   "aiPersonaMetadata": [5, "AIPersonaMetadata", "optional"],
+   "clientToolSpecs": [6, "TEEClientToolSpec", "repeated"],
+   "clientSkills": [7, "TEEClientSkill", "repeated"],
+   "clientToolResponses": [8, "TEEClientToolResponse", "repeated"],
+   "personalizationInfo": [9, "PersonalizationInfo", "optional"],
+   "prefixCacheContext": [18, "TEEPrefixCacheContext", "optional"]
+  },
+  "TeeChatResponse": {
+   "response": [1, "string", "optional"],
+   "unifiedResponse": [2, "AIRichResponseUnifiedResponse", "optional"],
+   "config_overrides": [3, "map<string, ConfigOverrideValue>", ""],
+   "clientToolRequest": [4, "TeeClientToolRequest", "optional"],
+   "messageId": [5, "string", "optional"],
+   "reaction": [6, "TeeChatReaction", "optional"],
+   "messageAddOns": [7, "TEEMessageAddon", "repeated"],
+   "toolCalls": [8, "TEEToolCallInfo", "repeated"],
+   "skillUpdates": [9, "TEEClientSkill", "repeated"],
+   "clientToolRequests": [10, "TeeClientToolRequest", "repeated"]
+  },
+  "TeeClientToolRequest": {
+   "psiRequest": [1, "PSIToolRequest", "optional"],
+   "toolName": [2, "string", "optional"],
+   "toolCallId": [3, "string", "optional"],
+   "argumentsJson": [4, "string", "optional"]
+  },
+  "TeeLabRequest": {
+   "genericRequest": [1, "GenericRequest", ""],
+   "aggregationRequest": [2, "AggregationRequest", ""]
+  },
+  "TeeLabResponse": {
+   "genericResponse": [1, "GenericResponse", ""]
   },
   "TemplateButton": {
    "quickReplyButton": [1, "TemplateButton.QuickReplyButton", ""],
@@ -5239,6 +5791,15 @@
   "TemplateButton.URLButton": {
    "displayText": [1, "Message.HighlyStructuredMessage", "optional"],
    "url": [2, "Message.HighlyStructuredMessage", "optional"]
+  },
+  "TestRequest": {
+   "message": [1, "string", "optional"],
+   "maxTokens": [2, "int32", "optional"],
+   "config_overrides": [3, "map<string, ConfigOverrideValue>", ""]
+  },
+  "TestResponse": {
+   "response": [1, "string", "optional"],
+   "status": [2, "TEEResponseStatus", "optional"]
   },
   "ThreadID": {
    "threadType": [1, "ThreadType", "optional"],
@@ -5261,6 +5822,14 @@
    "unconsentedUsersUrl": [2, "string", "optional"],
    "consentedUsersUrl": [3, "string", "optional"],
    "cardIndex": [4, "uint32", "optional"]
+  },
+  "UserDataAccessProvisioningRequest": {
+   "userJid": [1, "string", "optional"],
+   "labyrinthReadBundle": [2, "TEELabyrinthReadBundle", "optional"],
+   "userRootKey": [3, "bytes", "optional"]
+  },
+  "UserDataAccessProvisioningResponse": {
+   "status": [1, "Status", "optional"]
   },
   "UserPassword": {
    "encoding": [1, "Encoding", "optional"],
@@ -5296,6 +5865,16 @@
    "localizedNames": [8, "LocalizedName", "repeated"],
    "issueTime": [10, "uint64", "optional"]
   },
+  "ViolationRecord": {
+   "violationTsMs": [1, "int64", "optional"],
+   "status": [2, "ViolationStatus", "optional"]
+  },
+  "ViolationSignal": {
+   "status": [1, "ViolationStatus", "optional"]
+  },
+  "ViolationState": {
+   "violations": [1, "ViolationRecord", "repeated"]
+  },
   "VirtualDeviceOutput": {
    "vdId": [1, "bytes", "optional"],
    "vdPublicKey": [2, "bytes", "optional"],
@@ -5304,6 +5883,38 @@
    "ocmfRotationToken": [5, "bytes", "optional"],
    "deviceEpochHmac": [6, "bytes", "optional"],
    "encryptedSecretValues": [7, "EncryptedSecretValuesOutput", "optional"]
+  },
+  "VoiceSessionRequest": {
+   "requestBytes": [1, "bytes", "optional"]
+  },
+  "VoiceSessionResponse": {
+   "responseBytes": [1, "bytes", "optional"]
+  },
+  "WAConversation": {
+   "type": [1, "ConversationType", "optional"],
+   "conversationName": [2, "string", "optional"],
+   "isAgentConversation": [3, "bool", "optional"],
+   "chatJid": [4, "string", "optional"],
+   "chatInfo": [5, "TEEChatInfo", "optional"],
+   "messages": [6, "WAMessage", "repeated"]
+  },
+  "WAMessage": {
+   "webMessageInfo": [1, "bytes", "optional"],
+   "additionalInfo": [2, "WAMessageAdditionalInfo", "optional"]
+  },
+  "WAMessageAdditionalInfo": {
+   "messageId": [1, "string", "optional"],
+   "senderJid": [2, "string", "optional"],
+   "senderDeviceId": [3, "uint32", "optional"],
+   "timestampSeconds": [4, "int64", "optional"],
+   "isUnreadMessage": [5, "bool", "optional"],
+   "distances": [6, "double", "repeated"],
+   "expandedFromMessageIds": [7, "string", "repeated"],
+   "toolCallInfo": [8, "TEEToolCallInfo", "repeated"],
+   "mediaDigest": [9, "bytes", "optional"],
+   "role": [10, "ChatRole", "optional"],
+   "retrievalRank": [11, "int32", "optional"],
+   "mediaDigestSource": [12, "MediaDigestSource", "optional"]
   },
   "WallpaperSettings": {
    "filename": [1, "string", "optional"],
@@ -5454,6 +6065,18 @@
   },
   "WrapTransportSigningSecretKeyResult": {
    "prefixedKey": [1, "bytes", "optional"]
+  },
+  "WriteWithAIRequest": {
+   "text": [1, "string", "optional"],
+   "tone": [2, "string", "optional"],
+   "numSuggestions": [3, "int32", "optional"],
+   "quotedMessage": [4, "TEEMessage", "optional"],
+   "conversationContext": [5, "ConversationContext", "optional"],
+   "config_overrides": [6, "map<string, ConfigOverrideValue>", ""]
+  },
+  "WriteWithAIResponse": {
+   "suggestions": [1, "string", "repeated"],
+   "status": [2, "TEEResponseStatus", "optional"]
   }
  },
  "enums": {
@@ -5461,6 +6084,10 @@
    "E2EE": 0,
    "HOSTED": 1,
    "NON_E2EE": 2
+  },
+  "AIAgentsChatDestination": {
+   "OPEN": 0,
+   "TEE": 1
   },
   "AIHomeState.AIHomeOption.AIHomeActionType": {
    "PROMPT": 0,
@@ -5525,6 +6152,23 @@
    "UNSET": 0,
    "SHARED": 1,
    "HIDDEN": 2
+  },
+  "AgeStatus": {
+   "AGE_UNKNOWN": 0,
+   "AGE_OVER_18": 1,
+   "AGE_UNDER_18": 2
+  },
+  "AletheiaResponse.ValidationResult.ResultCode": {
+   "RESULT_CODE_UNSPECIFIED": 0,
+   "SUCCEEDED": 1,
+   "ROOT_HASH": 2,
+   "LOOKUP_PROOF": 3,
+   "CLIENT_IDENTITY": 4,
+   "KEY_MISMATCH": 5,
+   "SOTERIA_LOOKUP": 6,
+   "INVALID_REQUEST": 7,
+   "AUDITOR_SIGNATURE_MISSING": 8,
+   "AUDITOR_SIGNATURE_INVALID": 9
   },
   "BizAIMetadataSync.ServerEvent.ProtocolEvent": {
    "UNSPECIFIED": 0,
@@ -5896,6 +6540,10 @@
    "PRIVACY": 2,
    "LIGHTWEIGHT": 3
   },
+  "ChatRole": {
+   "USER": 0,
+   "ASSISTANT": 1
+  },
   "ChatRowOpaqueData.DraftMessage.CtwaContextData.ContextInfoExternalAdReplyInfoMediaType": {
    "NONE": 0,
    "IMAGE": 1,
@@ -6152,6 +6800,17 @@
    "APPEAL_APPROVED": 2,
    "APPEAL_REJECTED": 3
   },
+  "ConversationType": {
+   "CONVERSATION_TYPE_UNKNOWN": 0,
+   "CONVERSATION_TYPE_INDIVIDUAL": 1,
+   "CONVERSATION_TYPE_GROUP": 2,
+   "CONVERSATION_TYPE_OTHER": 3
+  },
+  "CreateATaskAction.Repeat": {
+   "NEVER": 0,
+   "DAILY": 1,
+   "WEEKLY": 2
+  },
   "DeviceCapabilities.AiThread.SupportLevel": {
    "NONE": 0,
    "INFRA": 1,
@@ -6382,6 +7041,22 @@
    "REGULAR": 0,
    "ADMIN": 1,
    "SUPERADMIN": 2
+  },
+  "GroupParticipationResponse.NotTriggeredReason": {
+   "NOT_TRIGGERED_REASON_UNKNOWN": 0,
+   "NOT_MENTIONED": 1,
+   "LISTENING_MODE_TIMEOUT": 2,
+   "NO_VALUE": 3,
+   "NOT_ENOUGH_CONTEXT": 4,
+   "NOT_AUTHORIZED": 5
+  },
+  "GroupParticipationResponse.TriggeredReason": {
+   "TRIGGERED_REASON_UNKNOWN": 0,
+   "EXPLICIT_MENTION": 1,
+   "IMPLICIT_MENTION": 2,
+   "LISTENING_MODE": 3,
+   "WELCOME_MESSAGE": 4,
+   "DIRECT_MESSAGE": 5
   },
   "HandshakeMessage.HandshakePqMode": {
    "HANDSHAKE_PQ_MODE_UNKNOWN": 0,
@@ -7011,6 +7686,24 @@
    "HYBRID_E2EE": 1,
    "NON_E2EE": 2
   },
+  "PSIConversation.PSIConversationType": {
+   "UNKNOWN": 0,
+   "INDIVIDUAL": 1,
+   "GROUP": 2,
+   "OTHER": 3
+  },
+  "PSIToolQueryPlan.PSIToolQueryPlanLastNScope": {
+   "EVERY_CONVERSATION": 0,
+   "CONVERSATIONS_WITH_HITS": 1
+  },
+  "PSIToolQueryPlan.PSIToolQueryPlanScope": {
+   "INDIVIDUAL_CHATS_ONLY": 0,
+   "INDIVIDUAL_AND_GROUP_CHATS": 1
+  },
+  "PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy": {
+   "SEMANTIC_ONLY": 0,
+   "HYBRID": 1
+  },
   "PastParticipant.LeaveReason": {
    "LEFT": 0,
    "REMOVED": 1
@@ -7032,6 +7725,12 @@
   "PaymentBackground.Type": {
    "UNKNOWN": 0,
    "DEFAULT": 1
+  },
+  "PaymentGift.Occasion": {
+   "UNKNOWN": 0,
+   "BIRTHDAY": 1,
+   "NEW_YEAR": 2,
+   "CHRISTMAS": 3
   },
   "PaymentInfo.Currency": {
    "UNKNOWN_CURRENCY": 0,
@@ -7181,6 +7880,12 @@
    "PHONE": 3,
    "EMAIL": 4,
    "EVP": 5
+  },
+  "SuggestedPromptAction": {
+   "SUGGESTED_PROMPT_ACTION_UNSPECIFIED": 0,
+   "SUGGESTED_PROMPT_ACTION_SUMMARY": 1,
+   "SUGGESTED_PROMPT_ACTION_WRITE": 2,
+   "SUGGESTED_PROMPT_ACTION_SEARCH": 3
   },
   "SyncActionValue.AvatarUpdatedAction.AvatarEventType": {
    "UPDATED": 0,
@@ -7378,10 +8083,68 @@
    "SET": 0,
    "REMOVE": 1
   },
+  "TEEClientSurface": {
+   "TEE_CLIENT_UNKNOWN": 0,
+   "TEE_CLIENT_WA": 1,
+   "TEE_CLIENT_MSGR": 2,
+   "TEE_CLIENT_IG": 3,
+   "TEE_CLIENT_FB": 4,
+   "TEE_CLIENT_SILVERSTONE": 5
+  },
+  "TEEClientToolResponse.PlanStatus": {
+   "UNSPECIFIED": 0,
+   "OK": 1,
+   "NOT_FOUND": 2,
+   "FAILED": 3,
+   "EXCLUDED": 4
+  },
+  "TEEMessage.TEEMessageType": {
+   "DEFAULT": 0,
+   "TEXT": 1,
+   "IMAGE": 2,
+   "VIDEO": 3,
+   "AUDIO": 4,
+   "CONTACT": 5,
+   "LOCATION": 6,
+   "LINK": 7,
+   "DOCUMENT": 8,
+   "GIF": 9,
+   "STICKER": 10,
+   "PAYMENT_REQUEST": 11,
+   "POLL": 12,
+   "EVENT": 13,
+   "MEDIA_ALBUM": 14,
+   "PRODUCT": 15,
+   "PTT": 16,
+   "REQUEST_WELCOME_MESSAGE": 17,
+   "REACTION": 18,
+   "KG_BUILD": 19
+  },
+  "TEEResponseStatus": {
+   "SUCCESS": 0,
+   "FAILED_LOW_CONFIDENCE": 1,
+   "FAILED_TOO_MANY_TOKENS": 2,
+   "IN_PROGRESS": 3,
+   "FAILED_VIOLATION": 4,
+   "FAILED_UNKNOWN": 5,
+   "SUCCESS_NO_RESPONSE": 6,
+   "SUCCESS_RATE_LIMITED": 7,
+   "FAILURE_NO_RESPONSE": 8,
+   "FAILED_CANNED_RESPONSE": 9,
+   "IN_PROGRESS_REASONING": 10,
+   "FAILURE_INCOMPLETE_RESPONSE": 11
+  },
   "ThreadID.ThreadType": {
    "UNKNOWN": 0,
    "VIEW_REPLIES": 1,
    "AI_THREAD": 2
+  },
+  "UserDataAccessProvisioningResponse.Status": {
+   "STATUS_UNKNOWN": 0,
+   "STORED": 1,
+   "INVALID": 2,
+   "AUTH_REQUIRED": 3,
+   "RETRY": 4
   },
   "UserPassword.Encoding": {
    "UTF8": 0,
@@ -7391,6 +8154,17 @@
    "NONE": 0,
    "PBKDF2_HMAC_SHA512": 1,
    "PBKDF2_HMAC_SHA384": 2
+  },
+  "ViolationStatus": {
+   "VIOLATION_STATUS_UNKNOWN": 0,
+   "NO_VIOLATION": 1,
+   "VIOLATION": 2,
+   "VIOLATION_CYS": 3
+  },
+  "WAMessageAdditionalInfo.MediaDigestSource": {
+   "MEDIA_DIGEST_SOURCE_UNSPECIFIED": 0,
+   "SERVER": 1,
+   "CLIENT_TRANSCRIPT": 2
   },
   "WebFeatures.Flag": {
    "NOT_STARTED": 0,
@@ -7685,7 +8459,8 @@
    "POLL_OPTIONS_REMOVED": 290,
    "POLL_ADDED_OPTION_REMOVED": 291,
    "POLL_OPTION_ADDED": 292,
-   "GROUP_CUSTOM_REACTIONS": 293
+   "GROUP_CUSTOM_REACTIONS": 293,
+   "SCHEDULED_MESSAGE_DELETED": 294
   }
  }
 }
