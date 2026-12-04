@@ -20346,6 +20346,7 @@ export namespace proto {
         sharableEventInviteCoverImageHandle?: (string|null);
         sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
         reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+        pollShuffleOptions?: (boolean|null);
         static create(properties: proto.MsgOpaqueData.$Shape): proto.MsgOpaqueData & proto.MsgOpaqueData.$Shape;
         static create(properties?: proto.MsgOpaqueData.$Properties): proto.MsgOpaqueData;
         static encode(m: proto.MsgOpaqueData.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -20422,6 +20423,7 @@ export namespace proto {
             sharableEventInviteCoverImageHandle?: (string|null);
             sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
             reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+            pollShuffleOptions?: (boolean|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.MsgOpaqueData.$Properties;
@@ -20603,6 +20605,7 @@ export namespace proto {
             addOptionMsgKey?: (string|null);
             localId?: (number|null);
             addOptionMsgT?: (number|null);
+            authoredIndex?: (number|null);
             static create(properties: proto.MsgOpaqueData.PollOption.$Shape): proto.MsgOpaqueData.PollOption & proto.MsgOpaqueData.PollOption.$Shape;
             static create(properties?: proto.MsgOpaqueData.PollOption.$Properties): proto.MsgOpaqueData.PollOption;
             static encode(m: proto.MsgOpaqueData.PollOption.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -20620,6 +20623,7 @@ export namespace proto {
                 addOptionMsgKey?: (string|null);
                 localId?: (number|null);
                 addOptionMsgT?: (number|null);
+                authoredIndex?: (number|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.MsgOpaqueData.PollOption.$Properties;

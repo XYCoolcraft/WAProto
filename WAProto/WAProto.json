@@ -35033,6 +35033,11 @@
               "oneof": [
                 "reportingTokenContentInfo"
               ]
+            },
+            "_pollShuffleOptions": {
+              "oneof": [
+                "pollShuffleOptions"
+              ]
             }
           },
           "fields": {
@@ -35478,6 +35483,13 @@
             "reportingTokenContentInfo": {
               "type": "ReportingTokenContentInfo",
               "id": 69,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pollShuffleOptions": {
+              "type": "bool",
+              "id": 70,
               "options": {
                 "proto3_optional": true
               }
@@ -35939,6 +35951,11 @@
                   "oneof": [
                     "addOptionMsgT"
                   ]
+                },
+                "_authoredIndex": {
+                  "oneof": [
+                    "authoredIndex"
+                  ]
                 }
               },
               "fields": {
@@ -35973,6 +35990,13 @@
                 "addOptionMsgT": {
                   "type": "uint32",
                   "id": 5,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "authoredIndex": {
+                  "type": "uint32",
+                  "id": 6,
                   "options": {
                     "proto3_optional": true
                   }

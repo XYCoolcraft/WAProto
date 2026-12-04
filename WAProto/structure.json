@@ -1,5 +1,5 @@
 {
- "protoVersion": "2.3000.1057332910",
+ "protoVersion": "2.3000.1057393032",
  "counts": {
   "messages": 935,
   "enums": 259
@@ -4238,7 +4238,8 @@
    "sharableEventInviteLocationName": [66, "string", "optional"],
    "sharableEventInviteCoverImageHandle": [67, "string", "optional"],
    "sharableEventInviteLastUpdatedTsUsec": [68, "int64", "optional"],
-   "reportingTokenContentInfo": [69, "ReportingTokenContentInfo", "optional"]
+   "reportingTokenContentInfo": [69, "ReportingTokenContentInfo", "optional"],
+   "pollShuffleOptions": [70, "bool", "optional"]
   },
   "MsgOpaqueData.EventLocation": {
    "degreesLatitude": [1, "double", "optional"],
@@ -4287,7 +4288,8 @@
    "hash": [2, "string", "optional"],
    "addOptionMsgKey": [3, "string", "optional"],
    "localId": [4, "uint32", "optional"],
-   "addOptionMsgT": [5, "uint32", "optional"]
+   "addOptionMsgT": [5, "uint32", "optional"],
+   "authoredIndex": [6, "uint32", "optional"]
   },
   "MsgOpaqueData.PollVoteSnapshot": {
    "option": [1, "MsgOpaqueData.PollOption", "optional"],

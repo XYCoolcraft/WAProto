@@ -2,6 +2,19 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057332910 → 2.3000.1057393032
+
+By: https://t.me/XYCoolcrafts
+
+### Field baru (2)
+
+- MsgOpaqueData.pollShuffleOptions = 70
+- MsgOpaqueData.PollOption.authoredIndex = 6
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057193885 → 2.3000.1057332910
 
 By: https://t.me/XYCoolcrafts
@@ -407,24 +420,3 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055398528 → 2.3000.1055479463
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (1)
-
-- Message.ProtocolMessage.MessageEditDisplayType
-
-### Field baru (5)
-
-- Message.InitialSecurityNotificationSettingSync.initialAppTheme = 2
-- Message.PollCreationMessage.Option.optionDatetime = 3
-- Message.ProtocolMessage.messageEditDisplayType = 42
-- SyncActionValue.ContactAction.nonE2EeType = 8
-- SyncActionValue.LidContactAction.nonE2EeType = 5
-
-### Nilai enum baru (2)
-
-- BotCapabilityMetadata.BotCapabilityType.AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91
-- WebMessageInfo.StubType.POLL_OPTION_ADDED = 292

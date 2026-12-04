@@ -128603,6 +128603,7 @@ export const proto = $root.proto = (() => {
         MsgOpaqueData.prototype.sharableEventInviteCoverImageHandle = null;
         MsgOpaqueData.prototype.sharableEventInviteLastUpdatedTsUsec = null;
         MsgOpaqueData.prototype.reportingTokenContentInfo = null;
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
 
         let $oneOfFields;
 
@@ -128984,6 +128985,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         MsgOpaqueData.create = function(properties) {
             return new MsgOpaqueData(properties);
         };
@@ -129125,6 +129132,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(544).int64(m.sharableEventInviteLastUpdatedTsUsec);
             if (m.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(m, "reportingTokenContentInfo"))
                 $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(m.reportingTokenContentInfo, w.uint32(554).fork(), q + 1).ldelim();
+            if (m.pollShuffleOptions != null && $Object.hasOwnProperty.call(m, "pollShuffleOptions"))
+                w.uint32(560).bool(m.pollShuffleOptions);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -129607,6 +129616,13 @@ export const proto = $root.proto = (() => {
                         m._reportingTokenContentInfo = "reportingTokenContentInfo";
                         continue;
                     }
+                case 70: {
+                        if (u !== 0)
+                            break;
+                        m.pollShuffleOptions = r.bool();
+                        m._pollShuffleOptions = "pollShuffleOptions";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -129943,6 +129959,9 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.MsgOpaqueData.reportingTokenContentInfo: object expected");
                 m.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.fromObject(d.reportingTokenContentInfo, q + 1);
             }
+            if (d.pollShuffleOptions != null) {
+                m.pollShuffleOptions = $Boolean(d.pollShuffleOptions);
+            }
             return m;
         };
 
@@ -130186,6 +130205,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(m, "reportingTokenContentInfo")) {
                 d.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.toObject(m.reportingTokenContentInfo, o, q + 1);
+            }
+            if (m.pollShuffleOptions != null && $Object.hasOwnProperty.call(m, "pollShuffleOptions")) {
+                d.pollShuffleOptions = m.pollShuffleOptions;
             }
             return d;
         };
@@ -131471,6 +131493,7 @@ export const proto = $root.proto = (() => {
             PollOption.prototype.addOptionMsgKey = null;
             PollOption.prototype.localId = null;
             PollOption.prototype.addOptionMsgT = null;
+            PollOption.prototype.authoredIndex = null;
 
             let $oneOfFields;
 
@@ -131504,6 +131527,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             PollOption.create = function(properties) {
                 return new PollOption(properties);
             };
@@ -131525,6 +131554,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(32).uint32(m.localId);
                 if (m.addOptionMsgT != null && $Object.hasOwnProperty.call(m, "addOptionMsgT"))
                     w.uint32(40).uint32(m.addOptionMsgT);
+                if (m.authoredIndex != null && $Object.hasOwnProperty.call(m, "authoredIndex"))
+                    w.uint32(48).uint32(m.authoredIndex);
                 if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                     for (var i = 0; i < m.$unknowns.length; ++i)
                         w.raw(m.$unknowns[i]);
@@ -131593,6 +131624,13 @@ export const proto = $root.proto = (() => {
                             m._addOptionMsgT = "addOptionMsgT";
                             continue;
                         }
+                    case 6: {
+                            if (u !== 0)
+                                break;
+                            m.authoredIndex = r.uint32();
+                            m._authoredIndex = "authoredIndex";
+                            continue;
+                        }
                     }
                     r.skipType(u, q, t);
                     if (!r.discardUnknown) {
@@ -131635,6 +131673,9 @@ export const proto = $root.proto = (() => {
                 if (d.addOptionMsgT != null) {
                     m.addOptionMsgT = d.addOptionMsgT >>> 0;
                 }
+                if (d.authoredIndex != null) {
+                    m.authoredIndex = d.authoredIndex >>> 0;
+                }
                 return m;
             };
 
@@ -131660,6 +131701,9 @@ export const proto = $root.proto = (() => {
                 }
                 if (m.addOptionMsgT != null && $Object.hasOwnProperty.call(m, "addOptionMsgT")) {
                     d.addOptionMsgT = m.addOptionMsgT;
+                }
+                if (m.authoredIndex != null && $Object.hasOwnProperty.call(m, "authoredIndex")) {
+                    d.authoredIndex = m.authoredIndex;
                 }
                 return d;
             };
