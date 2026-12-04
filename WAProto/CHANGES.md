@@ -2,6 +2,16 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057193885 → 2.3000.1057332910
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1056942037 → 2.3000.1057193885
 
 By: https://t.me/XYCoolcrafts
@@ -418,9 +428,3 @@ By: https://t.me/XYCoolcrafts
 
 - BotCapabilityMetadata.BotCapabilityType.AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91
 - WebMessageInfo.StubType.POLL_OPTION_ADDED = 292
-
-## 2.3000.1055337841 → 2.3000.1055398528
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
