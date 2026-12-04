@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1056942037",
+ "protoVersion": "2.3000.1057193885",
  "counts": {
-  "messages": 917,
-  "enums": 257
+  "messages": 935,
+  "enums": 259
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -314,6 +314,23 @@
    "requestId": [1, "string", "optional"],
    "userId": [2, "string", "optional"],
    "cikPub": [3, "bytes", "optional"]
+  },
+  "AmdSevSnpPolicy": {
+   "vmpl": [1, "uint32", "optional"],
+   "guestPolicy": [2, "GuestPolicy", "optional"],
+   "minimum_tcb_policies": [3, "map<string, MinimumTcbPolicy>", ""],
+   "platformPolicy": [4, "PlatformPolicy", "optional"]
+  },
+  "AppraisalPolicy": {
+   "tcbs": [1, "TeePlatformTcb", "repeated"],
+   "artifact_policies": [2, "map<string, ArtifactPolicy>", ""],
+   "allowUnknownArtifacts": [3, "bool", "optional"]
+  },
+  "ArtifactPolicy": {
+   "namespaces": [1, "string", "repeated"],
+   "validityTimeS": [2, "uint64", "optional"],
+   "isOptional": [3, "bool", "optional"],
+   "validatorCtx": [4, "bytes", "optional"]
   },
   "AskMetaAIAction": {
    "prompt": [1, "string", "optional"],
@@ -1164,7 +1181,8 @@
    "cannotBeRanked": [2, "bool", "optional"],
    "canRequestFeedback": [3, "bool", "optional"],
    "canBeReshared": [4, "bool", "optional"],
-   "canReceiveMultiReact": [5, "bool", "optional"]
+   "canReceiveMultiReact": [5, "bool", "optional"],
+   "canReceivePersonalizedQuickReplyEmojis": [6, "bool", "optional"]
   },
   "ContextInfo.ForwardedNewsletterMessageInfo": {
    "newsletterJid": [1, "string", "optional"],
@@ -2026,6 +2044,12 @@
    "expiryTimestampMs": [3, "int64", "optional"],
    "createdTimestampMs": [4, "int64", "optional"]
   },
+  "GuestPolicy": {
+   "debugAllowed": [1, "bool", "optional"],
+   "smtAllowed": [2, "bool", "optional"],
+   "migrateMaAllowed": [3, "bool", "optional"],
+   "pageSwapDisable": [4, "bool", "optional"]
+  },
   "HandshakeMessage": {
    "clientHello": [2, "ClientHello", "optional"],
    "serverHello": [3, "ServerHello", "optional"],
@@ -2088,7 +2112,8 @@
    "omittedConversations": [23, "RecoverableHistoryConversation", "repeated"],
    "omittedConversationsProvided": [24, "bool", "optional"],
    "omittedConversationMetadata": [25, "OmittedConversationMetadata", "optional"],
-   "omittedConversationMetadataSnapshotId": [26, "string", "optional"]
+   "omittedConversationMetadataSnapshotId": [26, "string", "optional"],
+   "spieKey": [27, "bytes", "optional"]
   },
   "HistorySyncMsg": {
    "message": [1, "WebMessageInfo", "optional"],
@@ -2177,7 +2202,8 @@
    "embeddedAction": [6, "bool", ""],
    "tapAction": [7, "TapLinkAction", ""],
    "statusLinkType": [8, "StatusLinkType", "optional"],
-   "pixKey": [9, "StatusPixKey", ""]
+   "pixKey": [9, "StatusPixKey", ""],
+   "sticker": [10, "Message.StickerMessage", ""]
   },
   "InteractiveMessageAdditionalMetadata": {
    "isGalaxyFlowCompleted": [1, "bool", "optional"]
@@ -2229,6 +2255,11 @@
    "trigger": [2, "TriggerType", "optional"],
    "limitSharingSettingTimestamp": [3, "int64", "optional"],
    "initiatedByMe": [4, "bool", "optional"]
+  },
+  "LocalServiceStream": {
+   "streamId": [1, "string", "optional"],
+   "payloadEgress": [2, "bytes", "optional"],
+   "payloadIngress": [3, "bytes", "optional"]
   },
   "LocalizedName": {
    "lg": [1, "string", "optional"],
@@ -3981,6 +4012,20 @@
    "encPk": [5, "bytes", "optional"],
    "authPk": [6, "bytes", "optional"]
   },
+  "MetadataSnapshotRequest": {
+   "historySync": [1, "bytes", "optional"],
+   "userJid": [2, "string", "optional"]
+  },
+  "MetadataSnapshotResponse": {
+   "status": [1, "Status", "optional"]
+  },
+  "MinimumTcbPolicy": {
+   "minimumBootLoader": [1, "uint32", "optional"],
+   "minimumTee": [2, "uint32", "optional"],
+   "minimumSnp": [3, "uint32", "optional"],
+   "minimumMicrocode": [4, "uint32", "optional"],
+   "minimumFmc": [5, "uint32", "optional"]
+  },
   "MinosClientConfig": {
    "preferredMessageEncryptionVersion": [1, "int32", "optional"],
    "preferredMekEncryptionVersion": [2, "int32", "optional"]
@@ -4259,6 +4304,13 @@
    "currentMsg": [1, "MsgOpaqueData", "optional"],
    "quotedMsg": [2, "MsgOpaqueData", "optional"]
   },
+  "NodeIdentity": {
+   "nodeIdentityType": [1, "NodeIdentityType", "optional"],
+   "nodeIdentity": [2, "bytes", "optional"]
+  },
+  "NodeToken": {
+   "nodeToken": [1, "bytes", "optional"]
+  },
   "NoiseCertificate": {
    "details": [1, "bytes", "optional"],
    "signature": [2, "bytes", "optional"]
@@ -4459,11 +4511,22 @@
    "serverTimestampMs": [4, "int64", "optional"],
    "messageAddOnContextInfo": [5, "MessageAddOnContextInfo", "optional"]
   },
+  "PlatformPolicy": {
+   "aliasCheckComplete": [1, "bool", "optional"]
+  },
   "Point": {
    "xDeprecated": [1, "int32", "optional"],
    "yDeprecated": [2, "int32", "optional"],
    "x": [3, "double", "optional"],
    "y": [4, "double", "optional"]
+  },
+  "Policy": {
+   "sevSnpPolicy": [1, "AmdSevSnpPolicy", "optional"],
+   "transparencyPolicy": [2, "TransparencyPolicy", "optional"],
+   "currentTime": [4, "uint64", "optional"],
+   "trustedNodePolicy": [5, "TrustedNodePolicy", "optional"],
+   "requestTransparencyReport": [6, "bool", "optional"],
+   "requestTransparencyReportLocalServices": [7, "bool", "optional"]
   },
   "PollAdditionalMetadata": {
    "pollInvalidated": [1, "bool", "optional"],
@@ -4637,6 +4700,9 @@
   "ReportingTokenInfo": {
    "reportingTag": [1, "bytes", "optional"],
    "reportingTagTimestamp": [2, "uint64", "optional"]
+  },
+  "RevocationPolicy": {
+   "transparencyPolicy": [1, "TransparencyPolicy", "optional"]
   },
   "RotateEpochInput": {
    "currentEpochRootKey": [1, "bytes", "optional"],
@@ -4847,7 +4913,9 @@
   "StatusAttribution.StatusTemplate": {
    "templateId": [1, "string", "optional"],
    "templateName": [2, "string", "optional"],
-   "thumbnailUrl": [3, "string", "optional"]
+   "thumbnailUrl": [3, "string", "optional"],
+   "isAiGenerated": [4, "bool", "optional"],
+   "categoryId": [5, "string", "optional"]
   },
   "StatusMentionMessage": {
    "quotedStatus": [1, "Message", "optional"]
@@ -5657,7 +5725,8 @@
    "chatParticipationRequest": [15, "ChatParticipationRequest", ""],
    "attributionSummaryRequest": [16, "SummaryRequest", ""],
    "gaiaRequest": [17, "GaiaRequest", ""],
-   "userDataAccessProvisioningRequest": [19, "UserDataAccessProvisioningRequest", ""]
+   "userDataAccessProvisioningRequest": [19, "UserDataAccessProvisioningRequest", ""],
+   "metadataSnapshotRequest": [20, "MetadataSnapshotRequest", ""]
   },
   "TEERequestKVStorageKeys": {
    "miStoreEncKey": [1, "bytes", "optional"]
@@ -5694,7 +5763,8 @@
    "groupParticipationInferenceResponse": [13, "GroupParticipationInferenceResponse", ""],
    "aletheiaResponse": [14, "AletheiaResponse", ""],
    "mediaDigestsResponse": [15, "MediaDigestsResponse", "optional"],
-   "userDataAccessProvisioningResponse": [17, "UserDataAccessProvisioningResponse", ""]
+   "userDataAccessProvisioningResponse": [17, "UserDataAccessProvisioningResponse", ""],
+   "metadataSnapshotResponse": [18, "MetadataSnapshotResponse", ""]
   },
   "TEEResponseMetadata": {
    "identifier": [1, "string", "optional"],
@@ -5774,6 +5844,9 @@
   "TeeLabResponse": {
    "genericResponse": [1, "GenericResponse", ""]
   },
+  "TeePlatformTcb": {
+   "amdSevSnp": [1, "AmdSevSnpPolicy", ""]
+  },
   "TemplateButton": {
    "quickReplyButton": [1, "TemplateButton.QuickReplyButton", ""],
    "urlButton": [2, "TemplateButton.URLButton", ""],
@@ -5804,6 +5877,23 @@
   "ThreadID": {
    "threadType": [1, "ThreadType", "optional"],
    "threadKey": [2, "MessageKey", "optional"]
+  },
+  "TransparencyPolicy": {
+   "trustedKeys": [1, "bytes", "repeated"]
+  },
+  "TransparencyReport": {
+   "attestationBundles": [1, "bytes", "repeated"],
+   "localServiceStreams": [2, "LocalServiceStream", "repeated"]
+  },
+  "TrustedNode": {
+   "nodeServiceName": [1, "string", "optional"],
+   "nodeIdentity": [2, "NodeIdentity", "optional"],
+   "nodeToken": [3, "NodeToken", "optional"],
+   "trustedNodes": [4, "TrustedNode", "repeated"]
+  },
+  "TrustedNodePolicy": {
+   "requestName": [1, "string", "optional"],
+   "trustedNodes": [2, "TrustedNode", "repeated"]
   },
   "UnCountedAssociatedMessageList": {
    "messages": [1, "WebMessageInfo", "repeated"],
@@ -6761,7 +6851,8 @@
    "STREAMED_VIDEO_PARENT": 11,
    "STREAMED_VIDEO_CHILD": 12,
    "ORIGINAL_VIDEO_CHILD": 13,
-   "ORIGINAL_IMAGE_CHILD": 14
+   "ORIGINAL_IMAGE_CHILD": 14,
+   "STREAMED_HEVC_VIDEO_CHILD": 15
   },
   "ContextInfo.QuotedType": {
    "EXPLICIT": 0,
@@ -7461,7 +7552,8 @@
   },
   "Message.RequestWelcomeMessageMetadata.WelcomeTrigger": {
    "CHAT_OPEN": 0,
-   "COMPANION_PAIRING": 1
+   "COMPANION_PAIRING": 1,
+   "NON_META_AI_ACTIVATION": 2
   },
   "Message.ScheduledCallCreationMessage.CallType": {
    "UNKNOWN": 0,
@@ -7565,11 +7657,18 @@
    "AV1_VIDEO_DUAL_UPLOAD": 21,
    "STREAMED_HD_VIDEO_DUAL_UPLOAD": 22,
    "ORIGINAL_VIDEO_DUAL_UPLOAD": 23,
-   "ORIGINAL_IMAGE_DUAL_UPLOAD": 24
+   "ORIGINAL_IMAGE_DUAL_UPLOAD": 24,
+   "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25
   },
   "MessageContextInfo.MessageAddonExpiryType": {
    "STATIC": 1,
    "DEPENDENT_ON_PARENT": 2
+  },
+  "MetadataSnapshotResponse.Status": {
+   "STATUS_UNKNOWN": 0,
+   "STORED": 1,
+   "INVALID": 2,
+   "RETRY": 3
   },
   "MsgOpaqueData.PollContentType": {
    "UNKNOWN": 0,
@@ -7680,6 +7779,11 @@
    "SHARE_OWN_PN": 10001,
    "BUSINESS_BROADCAST_ACTION": 10002,
    "AI_THREAD_DELETE_ACTION": 10003
+  },
+  "NodeIdentityType": {
+   "NODE_IDENTITY_TYPE_UNKNOWN": 0,
+   "NODE_IDENTITY_TYPE_VCEK_HASH": 1,
+   "NODE_IDENTITY_TYPE_CHIP_ID": 2
   },
   "NonE2EEAttestation.AccountType": {
    "E2EE": 0,
@@ -7848,7 +7952,8 @@
    "UNKNOWN": 0,
    "RAY_BAN_META_GLASSES": 1,
    "OAKLEY_META_GLASSES": 2,
-   "HYPERNOVA_GLASSES": 3
+   "HYPERNOVA_GLASSES": 3,
+   "META_GLASSES": 4
   },
   "StatusAttribution.StatusReshare.Source": {
    "UNKNOWN": 0,

@@ -5649,6 +5649,7 @@ export namespace proto {
             canRequestFeedback?: (boolean|null);
             canBeReshared?: (boolean|null);
             canReceiveMultiReact?: (boolean|null);
+            canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
             static create(properties: proto.ContextInfo.FeatureEligibilities.$Shape): proto.ContextInfo.FeatureEligibilities & proto.ContextInfo.FeatureEligibilities.$Shape;
             static create(properties?: proto.ContextInfo.FeatureEligibilities.$Properties): proto.ContextInfo.FeatureEligibilities;
             static encode(m: proto.ContextInfo.FeatureEligibilities.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -5666,6 +5667,7 @@ export namespace proto {
                 canRequestFeedback?: (boolean|null);
                 canBeReshared?: (boolean|null);
                 canReceiveMultiReact?: (boolean|null);
+                canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.ContextInfo.FeatureEligibilities.$Properties;
@@ -5761,7 +5763,8 @@ export namespace proto {
             STREAMED_VIDEO_PARENT = 11,
             STREAMED_VIDEO_CHILD = 12,
             ORIGINAL_VIDEO_CHILD = 13,
-            ORIGINAL_IMAGE_CHILD = 14
+            ORIGINAL_IMAGE_CHILD = 14,
+            STREAMED_HEVC_VIDEO_CHILD = 15
         }
 
         interface IPartiallySelectedContent extends proto.ContextInfo.PartiallySelectedContent.$Properties {
@@ -9254,6 +9257,7 @@ export namespace proto {
         omittedConversationsProvided?: (boolean|null);
         omittedConversationMetadata?: (proto.OmittedConversationMetadata.$Properties|null);
         omittedConversationMetadataSnapshotId?: (string|null);
+        spieKey?: (Uint8Array|null);
         static create(properties: proto.HistorySync.$Shape): proto.HistorySync & proto.HistorySync.$Shape;
         static create(properties?: proto.HistorySync.$Properties): proto.HistorySync;
         static encode(m: proto.HistorySync.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9291,6 +9295,7 @@ export namespace proto {
             omittedConversationsProvided?: (boolean|null);
             omittedConversationMetadata?: (proto.OmittedConversationMetadata.$Properties|null);
             omittedConversationMetadataSnapshotId?: (string|null);
+            spieKey?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -9319,6 +9324,7 @@ export namespace proto {
           omittedConversationsProvided?: boolean|null;
           omittedConversationMetadata?: proto.OmittedConversationMetadata.$Shape|null;
           omittedConversationMetadataSnapshotId?: string|null;
+          spieKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -9753,7 +9759,8 @@ export namespace proto {
         embeddedAction?: (boolean|null);
         tapAction?: (proto.TapLinkAction.$Properties|null);
         pixKey?: (proto.StatusPixKey.$Properties|null);
-        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+        sticker?: (proto.Message.StickerMessage.$Properties|null);
+        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
         static create(properties: proto.InteractiveAnnotation.$Shape): proto.InteractiveAnnotation & proto.InteractiveAnnotation.$Shape;
         static create(properties?: proto.InteractiveAnnotation.$Properties): proto.InteractiveAnnotation;
         static encode(m: proto.InteractiveAnnotation.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9775,7 +9782,8 @@ export namespace proto {
             embeddedAction?: (boolean|null);
             tapAction?: (proto.TapLinkAction.$Properties|null);
             pixKey?: (proto.StatusPixKey.$Properties|null);
-            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+            sticker?: (proto.Message.StickerMessage.$Properties|null);
+            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -9788,9 +9796,10 @@ export namespace proto {
           embeddedAction?: boolean|null;
           tapAction?: proto.TapLinkAction.$Shape|null;
           pixKey?: proto.StatusPixKey.$Shape|null;
+          sticker?: proto.Message.StickerMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape })
+          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null; sticker?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape; sticker?: null }|{ action?: "sticker"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker: proto.Message.StickerMessage.$Shape })
         );
 
         enum StatusLinkType {
@@ -17736,7 +17745,8 @@ export namespace proto {
 
             enum WelcomeTrigger {
                 CHAT_OPEN = 0,
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -19220,7 +19230,8 @@ export namespace proto {
             AV1_VIDEO_DUAL_UPLOAD = 21,
             STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
-            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
         }
     }
 
@@ -23070,7 +23081,8 @@ export namespace proto {
                 UNKNOWN = 0,
                 RAY_BAN_META_GLASSES = 1,
                 OAKLEY_META_GLASSES = 2,
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+                META_GLASSES = 4
             }
         }
 
@@ -23166,6 +23178,8 @@ export namespace proto {
             templateId?: (string|null);
             templateName?: (string|null);
             thumbnailUrl?: (string|null);
+            isAiGenerated?: (boolean|null);
+            categoryId?: (string|null);
             static create(properties: proto.StatusAttribution.StatusTemplate.$Shape): proto.StatusAttribution.StatusTemplate & proto.StatusAttribution.StatusTemplate.$Shape;
             static create(properties?: proto.StatusAttribution.StatusTemplate.$Properties): proto.StatusAttribution.StatusTemplate;
             static encode(m: proto.StatusAttribution.StatusTemplate.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -23181,6 +23195,8 @@ export namespace proto {
                 templateId?: (string|null);
                 templateName?: (string|null);
                 thumbnailUrl?: (string|null);
+                isAiGenerated?: (boolean|null);
+                categoryId?: (string|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.StatusAttribution.StatusTemplate.$Properties;
@@ -33171,7 +33187,8 @@ export namespace proto {
         attributionSummaryRequest?: (proto.SummaryRequest.$Properties|null);
         gaiaRequest?: (proto.GaiaRequest.$Properties|null);
         userDataAccessProvisioningRequest?: (proto.UserDataAccessProvisioningRequest.$Properties|null);
-        request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest");
+        metadataSnapshotRequest?: (proto.MetadataSnapshotRequest.$Properties|null);
+        request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest"|"metadataSnapshotRequest");
         static create(properties: proto.TEERequest.$Shape): proto.TEERequest & proto.TEERequest.$Shape;
         static create(properties?: proto.TEERequest.$Properties): proto.TEERequest;
         static encode(m: proto.TEERequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33202,7 +33219,8 @@ export namespace proto {
             attributionSummaryRequest?: (proto.SummaryRequest.$Properties|null);
             gaiaRequest?: (proto.GaiaRequest.$Properties|null);
             userDataAccessProvisioningRequest?: (proto.UserDataAccessProvisioningRequest.$Properties|null);
-            request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest");
+            metadataSnapshotRequest?: (proto.MetadataSnapshotRequest.$Properties|null);
+            request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest"|"metadataSnapshotRequest");
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -33224,9 +33242,10 @@ export namespace proto {
           attributionSummaryRequest?: proto.SummaryRequest.$Shape|null;
           gaiaRequest?: proto.GaiaRequest.$Shape|null;
           userDataAccessProvisioningRequest?: proto.UserDataAccessProvisioningRequest.$Shape|null;
+          metadataSnapshotRequest?: proto.MetadataSnapshotRequest.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ request?: undefined; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "summaryRequest"; summaryRequest: proto.SummaryRequest.$Shape; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "chatRequest"; summaryRequest?: null; chatRequest: proto.AIAgentsChatRequest.$Shape; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "wwaiRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest: proto.WriteWithAIRequest.$Shape; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "testRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest: proto.TestRequest.$Shape; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "voiceSessionRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest: proto.VoiceSessionRequest.$Shape; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "actionSuggestionsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest: proto.ActionSuggestionsRequest.$Shape; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "checkIntegrityRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest: proto.CheckIntegrityRequest.$Shape; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "teeLabRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest: proto.TeeLabRequest.$Shape; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "teeChatRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest: proto.TeeChatRequest.$Shape; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "suggestedPromptsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest: proto.AISuggestedPromptsRequest.$Shape; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "groupParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest: proto.GroupParticipationRequest.$Shape; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "groupParticipationInferenceRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest: proto.GroupParticipationInferenceRequest.$Shape; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "aletheiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest: proto.AletheiaRequest.$Shape; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "chatParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest: proto.ChatParticipationRequest.$Shape; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "attributionSummaryRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest: proto.SummaryRequest.$Shape; gaiaRequest?: null; userDataAccessProvisioningRequest?: null }|{ request?: "gaiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest: proto.GaiaRequest.$Shape; userDataAccessProvisioningRequest?: null }|{ request?: "userDataAccessProvisioningRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest: proto.UserDataAccessProvisioningRequest.$Shape })
+          ({ request?: undefined; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "summaryRequest"; summaryRequest: proto.SummaryRequest.$Shape; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "chatRequest"; summaryRequest?: null; chatRequest: proto.AIAgentsChatRequest.$Shape; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "wwaiRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest: proto.WriteWithAIRequest.$Shape; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "testRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest: proto.TestRequest.$Shape; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "voiceSessionRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest: proto.VoiceSessionRequest.$Shape; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "actionSuggestionsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest: proto.ActionSuggestionsRequest.$Shape; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "checkIntegrityRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest: proto.CheckIntegrityRequest.$Shape; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "teeLabRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest: proto.TeeLabRequest.$Shape; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "teeChatRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest: proto.TeeChatRequest.$Shape; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "suggestedPromptsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest: proto.AISuggestedPromptsRequest.$Shape; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "groupParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest: proto.GroupParticipationRequest.$Shape; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "groupParticipationInferenceRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest: proto.GroupParticipationInferenceRequest.$Shape; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "aletheiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest: proto.AletheiaRequest.$Shape; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "chatParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest: proto.ChatParticipationRequest.$Shape; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "attributionSummaryRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest: proto.SummaryRequest.$Shape; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "gaiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest: proto.GaiaRequest.$Shape; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "userDataAccessProvisioningRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest: proto.UserDataAccessProvisioningRequest.$Shape; metadataSnapshotRequest?: null }|{ request?: "metadataSnapshotRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest: proto.MetadataSnapshotRequest.$Shape })
         );
     }
 
@@ -33328,7 +33347,8 @@ export namespace proto {
         groupParticipationInferenceResponse?: (proto.GroupParticipationInferenceResponse.$Properties|null);
         aletheiaResponse?: (proto.AletheiaResponse.$Properties|null);
         userDataAccessProvisioningResponse?: (proto.UserDataAccessProvisioningResponse.$Properties|null);
-        response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse");
+        metadataSnapshotResponse?: (proto.MetadataSnapshotResponse.$Properties|null);
+        response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse"|"metadataSnapshotResponse");
         static create(properties: proto.TEEResponse.$Shape): proto.TEEResponse & proto.TEEResponse.$Shape;
         static create(properties?: proto.TEEResponse.$Properties): proto.TEEResponse;
         static encode(m: proto.TEEResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33357,7 +33377,8 @@ export namespace proto {
             groupParticipationInferenceResponse?: (proto.GroupParticipationInferenceResponse.$Properties|null);
             aletheiaResponse?: (proto.AletheiaResponse.$Properties|null);
             userDataAccessProvisioningResponse?: (proto.UserDataAccessProvisioningResponse.$Properties|null);
-            response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse");
+            metadataSnapshotResponse?: (proto.MetadataSnapshotResponse.$Properties|null);
+            response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse"|"metadataSnapshotResponse");
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -33377,9 +33398,10 @@ export namespace proto {
           groupParticipationInferenceResponse?: proto.GroupParticipationInferenceResponse.$Shape|null;
           aletheiaResponse?: proto.AletheiaResponse.$Shape|null;
           userDataAccessProvisioningResponse?: proto.UserDataAccessProvisioningResponse.$Shape|null;
+          metadataSnapshotResponse?: proto.MetadataSnapshotResponse.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ response?: undefined; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "summaryResponse"; summaryResponse: proto.SummaryResponse.$Shape; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "chatResponse"; summaryResponse?: null; chatResponse: proto.AIAgentsChatResponse.$Shape; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "wwaiResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse: proto.WriteWithAIResponse.$Shape; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "testResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse: proto.TestResponse.$Shape; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "voiceSessionResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse: proto.VoiceSessionResponse.$Shape; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "actionSuggestionsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse: proto.ActionSuggestionsResponse.$Shape; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "checkIntegrityResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse: proto.CheckIntegrityResponse.$Shape; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "teeLabResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse: proto.TeeLabResponse.$Shape; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "teeChatResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse: proto.TeeChatResponse.$Shape; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "suggestedPromptsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse: proto.AISuggestedPromptsResponse.$Shape; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "groupParticipationResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse: proto.GroupParticipationResponse.$Shape; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "groupParticipationInferenceResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse: proto.GroupParticipationInferenceResponse.$Shape; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null }|{ response?: "aletheiaResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse: proto.AletheiaResponse.$Shape; userDataAccessProvisioningResponse?: null }|{ response?: "userDataAccessProvisioningResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse: proto.UserDataAccessProvisioningResponse.$Shape })
+          ({ response?: undefined; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "summaryResponse"; summaryResponse: proto.SummaryResponse.$Shape; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "chatResponse"; summaryResponse?: null; chatResponse: proto.AIAgentsChatResponse.$Shape; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "wwaiResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse: proto.WriteWithAIResponse.$Shape; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "testResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse: proto.TestResponse.$Shape; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "voiceSessionResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse: proto.VoiceSessionResponse.$Shape; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "actionSuggestionsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse: proto.ActionSuggestionsResponse.$Shape; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "checkIntegrityResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse: proto.CheckIntegrityResponse.$Shape; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "teeLabResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse: proto.TeeLabResponse.$Shape; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "teeChatResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse: proto.TeeChatResponse.$Shape; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "suggestedPromptsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse: proto.AISuggestedPromptsResponse.$Shape; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "groupParticipationResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse: proto.GroupParticipationResponse.$Shape; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "groupParticipationInferenceResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse: proto.GroupParticipationInferenceResponse.$Shape; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "aletheiaResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse: proto.AletheiaResponse.$Shape; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "userDataAccessProvisioningResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse: proto.UserDataAccessProvisioningResponse.$Shape; metadataSnapshotResponse?: null }|{ response?: "metadataSnapshotResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse: proto.MetadataSnapshotResponse.$Shape })
         );
     }
 
@@ -34238,5 +34260,538 @@ export namespace proto {
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.WriteWithAIResponse.$Properties;
+    }
+
+    interface IAmdSevSnpPolicy extends proto.AmdSevSnpPolicy.$Properties {
+    }
+
+    class AmdSevSnpPolicy {
+        constructor(p?: proto.AmdSevSnpPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        vmpl?: (number|null);
+        guestPolicy?: (proto.GuestPolicy.$Properties|null);
+        minimumTcbPolicies: { [k: string]: proto.MinimumTcbPolicy.$Properties };
+        platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+        static create(properties: proto.AmdSevSnpPolicy.$Shape): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+        static create(properties?: proto.AmdSevSnpPolicy.$Properties): proto.AmdSevSnpPolicy;
+        static encode(m: proto.AmdSevSnpPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.AmdSevSnpPolicy;
+        static toObject(m: proto.AmdSevSnpPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AmdSevSnpPolicy {
+        interface $Properties {
+            vmpl?: (number|null);
+            guestPolicy?: (proto.GuestPolicy.$Properties|null);
+            minimumTcbPolicies?: ({ [k: string]: proto.MinimumTcbPolicy.$Properties }|null);
+            platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.AmdSevSnpPolicy.$Properties;
+    }
+
+    interface IAppraisalPolicy extends proto.AppraisalPolicy.$Properties {
+    }
+
+    class AppraisalPolicy {
+        constructor(p?: proto.AppraisalPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        tcbs: proto.TeePlatformTcb.$Properties[];
+        artifactPolicies: { [k: string]: proto.ArtifactPolicy.$Properties };
+        allowUnknownArtifacts?: (boolean|null);
+        static create(properties: proto.AppraisalPolicy.$Shape): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+        static create(properties?: proto.AppraisalPolicy.$Properties): proto.AppraisalPolicy;
+        static encode(m: proto.AppraisalPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.AppraisalPolicy;
+        static toObject(m: proto.AppraisalPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AppraisalPolicy {
+        interface $Properties {
+            tcbs?: (proto.TeePlatformTcb.$Properties[]|null);
+            artifactPolicies?: ({ [k: string]: proto.ArtifactPolicy.$Properties }|null);
+            allowUnknownArtifacts?: (boolean|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = {
+          tcbs?: proto.TeePlatformTcb.$Shape[]|null;
+          artifactPolicies?: { [k: string]: proto.ArtifactPolicy.$Shape }|null;
+          allowUnknownArtifacts?: boolean|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    interface IArtifactPolicy extends proto.ArtifactPolicy.$Properties {
+    }
+
+    class ArtifactPolicy {
+        constructor(p?: proto.ArtifactPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        namespaces: string[];
+        validityTimeS?: (number|Long|null);
+        isOptional?: (boolean|null);
+        validatorCtx?: (Uint8Array|null);
+        static create(properties: proto.ArtifactPolicy.$Shape): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+        static create(properties?: proto.ArtifactPolicy.$Properties): proto.ArtifactPolicy;
+        static encode(m: proto.ArtifactPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.ArtifactPolicy;
+        static toObject(m: proto.ArtifactPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ArtifactPolicy {
+        interface $Properties {
+            namespaces?: (string[]|null);
+            validityTimeS?: (number|Long|null);
+            isOptional?: (boolean|null);
+            validatorCtx?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.ArtifactPolicy.$Properties;
+    }
+
+    interface IGuestPolicy extends proto.GuestPolicy.$Properties {
+    }
+
+    class GuestPolicy {
+        constructor(p?: proto.GuestPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        debugAllowed?: (boolean|null);
+        smtAllowed?: (boolean|null);
+        migrateMaAllowed?: (boolean|null);
+        pageSwapDisable?: (boolean|null);
+        static create(properties: proto.GuestPolicy.$Shape): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+        static create(properties?: proto.GuestPolicy.$Properties): proto.GuestPolicy;
+        static encode(m: proto.GuestPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.GuestPolicy;
+        static toObject(m: proto.GuestPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GuestPolicy {
+        interface $Properties {
+            debugAllowed?: (boolean|null);
+            smtAllowed?: (boolean|null);
+            migrateMaAllowed?: (boolean|null);
+            pageSwapDisable?: (boolean|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.GuestPolicy.$Properties;
+    }
+
+    interface ILocalServiceStream extends proto.LocalServiceStream.$Properties {
+    }
+
+    class LocalServiceStream {
+        constructor(p?: proto.LocalServiceStream.$Properties);
+        $unknowns?: Uint8Array[];
+        streamId?: (string|null);
+        payloadEgress?: (Uint8Array|null);
+        payloadIngress?: (Uint8Array|null);
+        static create(properties: proto.LocalServiceStream.$Shape): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+        static create(properties?: proto.LocalServiceStream.$Properties): proto.LocalServiceStream;
+        static encode(m: proto.LocalServiceStream.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.LocalServiceStream;
+        static toObject(m: proto.LocalServiceStream, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace LocalServiceStream {
+        interface $Properties {
+            streamId?: (string|null);
+            payloadEgress?: (Uint8Array|null);
+            payloadIngress?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.LocalServiceStream.$Properties;
+    }
+
+    interface IMetadataSnapshotRequest extends proto.MetadataSnapshotRequest.$Properties {
+    }
+
+    class MetadataSnapshotRequest {
+        constructor(p?: proto.MetadataSnapshotRequest.$Properties);
+        $unknowns?: Uint8Array[];
+        historySync?: (Uint8Array|null);
+        userJid?: (string|null);
+        static create(properties: proto.MetadataSnapshotRequest.$Shape): proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape;
+        static create(properties?: proto.MetadataSnapshotRequest.$Properties): proto.MetadataSnapshotRequest;
+        static encode(m: proto.MetadataSnapshotRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.MetadataSnapshotRequest;
+        static toObject(m: proto.MetadataSnapshotRequest, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MetadataSnapshotRequest {
+        interface $Properties {
+            historySync?: (Uint8Array|null);
+            userJid?: (string|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.MetadataSnapshotRequest.$Properties;
+    }
+
+    interface IMetadataSnapshotResponse extends proto.MetadataSnapshotResponse.$Properties {
+    }
+
+    class MetadataSnapshotResponse {
+        constructor(p?: proto.MetadataSnapshotResponse.$Properties);
+        $unknowns?: Uint8Array[];
+        status?: (proto.MetadataSnapshotResponse.Status|null);
+        static create(properties: proto.MetadataSnapshotResponse.$Shape): proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape;
+        static create(properties?: proto.MetadataSnapshotResponse.$Properties): proto.MetadataSnapshotResponse;
+        static encode(m: proto.MetadataSnapshotResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.MetadataSnapshotResponse;
+        static toObject(m: proto.MetadataSnapshotResponse, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MetadataSnapshotResponse {
+        interface $Properties {
+            status?: (proto.MetadataSnapshotResponse.Status|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.MetadataSnapshotResponse.$Properties;
+
+        enum Status {
+            STATUS_UNKNOWN = 0,
+            STORED = 1,
+            INVALID = 2,
+            RETRY = 3
+        }
+    }
+
+    interface IMinimumTcbPolicy extends proto.MinimumTcbPolicy.$Properties {
+    }
+
+    class MinimumTcbPolicy {
+        constructor(p?: proto.MinimumTcbPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        minimumBootLoader?: (number|null);
+        minimumTee?: (number|null);
+        minimumSnp?: (number|null);
+        minimumMicrocode?: (number|null);
+        minimumFmc?: (number|null);
+        static create(properties: proto.MinimumTcbPolicy.$Shape): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+        static create(properties?: proto.MinimumTcbPolicy.$Properties): proto.MinimumTcbPolicy;
+        static encode(m: proto.MinimumTcbPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.MinimumTcbPolicy;
+        static toObject(m: proto.MinimumTcbPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MinimumTcbPolicy {
+        interface $Properties {
+            minimumBootLoader?: (number|null);
+            minimumTee?: (number|null);
+            minimumSnp?: (number|null);
+            minimumMicrocode?: (number|null);
+            minimumFmc?: (number|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.MinimumTcbPolicy.$Properties;
+    }
+
+    interface INodeIdentity extends proto.NodeIdentity.$Properties {
+    }
+
+    class NodeIdentity {
+        constructor(p?: proto.NodeIdentity.$Properties);
+        $unknowns?: Uint8Array[];
+        nodeIdentityType?: (proto.NodeIdentityType|null);
+        nodeIdentity?: (Uint8Array|null);
+        static create(properties: proto.NodeIdentity.$Shape): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+        static create(properties?: proto.NodeIdentity.$Properties): proto.NodeIdentity;
+        static encode(m: proto.NodeIdentity.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.NodeIdentity;
+        static toObject(m: proto.NodeIdentity, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeIdentity {
+        interface $Properties {
+            nodeIdentityType?: (proto.NodeIdentityType|null);
+            nodeIdentity?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.NodeIdentity.$Properties;
+    }
+
+    enum NodeIdentityType {
+        NODE_IDENTITY_TYPE_UNKNOWN = 0,
+        NODE_IDENTITY_TYPE_VCEK_HASH = 1,
+        NODE_IDENTITY_TYPE_CHIP_ID = 2
+    }
+
+    interface INodeToken extends proto.NodeToken.$Properties {
+    }
+
+    class NodeToken {
+        constructor(p?: proto.NodeToken.$Properties);
+        $unknowns?: Uint8Array[];
+        nodeToken?: (Uint8Array|null);
+        static create(properties: proto.NodeToken.$Shape): proto.NodeToken & proto.NodeToken.$Shape;
+        static create(properties?: proto.NodeToken.$Properties): proto.NodeToken;
+        static encode(m: proto.NodeToken.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.NodeToken & proto.NodeToken.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.NodeToken;
+        static toObject(m: proto.NodeToken, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeToken {
+        interface $Properties {
+            nodeToken?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.NodeToken.$Properties;
+    }
+
+    interface IPlatformPolicy extends proto.PlatformPolicy.$Properties {
+    }
+
+    class PlatformPolicy {
+        constructor(p?: proto.PlatformPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        aliasCheckComplete?: (boolean|null);
+        static create(properties: proto.PlatformPolicy.$Shape): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+        static create(properties?: proto.PlatformPolicy.$Properties): proto.PlatformPolicy;
+        static encode(m: proto.PlatformPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.PlatformPolicy;
+        static toObject(m: proto.PlatformPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PlatformPolicy {
+        interface $Properties {
+            aliasCheckComplete?: (boolean|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.PlatformPolicy.$Properties;
+    }
+
+    interface IPolicy extends proto.Policy.$Properties {
+    }
+
+    class Policy {
+        constructor(p?: proto.Policy.$Properties);
+        $unknowns?: Uint8Array[];
+        sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+        currentTime?: (number|Long|null);
+        trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+        requestTransparencyReport?: (boolean|null);
+        requestTransparencyReportLocalServices?: (boolean|null);
+        static create(properties: proto.Policy.$Shape): proto.Policy & proto.Policy.$Shape;
+        static create(properties?: proto.Policy.$Properties): proto.Policy;
+        static encode(m: proto.Policy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Policy & proto.Policy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.Policy;
+        static toObject(m: proto.Policy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace Policy {
+        interface $Properties {
+            sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+            currentTime?: (number|Long|null);
+            trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+            requestTransparencyReport?: (boolean|null);
+            requestTransparencyReportLocalServices?: (boolean|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.Policy.$Properties;
+    }
+
+    interface IRevocationPolicy extends proto.RevocationPolicy.$Properties {
+    }
+
+    class RevocationPolicy {
+        constructor(p?: proto.RevocationPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+        static create(properties: proto.RevocationPolicy.$Shape): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+        static create(properties?: proto.RevocationPolicy.$Properties): proto.RevocationPolicy;
+        static encode(m: proto.RevocationPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.RevocationPolicy;
+        static toObject(m: proto.RevocationPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace RevocationPolicy {
+        interface $Properties {
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.RevocationPolicy.$Properties;
+    }
+
+    interface ITeePlatformTcb extends proto.TeePlatformTcb.$Properties {
+    }
+
+    class TeePlatformTcb {
+        constructor(p?: proto.TeePlatformTcb.$Properties);
+        $unknowns?: Uint8Array[];
+        amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+        tcb?: "amdSevSnp";
+        static create(properties: proto.TeePlatformTcb.$Shape): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+        static create(properties?: proto.TeePlatformTcb.$Properties): proto.TeePlatformTcb;
+        static encode(m: proto.TeePlatformTcb.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TeePlatformTcb;
+        static toObject(m: proto.TeePlatformTcb, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeePlatformTcb {
+        interface $Properties {
+            amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+            tcb?: "amdSevSnp";
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = {
+          amdSevSnp?: proto.AmdSevSnpPolicy.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: proto.AmdSevSnpPolicy.$Shape })
+        );
+    }
+
+    interface ITransparencyPolicy extends proto.TransparencyPolicy.$Properties {
+    }
+
+    class TransparencyPolicy {
+        constructor(p?: proto.TransparencyPolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        trustedKeys: Uint8Array[];
+        static create(properties: proto.TransparencyPolicy.$Shape): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+        static create(properties?: proto.TransparencyPolicy.$Properties): proto.TransparencyPolicy;
+        static encode(m: proto.TransparencyPolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TransparencyPolicy;
+        static toObject(m: proto.TransparencyPolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyPolicy {
+        interface $Properties {
+            trustedKeys?: (Uint8Array[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TransparencyPolicy.$Properties;
+    }
+
+    interface ITransparencyReport extends proto.TransparencyReport.$Properties {
+    }
+
+    class TransparencyReport {
+        constructor(p?: proto.TransparencyReport.$Properties);
+        $unknowns?: Uint8Array[];
+        attestationBundles: Uint8Array[];
+        localServiceStreams: proto.LocalServiceStream.$Properties[];
+        static create(properties: proto.TransparencyReport.$Shape): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+        static create(properties?: proto.TransparencyReport.$Properties): proto.TransparencyReport;
+        static encode(m: proto.TransparencyReport.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TransparencyReport;
+        static toObject(m: proto.TransparencyReport, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyReport {
+        interface $Properties {
+            attestationBundles?: (Uint8Array[]|null);
+            localServiceStreams?: (proto.LocalServiceStream.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TransparencyReport.$Properties;
+    }
+
+    interface ITrustedNode extends proto.TrustedNode.$Properties {
+    }
+
+    class TrustedNode {
+        constructor(p?: proto.TrustedNode.$Properties);
+        $unknowns?: Uint8Array[];
+        nodeServiceName?: (string|null);
+        nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+        nodeToken?: (proto.NodeToken.$Properties|null);
+        trustedNodes: proto.TrustedNode.$Properties[];
+        static create(properties: proto.TrustedNode.$Shape): proto.TrustedNode & proto.TrustedNode.$Shape;
+        static create(properties?: proto.TrustedNode.$Properties): proto.TrustedNode;
+        static encode(m: proto.TrustedNode.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TrustedNode & proto.TrustedNode.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TrustedNode;
+        static toObject(m: proto.TrustedNode, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNode {
+        interface $Properties {
+            nodeServiceName?: (string|null);
+            nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+            nodeToken?: (proto.NodeToken.$Properties|null);
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TrustedNode.$Properties;
+    }
+
+    interface ITrustedNodePolicy extends proto.TrustedNodePolicy.$Properties {
+    }
+
+    class TrustedNodePolicy {
+        constructor(p?: proto.TrustedNodePolicy.$Properties);
+        $unknowns?: Uint8Array[];
+        requestName?: (string|null);
+        trustedNodes: proto.TrustedNode.$Properties[];
+        static create(properties: proto.TrustedNodePolicy.$Shape): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+        static create(properties?: proto.TrustedNodePolicy.$Properties): proto.TrustedNodePolicy;
+        static encode(m: proto.TrustedNodePolicy.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TrustedNodePolicy;
+        static toObject(m: proto.TrustedNodePolicy, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNodePolicy {
+        interface $Properties {
+            requestName?: (string|null);
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TrustedNodePolicy.$Properties;
     }
 }

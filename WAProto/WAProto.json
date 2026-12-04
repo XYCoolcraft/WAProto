@@ -9704,6 +9704,11 @@
                   "oneof": [
                     "canReceiveMultiReact"
                   ]
+                },
+                "_canReceivePersonalizedQuickReplyEmojis": {
+                  "oneof": [
+                    "canReceivePersonalizedQuickReplyEmojis"
+                  ]
                 }
               },
               "fields": {
@@ -9738,6 +9743,13 @@
                 "canReceiveMultiReact": {
                   "type": "bool",
                   "id": 5,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "canReceivePersonalizedQuickReplyEmojis": {
+                  "type": "bool",
+                  "id": 6,
                   "options": {
                     "proto3_optional": true
                   }
@@ -9875,7 +9887,8 @@
                 "STREAMED_VIDEO_PARENT": 11,
                 "STREAMED_VIDEO_CHILD": 12,
                 "ORIGINAL_VIDEO_CHILD": 13,
-                "ORIGINAL_IMAGE_CHILD": 14
+                "ORIGINAL_IMAGE_CHILD": 14,
+                "STREAMED_HEVC_VIDEO_CHILD": 15
               }
             },
             "PartiallySelectedContent": {
@@ -15779,6 +15792,11 @@
               "oneof": [
                 "omittedConversationMetadataSnapshotId"
               ]
+            },
+            "_spieKey": {
+              "oneof": [
+                "spieKey"
+              ]
             }
           },
           "fields": {
@@ -15931,6 +15949,13 @@
             "omittedConversationMetadataSnapshotId": {
               "type": "string",
               "id": 26,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "spieKey": {
+              "type": "bytes",
+              "id": 27,
               "options": {
                 "proto3_optional": true
               }
@@ -16621,7 +16646,8 @@
                 "newsletter",
                 "embeddedAction",
                 "tapAction",
-                "pixKey"
+                "pixKey",
+                "sticker"
               ]
             }
           },
@@ -16671,6 +16697,10 @@
             "pixKey": {
               "type": "StatusPixKey",
               "id": 9
+            },
+            "sticker": {
+              "type": "Message.StickerMessage",
+              "id": 10
             }
           },
           "nested": {
@@ -30502,7 +30532,8 @@
                 "WelcomeTrigger": {
                   "values": {
                     "CHAT_OPEN": 0,
-                    "COMPANION_PAIRING": 1
+                    "COMPANION_PAIRING": 1,
+                    "NON_META_AI_ACTIVATION": 2
                   }
                 }
               }
@@ -33134,7 +33165,8 @@
                 "AV1_VIDEO_DUAL_UPLOAD": 21,
                 "STREAMED_HD_VIDEO_DUAL_UPLOAD": 22,
                 "ORIGINAL_VIDEO_DUAL_UPLOAD": 23,
-                "ORIGINAL_IMAGE_DUAL_UPLOAD": 24
+                "ORIGINAL_IMAGE_DUAL_UPLOAD": 24,
+                "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25
               }
             }
           }
@@ -39734,7 +39766,8 @@
                     "UNKNOWN": 0,
                     "RAY_BAN_META_GLASSES": 1,
                     "OAKLEY_META_GLASSES": 2,
-                    "HYPERNOVA_GLASSES": 3
+                    "HYPERNOVA_GLASSES": 3,
+                    "META_GLASSES": 4
                   }
                 }
               }
@@ -39868,6 +39901,16 @@
                   "oneof": [
                     "thumbnailUrl"
                   ]
+                },
+                "_isAiGenerated": {
+                  "oneof": [
+                    "isAiGenerated"
+                  ]
+                },
+                "_categoryId": {
+                  "oneof": [
+                    "categoryId"
+                  ]
                 }
               },
               "fields": {
@@ -39888,6 +39931,20 @@
                 "thumbnailUrl": {
                   "type": "string",
                   "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "isAiGenerated": {
+                  "type": "bool",
+                  "id": 4,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "categoryId": {
+                  "type": "string",
+                  "id": 5,
                   "options": {
                     "proto3_optional": true
                   }
@@ -54793,7 +54850,8 @@
                 "chatParticipationRequest",
                 "attributionSummaryRequest",
                 "gaiaRequest",
-                "userDataAccessProvisioningRequest"
+                "userDataAccessProvisioningRequest",
+                "metadataSnapshotRequest"
               ]
             }
           },
@@ -54872,6 +54930,10 @@
             "userDataAccessProvisioningRequest": {
               "type": "UserDataAccessProvisioningRequest",
               "id": 19
+            },
+            "metadataSnapshotRequest": {
+              "type": "MetadataSnapshotRequest",
+              "id": 20
             }
           }
         },
@@ -55094,7 +55156,8 @@
                 "groupParticipationResponse",
                 "groupParticipationInferenceResponse",
                 "aletheiaResponse",
-                "userDataAccessProvisioningResponse"
+                "userDataAccessProvisioningResponse",
+                "metadataSnapshotResponse"
               ]
             }
           },
@@ -55168,6 +55231,10 @@
             "userDataAccessProvisioningResponse": {
               "type": "UserDataAccessProvisioningResponse",
               "id": 17
+            },
+            "metadataSnapshotResponse": {
+              "type": "MetadataSnapshotResponse",
+              "id": 18
             }
           }
         },
@@ -56330,6 +56397,627 @@
               "options": {
                 "proto3_optional": true
               }
+            }
+          }
+        },
+        "AmdSevSnpPolicy": {
+          "oneofs": {
+            "_vmpl": {
+              "oneof": [
+                "vmpl"
+              ]
+            },
+            "_guestPolicy": {
+              "oneof": [
+                "guestPolicy"
+              ]
+            },
+            "_platformPolicy": {
+              "oneof": [
+                "platformPolicy"
+              ]
+            }
+          },
+          "fields": {
+            "vmpl": {
+              "type": "uint32",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "guestPolicy": {
+              "type": "GuestPolicy",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "minimumTcbPolicies": {
+              "keyType": "string",
+              "type": "MinimumTcbPolicy",
+              "id": 3,
+              "protoName": "minimum_tcb_policies"
+            },
+            "platformPolicy": {
+              "type": "PlatformPolicy",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "AppraisalPolicy": {
+          "oneofs": {
+            "_allowUnknownArtifacts": {
+              "oneof": [
+                "allowUnknownArtifacts"
+              ]
+            }
+          },
+          "fields": {
+            "tcbs": {
+              "rule": "repeated",
+              "type": "TeePlatformTcb",
+              "id": 1
+            },
+            "artifactPolicies": {
+              "keyType": "string",
+              "type": "ArtifactPolicy",
+              "id": 2,
+              "protoName": "artifact_policies"
+            },
+            "allowUnknownArtifacts": {
+              "type": "bool",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "ArtifactPolicy": {
+          "oneofs": {
+            "_validityTimeS": {
+              "oneof": [
+                "validityTimeS"
+              ]
+            },
+            "_isOptional": {
+              "oneof": [
+                "isOptional"
+              ]
+            },
+            "_validatorCtx": {
+              "oneof": [
+                "validatorCtx"
+              ]
+            }
+          },
+          "fields": {
+            "namespaces": {
+              "rule": "repeated",
+              "type": "string",
+              "id": 1
+            },
+            "validityTimeS": {
+              "type": "uint64",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "isOptional": {
+              "type": "bool",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "validatorCtx": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "GuestPolicy": {
+          "oneofs": {
+            "_debugAllowed": {
+              "oneof": [
+                "debugAllowed"
+              ]
+            },
+            "_smtAllowed": {
+              "oneof": [
+                "smtAllowed"
+              ]
+            },
+            "_migrateMaAllowed": {
+              "oneof": [
+                "migrateMaAllowed"
+              ]
+            },
+            "_pageSwapDisable": {
+              "oneof": [
+                "pageSwapDisable"
+              ]
+            }
+          },
+          "fields": {
+            "debugAllowed": {
+              "type": "bool",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "smtAllowed": {
+              "type": "bool",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "migrateMaAllowed": {
+              "type": "bool",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pageSwapDisable": {
+              "type": "bool",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "LocalServiceStream": {
+          "oneofs": {
+            "_streamId": {
+              "oneof": [
+                "streamId"
+              ]
+            },
+            "_payloadEgress": {
+              "oneof": [
+                "payloadEgress"
+              ]
+            },
+            "_payloadIngress": {
+              "oneof": [
+                "payloadIngress"
+              ]
+            }
+          },
+          "fields": {
+            "streamId": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "payloadEgress": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "payloadIngress": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "MetadataSnapshotRequest": {
+          "oneofs": {
+            "_historySync": {
+              "oneof": [
+                "historySync"
+              ]
+            },
+            "_userJid": {
+              "oneof": [
+                "userJid"
+              ]
+            }
+          },
+          "fields": {
+            "historySync": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "userJid": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "MetadataSnapshotResponse": {
+          "oneofs": {
+            "_status": {
+              "oneof": [
+                "status"
+              ]
+            }
+          },
+          "fields": {
+            "status": {
+              "type": "Status",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "Status": {
+              "values": {
+                "STATUS_UNKNOWN": 0,
+                "STORED": 1,
+                "INVALID": 2,
+                "RETRY": 3
+              }
+            }
+          }
+        },
+        "MinimumTcbPolicy": {
+          "oneofs": {
+            "_minimumBootLoader": {
+              "oneof": [
+                "minimumBootLoader"
+              ]
+            },
+            "_minimumTee": {
+              "oneof": [
+                "minimumTee"
+              ]
+            },
+            "_minimumSnp": {
+              "oneof": [
+                "minimumSnp"
+              ]
+            },
+            "_minimumMicrocode": {
+              "oneof": [
+                "minimumMicrocode"
+              ]
+            },
+            "_minimumFmc": {
+              "oneof": [
+                "minimumFmc"
+              ]
+            }
+          },
+          "fields": {
+            "minimumBootLoader": {
+              "type": "uint32",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "minimumTee": {
+              "type": "uint32",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "minimumSnp": {
+              "type": "uint32",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "minimumMicrocode": {
+              "type": "uint32",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "minimumFmc": {
+              "type": "uint32",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "NodeIdentity": {
+          "oneofs": {
+            "_nodeIdentityType": {
+              "oneof": [
+                "nodeIdentityType"
+              ]
+            },
+            "_nodeIdentity": {
+              "oneof": [
+                "nodeIdentity"
+              ]
+            }
+          },
+          "fields": {
+            "nodeIdentityType": {
+              "type": "NodeIdentityType",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "nodeIdentity": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "NodeIdentityType": {
+          "values": {
+            "NODE_IDENTITY_TYPE_UNKNOWN": 0,
+            "NODE_IDENTITY_TYPE_VCEK_HASH": 1,
+            "NODE_IDENTITY_TYPE_CHIP_ID": 2
+          }
+        },
+        "NodeToken": {
+          "oneofs": {
+            "_nodeToken": {
+              "oneof": [
+                "nodeToken"
+              ]
+            }
+          },
+          "fields": {
+            "nodeToken": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "PlatformPolicy": {
+          "oneofs": {
+            "_aliasCheckComplete": {
+              "oneof": [
+                "aliasCheckComplete"
+              ]
+            }
+          },
+          "fields": {
+            "aliasCheckComplete": {
+              "type": "bool",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "Policy": {
+          "oneofs": {
+            "_sevSnpPolicy": {
+              "oneof": [
+                "sevSnpPolicy"
+              ]
+            },
+            "_transparencyPolicy": {
+              "oneof": [
+                "transparencyPolicy"
+              ]
+            },
+            "_currentTime": {
+              "oneof": [
+                "currentTime"
+              ]
+            },
+            "_trustedNodePolicy": {
+              "oneof": [
+                "trustedNodePolicy"
+              ]
+            },
+            "_requestTransparencyReport": {
+              "oneof": [
+                "requestTransparencyReport"
+              ]
+            },
+            "_requestTransparencyReportLocalServices": {
+              "oneof": [
+                "requestTransparencyReportLocalServices"
+              ]
+            }
+          },
+          "fields": {
+            "sevSnpPolicy": {
+              "type": "AmdSevSnpPolicy",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "transparencyPolicy": {
+              "type": "TransparencyPolicy",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "currentTime": {
+              "type": "uint64",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "trustedNodePolicy": {
+              "type": "TrustedNodePolicy",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "requestTransparencyReport": {
+              "type": "bool",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "requestTransparencyReportLocalServices": {
+              "type": "bool",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "RevocationPolicy": {
+          "oneofs": {
+            "_transparencyPolicy": {
+              "oneof": [
+                "transparencyPolicy"
+              ]
+            }
+          },
+          "fields": {
+            "transparencyPolicy": {
+              "type": "TransparencyPolicy",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "TeePlatformTcb": {
+          "oneofs": {
+            "tcb": {
+              "oneof": [
+                "amdSevSnp"
+              ]
+            }
+          },
+          "fields": {
+            "amdSevSnp": {
+              "type": "AmdSevSnpPolicy",
+              "id": 1
+            }
+          }
+        },
+        "TransparencyPolicy": {
+          "fields": {
+            "trustedKeys": {
+              "rule": "repeated",
+              "type": "bytes",
+              "id": 1
+            }
+          }
+        },
+        "TransparencyReport": {
+          "fields": {
+            "attestationBundles": {
+              "rule": "repeated",
+              "type": "bytes",
+              "id": 1
+            },
+            "localServiceStreams": {
+              "rule": "repeated",
+              "type": "LocalServiceStream",
+              "id": 2
+            }
+          }
+        },
+        "TrustedNode": {
+          "oneofs": {
+            "_nodeServiceName": {
+              "oneof": [
+                "nodeServiceName"
+              ]
+            },
+            "_nodeIdentity": {
+              "oneof": [
+                "nodeIdentity"
+              ]
+            },
+            "_nodeToken": {
+              "oneof": [
+                "nodeToken"
+              ]
+            }
+          },
+          "fields": {
+            "nodeServiceName": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "nodeIdentity": {
+              "type": "NodeIdentity",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "nodeToken": {
+              "type": "NodeToken",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "trustedNodes": {
+              "rule": "repeated",
+              "type": "TrustedNode",
+              "id": 4
+            }
+          }
+        },
+        "TrustedNodePolicy": {
+          "oneofs": {
+            "_requestName": {
+              "oneof": [
+                "requestName"
+              ]
+            }
+          },
+          "fields": {
+            "requestName": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "trustedNodes": {
+              "rule": "repeated",
+              "type": "TrustedNode",
+              "id": 2
             }
           }
         }

@@ -2,6 +2,54 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1056942037 → 2.3000.1057193885
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (20)
+
+- AmdSevSnpPolicy
+- AppraisalPolicy
+- ArtifactPolicy
+- GuestPolicy
+- LocalServiceStream
+- MetadataSnapshotRequest
+- MetadataSnapshotResponse
+- MetadataSnapshotResponse.Status
+- MinimumTcbPolicy
+- NodeIdentity
+- NodeIdentityType
+- NodeToken
+- PlatformPolicy
+- Policy
+- RevocationPolicy
+- TeePlatformTcb
+- TransparencyPolicy
+- TransparencyReport
+- TrustedNode
+- TrustedNodePolicy
+
+### Field baru (7)
+
+- ContextInfo.FeatureEligibilities.canReceivePersonalizedQuickReplyEmojis = 6
+- HistorySync.spieKey = 27
+- InteractiveAnnotation.sticker = 10
+- StatusAttribution.StatusTemplate.isAiGenerated = 4
+- StatusAttribution.StatusTemplate.categoryId = 5
+- TEERequest.metadataSnapshotRequest = 20
+- TEEResponse.metadataSnapshotResponse = 18
+
+### Nilai enum baru (4)
+
+- ContextInfo.PairedMediaType.STREAMED_HEVC_VIDEO_CHILD = 15
+- Message.RequestWelcomeMessageMetadata.WelcomeTrigger.NON_META_AI_ACTIVATION = 2
+- MessageAssociation.AssociationType.STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
+- StatusAttribution.RLAttribution.Source.META_GLASSES = 4
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1056795695 → 2.3000.1056942037
 
 By: https://t.me/XYCoolcrafts
@@ -372,12 +420,6 @@ By: https://t.me/XYCoolcrafts
 - WebMessageInfo.StubType.POLL_OPTION_ADDED = 292
 
 ## 2.3000.1055337841 → 2.3000.1055398528
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055258835 → 2.3000.1055337841
 
 By: https://t.me/XYCoolcrafts
 
