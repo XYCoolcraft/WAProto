@@ -1800,7 +1800,8 @@ export namespace proto {
             HATCH_DEVICE_NODE_HOST = 92,
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
-            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
         }
     }
 
@@ -17372,6 +17373,7 @@ export namespace proto {
             groupRootKeyShare?: (proto.GroupRootKeyShare.$Properties|null);
             messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
             draftMessageSync?: (proto.DraftMessageSync.$Properties|null);
+            companionRecoveryKeyDistribution?: (proto.Message.CompanionRecoveryKeyDistribution.$Properties|null);
             static create(properties: proto.Message.ProtocolMessage.$Shape): proto.Message.ProtocolMessage & proto.Message.ProtocolMessage.$Shape;
             static create(properties?: proto.Message.ProtocolMessage.$Properties): proto.Message.ProtocolMessage;
             static encode(m: proto.Message.ProtocolMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -17423,6 +17425,7 @@ export namespace proto {
                 groupRootKeyShare?: (proto.GroupRootKeyShare.$Properties|null);
                 messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
                 draftMessageSync?: (proto.DraftMessageSync.$Properties|null);
+                companionRecoveryKeyDistribution?: (proto.Message.CompanionRecoveryKeyDistribution.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -17465,6 +17468,7 @@ export namespace proto {
               groupRootKeyShare?: proto.GroupRootKeyShare.$Shape|null;
               messageEditDisplayType?: proto.Message.ProtocolMessage.MessageEditDisplayType|null;
               draftMessageSync?: proto.DraftMessageSync.$Shape|null;
+              companionRecoveryKeyDistribution?: proto.Message.CompanionRecoveryKeyDistribution.$Shape|null;
               $unknowns?: Uint8Array[];
             };
 
@@ -17507,7 +17511,8 @@ export namespace proto {
                 GROUP_ROOT_KEY_REQUEST = 42,
                 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
                 GROUP_ROOT_KEY_SHARE = 44,
-                DRAFT_MESSAGE_SYNC = 45
+                DRAFT_MESSAGE_SYNC = 45,
+                COMPANION_RECOVERY_KEY_DISTRIBUTION = 46
             }
 
             enum MessageEditDisplayType {
@@ -19090,6 +19095,66 @@ export namespace proto {
                 SUCCESS = 1
             }
         }
+
+        interface IChatModeFutureProof extends proto.Message.ChatModeFutureProof.$Properties {
+        }
+
+        class ChatModeFutureProof {
+            constructor(p?: proto.Message.ChatModeFutureProof.$Properties);
+            $unknowns?: Uint8Array[];
+            chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+            static create(properties: proto.Message.ChatModeFutureProof.$Shape): proto.Message.ChatModeFutureProof & proto.Message.ChatModeFutureProof.$Shape;
+            static create(properties?: proto.Message.ChatModeFutureProof.$Properties): proto.Message.ChatModeFutureProof;
+            static encode(m: proto.Message.ChatModeFutureProof.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.ChatModeFutureProof & proto.Message.ChatModeFutureProof.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.Message.ChatModeFutureProof;
+            static toObject(m: proto.Message.ChatModeFutureProof, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ChatModeFutureProof {
+            interface $Properties {
+                chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.Message.ChatModeFutureProof.$Properties;
+
+            enum ChatMode {
+                NOTIFIED = 0,
+                READ_ONLY = 1,
+                BLOCKED = 2
+            }
+        }
+
+        interface ICompanionRecoveryKeyDistribution extends proto.Message.CompanionRecoveryKeyDistribution.$Properties {
+        }
+
+        class CompanionRecoveryKeyDistribution {
+            constructor(p?: proto.Message.CompanionRecoveryKeyDistribution.$Properties);
+            $unknowns?: Uint8Array[];
+            primaryRecoveryPubKey?: (Uint8Array|null);
+            recoveryKeyDistributionTimestamp?: (number|Long|null);
+            primaryRecoveryKemPubKey?: (Uint8Array|null);
+            static create(properties: proto.Message.CompanionRecoveryKeyDistribution.$Shape): proto.Message.CompanionRecoveryKeyDistribution & proto.Message.CompanionRecoveryKeyDistribution.$Shape;
+            static create(properties?: proto.Message.CompanionRecoveryKeyDistribution.$Properties): proto.Message.CompanionRecoveryKeyDistribution;
+            static encode(m: proto.Message.CompanionRecoveryKeyDistribution.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.CompanionRecoveryKeyDistribution & proto.Message.CompanionRecoveryKeyDistribution.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.Message.CompanionRecoveryKeyDistribution;
+            static toObject(m: proto.Message.CompanionRecoveryKeyDistribution, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace CompanionRecoveryKeyDistribution {
+            interface $Properties {
+                primaryRecoveryPubKey?: (Uint8Array|null);
+                recoveryKeyDistributionTimestamp?: (number|Long|null);
+                primaryRecoveryKemPubKey?: (Uint8Array|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.Message.CompanionRecoveryKeyDistribution.$Properties;
+        }
     }
 
     interface IMessageAddOn extends proto.MessageAddOn.$Properties {
@@ -19263,6 +19328,7 @@ export namespace proto {
         teeContextAnchorMessageId?: (string|null);
         acp2Setting?: (proto.ACP2Setting.$Properties|null);
         lightE2Ee?: (boolean|null);
+        chatModeFutureProof?: (proto.Message.ChatModeFutureProof.$Properties|null);
         static create(properties: proto.MessageContextInfo.$Shape): proto.MessageContextInfo & proto.MessageContextInfo.$Shape;
         static create(properties?: proto.MessageContextInfo.$Properties): proto.MessageContextInfo;
         static encode(m: proto.MessageContextInfo.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -19297,6 +19363,7 @@ export namespace proto {
             teeContextAnchorMessageId?: (string|null);
             acp2Setting?: (proto.ACP2Setting.$Properties|null);
             lightE2Ee?: (boolean|null);
+            chatModeFutureProof?: (proto.Message.ChatModeFutureProof.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.MessageContextInfo.$Properties;
@@ -34797,5 +34864,79 @@ export namespace proto {
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.TrustedNodePolicy.$Properties;
+    }
+
+    interface ICompanionRecoverySession extends proto.CompanionRecoverySession.$Properties {
+    }
+
+    class CompanionRecoverySession {
+        constructor(p?: proto.CompanionRecoverySession.$Properties);
+        $unknowns?: Uint8Array[];
+        recoverySessionPubKey?: (Uint8Array|null);
+        timestamp?: (number|Long|null);
+        primaryRecoveryPubKey?: (Uint8Array|null);
+        primaryIdentityPubKey?: (Uint8Array|null);
+        originalCompanionIdentityPubKey?: (Uint8Array|null);
+        static create(properties: proto.CompanionRecoverySession.$Shape): proto.CompanionRecoverySession & proto.CompanionRecoverySession.$Shape;
+        static create(properties?: proto.CompanionRecoverySession.$Properties): proto.CompanionRecoverySession;
+        static encode(m: proto.CompanionRecoverySession.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.CompanionRecoverySession & proto.CompanionRecoverySession.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.CompanionRecoverySession;
+        static toObject(m: proto.CompanionRecoverySession, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CompanionRecoverySession {
+        interface $Properties {
+            recoverySessionPubKey?: (Uint8Array|null);
+            timestamp?: (number|Long|null);
+            primaryRecoveryPubKey?: (Uint8Array|null);
+            primaryIdentityPubKey?: (Uint8Array|null);
+            originalCompanionIdentityPubKey?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.CompanionRecoverySession.$Properties;
+    }
+
+    interface ICompanionRecoverySessionSigned extends proto.CompanionRecoverySessionSigned.$Properties {
+    }
+
+    class CompanionRecoverySessionSigned {
+        constructor(p?: proto.CompanionRecoverySessionSigned.$Properties);
+        $unknowns?: Uint8Array[];
+        companionRecoverySession?: (Uint8Array|null);
+        sessionSignature?: (Uint8Array|null);
+        delegationSignature?: (Uint8Array|null);
+        companionRecoveryPubKey?: (Uint8Array|null);
+        companionRecoveryTimestamp?: (number|Long|null);
+        companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+        companionRecoveryKeyNewSig?: (Uint8Array|null);
+        companionIdentityPubKey?: (Uint8Array|null);
+        companionKemCiphertext?: (Uint8Array|null);
+        static create(properties: proto.CompanionRecoverySessionSigned.$Shape): proto.CompanionRecoverySessionSigned & proto.CompanionRecoverySessionSigned.$Shape;
+        static create(properties?: proto.CompanionRecoverySessionSigned.$Properties): proto.CompanionRecoverySessionSigned;
+        static encode(m: proto.CompanionRecoverySessionSigned.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.CompanionRecoverySessionSigned & proto.CompanionRecoverySessionSigned.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.CompanionRecoverySessionSigned;
+        static toObject(m: proto.CompanionRecoverySessionSigned, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CompanionRecoverySessionSigned {
+        interface $Properties {
+            companionRecoverySession?: (Uint8Array|null);
+            sessionSignature?: (Uint8Array|null);
+            delegationSignature?: (Uint8Array|null);
+            companionRecoveryPubKey?: (Uint8Array|null);
+            companionRecoveryTimestamp?: (number|Long|null);
+            companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+            companionRecoveryKeyNewSig?: (Uint8Array|null);
+            companionIdentityPubKey?: (Uint8Array|null);
+            companionKemCiphertext?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.CompanionRecoverySessionSigned.$Properties;
     }
 }

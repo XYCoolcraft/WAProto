@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1057393032",
+ "protoVersion": "2.3000.1057478004",
  "counts": {
-  "messages": 935,
-  "enums": 259
+  "messages": 939,
+  "enums": 260
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -987,6 +987,24 @@
    "publicKey": [1, "bytes", "optional"],
    "deviceType": [2, "DeviceProps.PlatformType", "optional"],
    "ref": [3, "string", "optional"]
+  },
+  "CompanionRecoverySession": {
+   "recoverySessionPubKey": [1, "bytes", "optional"],
+   "timestamp": [2, "int64", "optional"],
+   "primaryRecoveryPubKey": [3, "bytes", "optional"],
+   "primaryIdentityPubKey": [4, "bytes", "optional"],
+   "originalCompanionIdentityPubKey": [5, "bytes", "optional"]
+  },
+  "CompanionRecoverySessionSigned": {
+   "companionRecoverySession": [1, "bytes", "optional"],
+   "sessionSignature": [2, "bytes", "optional"],
+   "delegationSignature": [3, "bytes", "optional"],
+   "companionRecoveryPubKey": [4, "bytes", "optional"],
+   "companionRecoveryTimestamp": [5, "int64", "optional"],
+   "companionRecoveryKeyOriginalSig": [6, "bytes", "optional"],
+   "companionRecoveryKeyNewSig": [7, "bytes", "optional"],
+   "companionIdentityPubKey": [8, "bytes", "optional"],
+   "companionKemCiphertext": [9, "bytes", "optional"]
   },
   "CompanionTestMessageThreadIdInput": {},
   "CompanionTestMessageThreadIdOutput": {
@@ -2762,6 +2780,9 @@
   "Message.ChatDefaultWallpaper": {
    "isDoodleEnabled": [1, "bool", "optional"]
   },
+  "Message.ChatModeFutureProof": {
+   "chatMode": [1, "ChatMode", "optional"]
+  },
   "Message.ChatSolidColorWallpaper": {
    "backgroundLightArgb": [1, "fixed32", "optional"],
    "backgroundDarkArgb": [2, "fixed32", "optional"],
@@ -2802,6 +2823,11 @@
   "Message.CommentMessage": {
    "message": [1, "Message", "optional"],
    "targetMessageKey": [2, "MessageKey", "optional"]
+  },
+  "Message.CompanionRecoveryKeyDistribution": {
+   "primaryRecoveryPubKey": [1, "bytes", "optional"],
+   "recoveryKeyDistributionTimestamp": [2, "int64", "optional"],
+   "primaryRecoveryKemPubKey": [3, "bytes", "optional"]
   },
   "Message.ConditionalRevealMessage": {
    "encPayload": [1, "bytes", "optional"],
@@ -3668,7 +3694,8 @@
    "membershipFormKeyFingerprintVerification": [40, "MembershipFormKeyFingerprintVerification", "optional"],
    "groupRootKeyShare": [41, "GroupRootKeyShare", "optional"],
    "messageEditDisplayType": [42, "MessageEditDisplayType", "optional"],
-   "draftMessageSync": [43, "DraftMessageSync", "optional"]
+   "draftMessageSync": [43, "DraftMessageSync", "optional"],
+   "companionRecoveryKeyDistribution": [44, "Message.CompanionRecoveryKeyDistribution", "optional"]
   },
   "Message.QuestionResponseMessage": {
    "key": [1, "MessageKey", "optional"],
@@ -3985,7 +4012,8 @@
    "associatedPrimaryIdentityKey": [19, "bytes", "optional"],
    "teeContextAnchorMessageId": [20, "string", "optional"],
    "acp2Setting": [21, "ACP2Setting", "optional"],
-   "lightE2Ee": [22, "bool", "optional"]
+   "lightE2Ee": [22, "bool", "optional"],
+   "chatModeFutureProof": [23, "Message.ChatModeFutureProof", "optional"]
   },
   "MessageKey": {
    "remoteJid": [1, "string", "optional"],
@@ -6387,7 +6415,8 @@
    "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED": 93,
    "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED": 94,
    "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED": 95,
-   "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96
+   "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96,
+   "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97
   },
   "BotDocumentMessageMetadata.DocumentPluginType": {
    "TEXT_EXTRACTION": 0,
@@ -7259,6 +7288,11 @@
    "SCHEDULED_CALL": 1,
    "VOICE_CHAT": 2
   },
+  "Message.ChatModeFutureProof.ChatMode": {
+   "NOTIFIED": 0,
+   "READ_ONLY": 1,
+   "BLOCKED": 2
+  },
   "Message.CloudAPIThreadControlNotification.CloudAPIThreadControl": {
    "UNKNOWN": 0,
    "CONTROL_PASSED": 1,
@@ -7542,7 +7576,8 @@
    "GROUP_ROOT_KEY_REQUEST": 42,
    "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION": 43,
    "GROUP_ROOT_KEY_SHARE": 44,
-   "DRAFT_MESSAGE_SYNC": 45
+   "DRAFT_MESSAGE_SYNC": 45,
+   "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46
   },
   "Message.RequestLocationUpdateMessage.UpdateType": {
    "UNKNOWN": 0,

@@ -2498,7 +2498,8 @@
                 "HATCH_DEVICE_NODE_HOST": 92,
                 "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED": 94,
                 "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED": 95,
-                "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96
+                "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96,
+                "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97
               }
             }
           }
@@ -29894,6 +29895,11 @@
                   "oneof": [
                     "draftMessageSync"
                   ]
+                },
+                "_companionRecoveryKeyDistribution": {
+                  "oneof": [
+                    "companionRecoveryKeyDistribution"
+                  ]
                 }
               },
               "fields": {
@@ -30167,6 +30173,13 @@
                   "options": {
                     "proto3_optional": true
                   }
+                },
+                "companionRecoveryKeyDistribution": {
+                  "type": "Message.CompanionRecoveryKeyDistribution",
+                  "id": 44,
+                  "options": {
+                    "proto3_optional": true
+                  }
                 }
               },
               "nested": {
@@ -30210,7 +30223,8 @@
                     "GROUP_ROOT_KEY_REQUEST": 42,
                     "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION": 43,
                     "GROUP_ROOT_KEY_SHARE": 44,
-                    "DRAFT_MESSAGE_SYNC": 45
+                    "DRAFT_MESSAGE_SYNC": 45,
+                    "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46
                   }
                 },
                 "MessageEditDisplayType": {
@@ -32950,6 +32964,75 @@
                   }
                 }
               }
+            },
+            "ChatModeFutureProof": {
+              "oneofs": {
+                "_chatMode": {
+                  "oneof": [
+                    "chatMode"
+                  ]
+                }
+              },
+              "fields": {
+                "chatMode": {
+                  "type": "ChatMode",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              },
+              "nested": {
+                "ChatMode": {
+                  "values": {
+                    "NOTIFIED": 0,
+                    "READ_ONLY": 1,
+                    "BLOCKED": 2
+                  }
+                }
+              }
+            },
+            "CompanionRecoveryKeyDistribution": {
+              "oneofs": {
+                "_primaryRecoveryPubKey": {
+                  "oneof": [
+                    "primaryRecoveryPubKey"
+                  ]
+                },
+                "_recoveryKeyDistributionTimestamp": {
+                  "oneof": [
+                    "recoveryKeyDistributionTimestamp"
+                  ]
+                },
+                "_primaryRecoveryKemPubKey": {
+                  "oneof": [
+                    "primaryRecoveryKemPubKey"
+                  ]
+                }
+              },
+              "fields": {
+                "primaryRecoveryPubKey": {
+                  "type": "bytes",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "recoveryKeyDistributionTimestamp": {
+                  "type": "int64",
+                  "id": 2,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "primaryRecoveryKemPubKey": {
+                  "type": "bytes",
+                  "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              }
             }
           }
         },
@@ -33277,6 +33360,11 @@
               "oneof": [
                 "lightE2Ee"
               ]
+            },
+            "_chatModeFutureProof": {
+              "oneof": [
+                "chatModeFutureProof"
+              ]
             }
           },
           "fields": {
@@ -33428,6 +33516,13 @@
             "lightE2Ee": {
               "type": "bool",
               "id": 22,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatModeFutureProof": {
+              "type": "Message.ChatModeFutureProof",
+              "id": 23,
               "options": {
                 "proto3_optional": true
               }
@@ -57042,6 +57137,186 @@
               "rule": "repeated",
               "type": "TrustedNode",
               "id": 2
+            }
+          }
+        },
+        "CompanionRecoverySession": {
+          "oneofs": {
+            "_recoverySessionPubKey": {
+              "oneof": [
+                "recoverySessionPubKey"
+              ]
+            },
+            "_timestamp": {
+              "oneof": [
+                "timestamp"
+              ]
+            },
+            "_primaryRecoveryPubKey": {
+              "oneof": [
+                "primaryRecoveryPubKey"
+              ]
+            },
+            "_primaryIdentityPubKey": {
+              "oneof": [
+                "primaryIdentityPubKey"
+              ]
+            },
+            "_originalCompanionIdentityPubKey": {
+              "oneof": [
+                "originalCompanionIdentityPubKey"
+              ]
+            }
+          },
+          "fields": {
+            "recoverySessionPubKey": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "timestamp": {
+              "type": "int64",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "primaryRecoveryPubKey": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "primaryIdentityPubKey": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "originalCompanionIdentityPubKey": {
+              "type": "bytes",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "CompanionRecoverySessionSigned": {
+          "oneofs": {
+            "_companionRecoverySession": {
+              "oneof": [
+                "companionRecoverySession"
+              ]
+            },
+            "_sessionSignature": {
+              "oneof": [
+                "sessionSignature"
+              ]
+            },
+            "_delegationSignature": {
+              "oneof": [
+                "delegationSignature"
+              ]
+            },
+            "_companionRecoveryPubKey": {
+              "oneof": [
+                "companionRecoveryPubKey"
+              ]
+            },
+            "_companionRecoveryTimestamp": {
+              "oneof": [
+                "companionRecoveryTimestamp"
+              ]
+            },
+            "_companionRecoveryKeyOriginalSig": {
+              "oneof": [
+                "companionRecoveryKeyOriginalSig"
+              ]
+            },
+            "_companionRecoveryKeyNewSig": {
+              "oneof": [
+                "companionRecoveryKeyNewSig"
+              ]
+            },
+            "_companionIdentityPubKey": {
+              "oneof": [
+                "companionIdentityPubKey"
+              ]
+            },
+            "_companionKemCiphertext": {
+              "oneof": [
+                "companionKemCiphertext"
+              ]
+            }
+          },
+          "fields": {
+            "companionRecoverySession": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "sessionSignature": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "delegationSignature": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionRecoveryPubKey": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionRecoveryTimestamp": {
+              "type": "int64",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionRecoveryKeyOriginalSig": {
+              "type": "bytes",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionRecoveryKeyNewSig": {
+              "type": "bytes",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionIdentityPubKey": {
+              "type": "bytes",
+              "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "companionKemCiphertext": {
+              "type": "bytes",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
             }
           }
         }

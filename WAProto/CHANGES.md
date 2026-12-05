@@ -2,6 +2,32 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057393032 → 2.3000.1057478004
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (5)
+
+- CompanionRecoverySession
+- CompanionRecoverySessionSigned
+- Message.ChatModeFutureProof
+- Message.ChatModeFutureProof.ChatMode
+- Message.CompanionRecoveryKeyDistribution
+
+### Field baru (2)
+
+- Message.ProtocolMessage.companionRecoveryKeyDistribution = 44
+- MessageContextInfo.chatModeFutureProof = 23
+
+### Nilai enum baru (2)
+
+- BotCapabilityMetadata.BotCapabilityType.RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
+- Message.ProtocolMessage.Type.COMPANION_RECOVERY_KEY_DISTRIBUTION = 46
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057332910 → 2.3000.1057393032
 
 By: https://t.me/XYCoolcrafts
@@ -410,12 +436,6 @@ By: https://t.me/XYCoolcrafts
 - MutationProps.BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102
 
 ## 2.3000.1055538507 → 2.3000.1055574960
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055479463 → 2.3000.1055538507
 
 By: https://t.me/XYCoolcrafts
 
