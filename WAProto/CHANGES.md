@@ -2,6 +2,18 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057478004 → 2.3000.1057531129
+
+By: https://t.me/XYCoolcrafts
+
+### Field baru (1)
+
+- TEELabyrinthReadBundle.waCanonicalUserFbid = 6
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057393032 → 2.3000.1057478004
 
 By: https://t.me/XYCoolcrafts
@@ -434,9 +446,3 @@ By: https://t.me/XYCoolcrafts
 ### Nilai enum baru (1)
 
 - MutationProps.BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102
-
-## 2.3000.1055538507 → 2.3000.1055574960
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.

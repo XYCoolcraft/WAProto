@@ -32949,6 +32949,7 @@ export namespace proto {
         backupDeviceId?: (number|Long|null);
         epochs: proto.EpochRoot.$Properties[];
         orfClientKey?: (Uint8Array|null);
+        waCanonicalUserFbid?: (number|Long|null);
         static create(properties: proto.TEELabyrinthReadBundle.$Shape): proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape;
         static create(properties?: proto.TEELabyrinthReadBundle.$Properties): proto.TEELabyrinthReadBundle;
         static encode(m: proto.TEELabyrinthReadBundle.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -32966,6 +32967,7 @@ export namespace proto {
             backupDeviceId?: (number|Long|null);
             epochs?: (proto.EpochRoot.$Properties[]|null);
             orfClientKey?: (Uint8Array|null);
+            waCanonicalUserFbid?: (number|Long|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.TEELabyrinthReadBundle.$Properties;

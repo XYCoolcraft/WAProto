@@ -208619,6 +208619,7 @@ export const proto = $root.proto = (() => {
         TEELabyrinthReadBundle.prototype.backupDeviceId = null;
         TEELabyrinthReadBundle.prototype.epochs = $util.emptyArray;
         TEELabyrinthReadBundle.prototype.orfClientKey = null;
+        TEELabyrinthReadBundle.prototype.waCanonicalUserFbid = null;
 
         let $oneOfFields;
 
@@ -208637,6 +208638,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TEELabyrinthReadBundle.prototype, "_orfClientKey", {
             get: $util.oneOfGetter($oneOfFields = ["orfClientKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEELabyrinthReadBundle.prototype, "_waCanonicalUserFbid", {
+            get: $util.oneOfGetter($oneOfFields = ["waCanonicalUserFbid"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -208665,6 +208672,8 @@ export const proto = $root.proto = (() => {
             }
             if (m.orfClientKey != null && $Object.hasOwnProperty.call(m, "orfClientKey"))
                 w.uint32(42).bytes(m.orfClientKey);
+            if (m.waCanonicalUserFbid != null && $Object.hasOwnProperty.call(m, "waCanonicalUserFbid"))
+                w.uint32(48).uint64(m.waCanonicalUserFbid);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -208733,6 +208742,13 @@ export const proto = $root.proto = (() => {
                             break;
                         m.orfClientKey = r.bytes();
                         m._orfClientKey = "orfClientKey";
+                        continue;
+                    }
+                case 6: {
+                        if (u !== 0)
+                            break;
+                        m.waCanonicalUserFbid = r.uint64();
+                        m._waCanonicalUserFbid = "waCanonicalUserFbid";
                         continue;
                     }
                 }
@@ -208804,6 +208820,16 @@ export const proto = $root.proto = (() => {
                 else if (d.orfClientKey.length >= 0)
                     m.orfClientKey = d.orfClientKey;
             }
+            if (d.waCanonicalUserFbid != null) {
+                if ($util.Long)
+                    m.waCanonicalUserFbid = $util.Long.fromValue(d.waCanonicalUserFbid, true);
+                else if (typeof d.waCanonicalUserFbid === "string")
+                    m.waCanonicalUserFbid = $parseInt(d.waCanonicalUserFbid, 10);
+                else if (typeof d.waCanonicalUserFbid === "number")
+                    m.waCanonicalUserFbid = d.waCanonicalUserFbid;
+                else if (typeof d.waCanonicalUserFbid === "object")
+                    m.waCanonicalUserFbid = new $util.LongBits(d.waCanonicalUserFbid.low >>> 0, d.waCanonicalUserFbid.high >>> 0).toNumber(true);
+            }
             return m;
         };
 
@@ -208844,6 +208870,14 @@ export const proto = $root.proto = (() => {
             }
             if (m.orfClientKey != null && $Object.hasOwnProperty.call(m, "orfClientKey")) {
                 d.orfClientKey = o.bytes === $String ? $util.base64.encode(m.orfClientKey, 0, m.orfClientKey.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.orfClientKey) : m.orfClientKey;
+            }
+            if (m.waCanonicalUserFbid != null && $Object.hasOwnProperty.call(m, "waCanonicalUserFbid")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.waCanonicalUserFbid = typeof m.waCanonicalUserFbid === "number" ? $BigInt(m.waCanonicalUserFbid) : $util.Long.fromBits(m.waCanonicalUserFbid.low >>> 0, m.waCanonicalUserFbid.high >>> 0, true).toBigInt();
+                else if (typeof m.waCanonicalUserFbid === "number")
+                    d.waCanonicalUserFbid = o.longs === $String ? $String(m.waCanonicalUserFbid) : m.waCanonicalUserFbid;
+                else
+                    d.waCanonicalUserFbid = o.longs === $String ? $util.Long.prototype.toString.call(m.waCanonicalUserFbid) : o.longs === $Number ? new $util.LongBits(m.waCanonicalUserFbid.low >>> 0, m.waCanonicalUserFbid.high >>> 0).toNumber(true) : m.waCanonicalUserFbid;
             }
             return d;
         };
