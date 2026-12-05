@@ -2,6 +2,16 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057531129 → 2.3000.1057558158
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057478004 → 2.3000.1057531129
 
 By: https://t.me/XYCoolcrafts
@@ -429,20 +439,3 @@ By: https://t.me/XYCoolcrafts
 ### Nilai enum baru (1)
 
 - BotCapabilityMetadata.BotCapabilityType.AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93
-
-## 2.3000.1055574960 → 2.3000.1055640952
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (2)
-
-- SyncActionValue.BusinessFolderChatPreferenceAction
-- SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
-
-### Field baru (1)
-
-- SyncActionValue.businessFolderChatPreferenceAction = 102
-
-### Nilai enum baru (1)
-
-- MutationProps.BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102
