@@ -2,6 +2,16 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057558158 → 2.3000.1057578925
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057531129 → 2.3000.1057558158
 
 By: https://t.me/XYCoolcrafts
@@ -422,20 +432,3 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055640952 → 2.3000.1055694500
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (1)
-
-- DeviceCapabilities.AiMuseJarvisGzip
-
-### Field baru (2)
-
-- AIRichResponseUnifiedResponse.gzipData = 2
-- DeviceCapabilities.aiMuseJarvisGzip = 16
-
-### Nilai enum baru (1)
-
-- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93
