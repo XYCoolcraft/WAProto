@@ -20414,6 +20414,7 @@ export namespace proto {
         sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
         reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
         pollShuffleOptions?: (boolean|null);
+        openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
         static create(properties: proto.MsgOpaqueData.$Shape): proto.MsgOpaqueData & proto.MsgOpaqueData.$Shape;
         static create(properties?: proto.MsgOpaqueData.$Properties): proto.MsgOpaqueData;
         static encode(m: proto.MsgOpaqueData.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -20491,6 +20492,7 @@ export namespace proto {
             sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
             reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
             pollShuffleOptions?: (boolean|null);
+            openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.MsgOpaqueData.$Properties;
@@ -20778,6 +20780,12 @@ export namespace proto {
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties;
+        }
+
+        enum OpeningEncryptionNoticeOrigin {
+            UNKNOWN = 0,
+            WEB = 1,
+            OMITTED_HISTORY = 2
         }
     }
 
@@ -28561,6 +28569,8 @@ export namespace proto {
         keyId?: (string|null);
         rootKey?: (Uint8Array|null);
         isCurrent?: (boolean|null);
+        createdTimestampMs?: (number|Long|null);
+        keySource?: (proto.GroupRootKey.KeySource|null);
         static create(properties: proto.GroupRootKey.$Shape): proto.GroupRootKey & proto.GroupRootKey.$Shape;
         static create(properties?: proto.GroupRootKey.$Properties): proto.GroupRootKey;
         static encode(m: proto.GroupRootKey.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -28576,9 +28586,17 @@ export namespace proto {
             keyId?: (string|null);
             rootKey?: (Uint8Array|null);
             isCurrent?: (boolean|null);
+            createdTimestampMs?: (number|Long|null);
+            keySource?: (proto.GroupRootKey.KeySource|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.GroupRootKey.$Properties;
+
+        enum KeySource {
+            UNKNOWN = 0,
+            TRUSTED = 1,
+            MEMBER = 2
+        }
     }
 
     interface IGroupRootKeyRequest extends proto.GroupRootKeyRequest.$Properties {

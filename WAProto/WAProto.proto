@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1057671794
+/// WhatsApp Version: 2.3000.1057894411
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -5782,6 +5782,7 @@ message MsgOpaqueData {
     optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
     optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
     optional bool pollShuffleOptions = 70;
+    optional OpeningEncryptionNoticeOrigin openingEncryptionNoticeOrigin = 71;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -5859,6 +5860,12 @@ message MsgOpaqueData {
     message ReportingTokenContentInfo {
         optional bytes content = 1;
         optional uint32 version = 2;
+    }
+
+    enum OpeningEncryptionNoticeOrigin {
+        UNKNOWN = 0;
+        WEB = 1;
+        OMITTED_HISTORY = 2;
     }
 }
 
@@ -8165,6 +8172,14 @@ message GroupRootKey {
     optional string keyId = 1;
     optional bytes rootKey = 2;
     optional bool isCurrent = 3;
+    optional int64 createdTimestampMs = 4;
+    optional KeySource keySource = 5;
+
+    enum KeySource {
+        UNKNOWN = 0;
+        TRUSTED = 1;
+        MEMBER = 2;
+    }
 }
 
 message GroupRootKeyRequest {

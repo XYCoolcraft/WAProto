@@ -35133,6 +35133,11 @@
               "oneof": [
                 "pollShuffleOptions"
               ]
+            },
+            "_openingEncryptionNoticeOrigin": {
+              "oneof": [
+                "openingEncryptionNoticeOrigin"
+              ]
             }
           },
           "fields": {
@@ -35585,6 +35590,13 @@
             "pollShuffleOptions": {
               "type": "bool",
               "id": 70,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "openingEncryptionNoticeOrigin": {
+              "type": "OpeningEncryptionNoticeOrigin",
+              "id": 71,
               "options": {
                 "proto3_optional": true
               }
@@ -36171,6 +36183,13 @@
                     "proto3_optional": true
                   }
                 }
+              }
+            },
+            "OpeningEncryptionNoticeOrigin": {
+              "values": {
+                "UNKNOWN": 0,
+                "WEB": 1,
+                "OMITTED_HISTORY": 2
               }
             }
           }
@@ -48415,6 +48434,16 @@
               "oneof": [
                 "isCurrent"
               ]
+            },
+            "_createdTimestampMs": {
+              "oneof": [
+                "createdTimestampMs"
+              ]
+            },
+            "_keySource": {
+              "oneof": [
+                "keySource"
+              ]
             }
           },
           "fields": {
@@ -48437,6 +48466,29 @@
               "id": 3,
               "options": {
                 "proto3_optional": true
+              }
+            },
+            "createdTimestampMs": {
+              "type": "int64",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "keySource": {
+              "type": "KeySource",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "KeySource": {
+              "values": {
+                "UNKNOWN": 0,
+                "TRUSTED": 1,
+                "MEMBER": 2
               }
             }
           }

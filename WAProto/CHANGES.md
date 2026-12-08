@@ -2,6 +2,25 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057671794 → 2.3000.1057894411
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (2)
+
+- GroupRootKey.KeySource
+- MsgOpaqueData.OpeningEncryptionNoticeOrigin
+
+### Field baru (3)
+
+- GroupRootKey.createdTimestampMs = 4
+- GroupRootKey.keySource = 5
+- MsgOpaqueData.openingEncryptionNoticeOrigin = 71
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057646942 → 2.3000.1057671794
 
 By: https://t.me/XYCoolcrafts
@@ -440,11 +459,3 @@ By: https://t.me/XYCoolcrafts
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055794947 → 2.3000.1055812008
-
-By: https://t.me/XYCoolcrafts
-
-### Field baru (1)
-
-- PrepareAddPeerDeviceSuccess.historyStartTime = 4

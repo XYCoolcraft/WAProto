@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1057671794",
+ "protoVersion": "2.3000.1057894411",
  "counts": {
   "messages": 939,
-  "enums": 260
+  "enums": 262
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -2048,7 +2048,9 @@
   "GroupRootKey": {
    "keyId": [1, "string", "optional"],
    "rootKey": [2, "bytes", "optional"],
-   "isCurrent": [3, "bool", "optional"]
+   "isCurrent": [3, "bool", "optional"],
+   "createdTimestampMs": [4, "int64", "optional"],
+   "keySource": [5, "KeySource", "optional"]
   },
   "GroupRootKeyRequest": {
    "keyId": [1, "string", "optional"]
@@ -4267,7 +4269,8 @@
    "sharableEventInviteCoverImageHandle": [67, "string", "optional"],
    "sharableEventInviteLastUpdatedTsUsec": [68, "int64", "optional"],
    "reportingTokenContentInfo": [69, "ReportingTokenContentInfo", "optional"],
-   "pollShuffleOptions": [70, "bool", "optional"]
+   "pollShuffleOptions": [70, "bool", "optional"],
+   "openingEncryptionNoticeOrigin": [71, "OpeningEncryptionNoticeOrigin", "optional"]
   },
   "MsgOpaqueData.EventLocation": {
    "degreesLatitude": [1, "double", "optional"],
@@ -7181,6 +7184,11 @@
    "WELCOME_MESSAGE": 4,
    "DIRECT_MESSAGE": 5
   },
+  "GroupRootKey.KeySource": {
+   "UNKNOWN": 0,
+   "TRUSTED": 1,
+   "MEMBER": 2
+  },
   "HandshakeMessage.HandshakePqMode": {
    "HANDSHAKE_PQ_MODE_UNKNOWN": 0,
    "XXKEM": 1,
@@ -7707,6 +7715,11 @@
    "STORED": 1,
    "INVALID": 2,
    "RETRY": 3
+  },
+  "MsgOpaqueData.OpeningEncryptionNoticeOrigin": {
+   "UNKNOWN": 0,
+   "WEB": 1,
+   "OMITTED_HISTORY": 2
   },
   "MsgOpaqueData.PollContentType": {
    "UNKNOWN": 0,
