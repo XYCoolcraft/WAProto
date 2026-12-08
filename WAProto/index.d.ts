@@ -12318,6 +12318,7 @@ export namespace proto {
             messageContextInfo?: (proto.MessageContextInfo.$Properties|null);
             callEntryPoint?: (number|null);
             callReason?: (string|null);
+            reasonForCalling?: (proto.Message.Call.ReasonForCalling.$Properties|null);
             static create(properties: proto.Message.Call.$Shape): proto.Message.Call & proto.Message.Call.$Shape;
             static create(properties?: proto.Message.Call.$Properties): proto.Message.Call;
             static encode(m: proto.Message.Call.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -12342,6 +12343,7 @@ export namespace proto {
                 messageContextInfo?: (proto.MessageContextInfo.$Properties|null);
                 callEntryPoint?: (number|null);
                 callReason?: (string|null);
+                reasonForCalling?: (proto.Message.Call.ReasonForCalling.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -12357,8 +12359,38 @@ export namespace proto {
               messageContextInfo?: proto.MessageContextInfo.$Shape|null;
               callEntryPoint?: number|null;
               callReason?: string|null;
+              reasonForCalling?: proto.Message.Call.ReasonForCalling.$Shape|null;
               $unknowns?: Uint8Array[];
             };
+
+            interface IReasonForCalling extends proto.Message.Call.ReasonForCalling.$Properties {
+            }
+
+            class ReasonForCalling {
+                constructor(p?: proto.Message.Call.ReasonForCalling.$Properties);
+                $unknowns?: Uint8Array[];
+                callId?: (string|null);
+                revision?: (number|null);
+                reason?: (string|null);
+                static create(properties: proto.Message.Call.ReasonForCalling.$Shape): proto.Message.Call.ReasonForCalling & proto.Message.Call.ReasonForCalling.$Shape;
+                static create(properties?: proto.Message.Call.ReasonForCalling.$Properties): proto.Message.Call.ReasonForCalling;
+                static encode(m: proto.Message.Call.ReasonForCalling.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.Call.ReasonForCalling & proto.Message.Call.ReasonForCalling.$Shape;
+                static fromObject(d: { [k: string]: any }): proto.Message.Call.ReasonForCalling;
+                static toObject(m: proto.Message.Call.ReasonForCalling, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                toJSON(): { [k: string]: any };
+                static getTypeUrl(prefix?: string): string;
+            }
+
+            namespace ReasonForCalling {
+                interface $Properties {
+                    callId?: (string|null);
+                    revision?: (number|null);
+                    reason?: (string|null);
+                    $unknowns?: Uint8Array[];
+                }
+                type $Shape = proto.Message.Call.ReasonForCalling.$Properties;
+            }
         }
 
         interface ICallLogMessage extends proto.Message.CallLogMessage.$Properties {

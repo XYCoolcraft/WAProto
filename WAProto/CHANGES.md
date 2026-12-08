@@ -2,6 +2,22 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057894411 → 2.3000.1057982925
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (1)
+
+- Message.Call.ReasonForCalling
+
+### Field baru (1)
+
+- Message.Call.reasonForCalling = 13
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057671794 → 2.3000.1057894411
 
 By: https://t.me/XYCoolcrafts
@@ -453,9 +469,3 @@ By: https://t.me/XYCoolcrafts
 ### Field baru (1)
 
 - Conversation.unreadReplyToMyMessageCount = 70
-
-## 2.3000.1055812008 → 2.3000.1055852612
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.

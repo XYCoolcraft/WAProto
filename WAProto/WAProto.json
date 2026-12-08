@@ -21210,6 +21210,11 @@
                   "oneof": [
                     "callReason"
                   ]
+                },
+                "_reasonForCalling": {
+                  "oneof": [
+                    "reasonForCalling"
+                  ]
                 }
               },
               "fields": {
@@ -21295,6 +21300,57 @@
                   "id": 12,
                   "options": {
                     "proto3_optional": true
+                  }
+                },
+                "reasonForCalling": {
+                  "type": "ReasonForCalling",
+                  "id": 13,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              },
+              "nested": {
+                "ReasonForCalling": {
+                  "oneofs": {
+                    "_callId": {
+                      "oneof": [
+                        "callId"
+                      ]
+                    },
+                    "_revision": {
+                      "oneof": [
+                        "revision"
+                      ]
+                    },
+                    "_reason": {
+                      "oneof": [
+                        "reason"
+                      ]
+                    }
+                  },
+                  "fields": {
+                    "callId": {
+                      "type": "string",
+                      "id": 1,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "revision": {
+                      "type": "uint32",
+                      "id": 2,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "reason": {
+                      "type": "string",
+                      "id": 3,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    }
                   }
                 }
               }

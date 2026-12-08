@@ -1,7 +1,7 @@
 {
- "protoVersion": "2.3000.1057894411",
+ "protoVersion": "2.3000.1057982925",
  "counts": {
-  "messages": 939,
+  "messages": 940,
   "enums": 262
  },
  "fields": "[nomor, tipe, label]",
@@ -2748,7 +2748,13 @@
    "deeplinkPayload": [9, "string", "optional"],
    "messageContextInfo": [10, "MessageContextInfo", "optional"],
    "callEntryPoint": [11, "uint32", "optional"],
-   "callReason": [12, "string", "optional"]
+   "callReason": [12, "string", "optional"],
+   "reasonForCalling": [13, "ReasonForCalling", "optional"]
+  },
+  "Message.Call.ReasonForCalling": {
+   "callId": [1, "string", "optional"],
+   "revision": [2, "uint32", "optional"],
+   "reason": [3, "string", "optional"]
   },
   "Message.CallLogMessage": {
    "isVideo": [1, "bool", "optional"],
