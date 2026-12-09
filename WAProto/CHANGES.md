@@ -2,6 +2,16 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1057982925 → 2.3000.1058083549
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1057894411 → 2.3000.1057982925
 
 By: https://t.me/XYCoolcrafts
@@ -461,11 +471,3 @@ By: https://t.me/XYCoolcrafts
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1055852612 → 2.3000.1055923191
-
-By: https://t.me/XYCoolcrafts
-
-### Field baru (1)
-
-- Conversation.unreadReplyToMyMessageCount = 70
