@@ -215700,6 +215700,7 @@ export const proto = $root.proto = (() => {
         UserDataAccessProvisioningRequest.prototype.userJid = null;
         UserDataAccessProvisioningRequest.prototype.labyrinthReadBundle = null;
         UserDataAccessProvisioningRequest.prototype.userRootKey = null;
+        UserDataAccessProvisioningRequest.prototype.identityToken = null;
 
         let $oneOfFields;
 
@@ -215721,6 +215722,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         UserDataAccessProvisioningRequest.create = function(properties) {
             return new UserDataAccessProvisioningRequest(properties);
         };
@@ -215738,6 +215745,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.TEELabyrinthReadBundle.encode(m.labyrinthReadBundle, w.uint32(18).fork(), q + 1).ldelim();
             if (m.userRootKey != null && $Object.hasOwnProperty.call(m, "userRootKey"))
                 w.uint32(26).bytes(m.userRootKey);
+            if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken"))
+                $root.proto.IdentityToken.encode(m.identityToken, w.uint32(34).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -215792,6 +215801,13 @@ export const proto = $root.proto = (() => {
                         m._userRootKey = "userRootKey";
                         continue;
                     }
+                case 4: {
+                        if (u !== 2)
+                            break;
+                        m.identityToken = $root.proto.IdentityToken.decode(r, r.size(), $undefined, q + 1, m.identityToken);
+                        m._identityToken = "identityToken";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -215833,6 +215849,11 @@ export const proto = $root.proto = (() => {
                 else if (d.userRootKey.length >= 0)
                     m.userRootKey = d.userRootKey;
             }
+            if (d.identityToken != null) {
+                if (!$util.isObject(d.identityToken))
+                    throw $TypeError(".proto.UserDataAccessProvisioningRequest.identityToken: object expected");
+                m.identityToken = $root.proto.IdentityToken.fromObject(d.identityToken, q + 1);
+            }
             return m;
         };
 
@@ -215852,6 +215873,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.userRootKey != null && $Object.hasOwnProperty.call(m, "userRootKey")) {
                 d.userRootKey = o.bytes === $String ? $util.base64.encode(m.userRootKey, 0, m.userRootKey.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.userRootKey) : m.userRootKey;
+            }
+            if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken")) {
+                d.identityToken = $root.proto.IdentityToken.toObject(m.identityToken, o, q + 1);
             }
             return d;
         };

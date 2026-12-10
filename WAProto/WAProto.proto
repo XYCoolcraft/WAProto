@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1058083549
+/// WhatsApp Version: 2.3000.1058185128
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -9484,6 +9484,7 @@ message UserDataAccessProvisioningRequest {
     optional string userJid = 1;
     optional TEELabyrinthReadBundle labyrinthReadBundle = 2;
     optional bytes userRootKey = 3;
+    optional IdentityToken identityToken = 4;
 }
 
 message UserDataAccessProvisioningResponse {

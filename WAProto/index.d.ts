@@ -34013,6 +34013,7 @@ export namespace proto {
         userJid?: (string|null);
         labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
         userRootKey?: (Uint8Array|null);
+        identityToken?: (proto.IdentityToken.$Properties|null);
         static create(properties: proto.UserDataAccessProvisioningRequest.$Shape): proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape;
         static create(properties?: proto.UserDataAccessProvisioningRequest.$Properties): proto.UserDataAccessProvisioningRequest;
         static encode(m: proto.UserDataAccessProvisioningRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -34028,6 +34029,7 @@ export namespace proto {
             userJid?: (string|null);
             labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
             userRootKey?: (Uint8Array|null);
+            identityToken?: (proto.IdentityToken.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.UserDataAccessProvisioningRequest.$Properties;

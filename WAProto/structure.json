@@ -1,5 +1,5 @@
 {
- "protoVersion": "2.3000.1058083549",
+ "protoVersion": "2.3000.1058185128",
  "counts": {
   "messages": 940,
   "enums": 262
@@ -5956,7 +5956,8 @@
   "UserDataAccessProvisioningRequest": {
    "userJid": [1, "string", "optional"],
    "labyrinthReadBundle": [2, "TEELabyrinthReadBundle", "optional"],
-   "userRootKey": [3, "bytes", "optional"]
+   "userRootKey": [3, "bytes", "optional"],
+   "identityToken": [4, "IdentityToken", "optional"]
   },
   "UserDataAccessProvisioningResponse": {
    "status": [1, "Status", "optional"]

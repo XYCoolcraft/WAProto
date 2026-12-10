@@ -56149,6 +56149,11 @@
               "oneof": [
                 "userRootKey"
               ]
+            },
+            "_identityToken": {
+              "oneof": [
+                "identityToken"
+              ]
             }
           },
           "fields": {
@@ -56169,6 +56174,13 @@
             "userRootKey": {
               "type": "bytes",
               "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "identityToken": {
+              "type": "IdentityToken",
+              "id": 4,
               "options": {
                 "proto3_optional": true
               }
