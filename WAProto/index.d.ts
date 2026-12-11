@@ -4619,7 +4619,10 @@ export namespace proto {
                 WAIL = 38,
                 WORK_ANDROID = 39,
                 WORK_IOS = 40,
-                AUTOMOTIVE = 41
+                AUTOMOTIVE = 41,
+                WAIL_ALEXA = 42,
+                WAIL_WAI = 43,
+                WAIL_WINDOWS = 44
             }
 
             enum ReleaseChannel {
@@ -4960,6 +4963,7 @@ export namespace proto {
         publicKey?: (Uint8Array|null);
         deviceType?: (proto.DeviceProps.PlatformType|null);
         ref?: (string|null);
+        offeredSuite?: (proto.ShortcakeSuite|null);
         static create(properties: proto.CompanionEphemeralIdentity.$Shape): proto.CompanionEphemeralIdentity & proto.CompanionEphemeralIdentity.$Shape;
         static create(properties?: proto.CompanionEphemeralIdentity.$Properties): proto.CompanionEphemeralIdentity;
         static encode(m: proto.CompanionEphemeralIdentity.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -4975,6 +4979,7 @@ export namespace proto {
             publicKey?: (Uint8Array|null);
             deviceType?: (proto.DeviceProps.PlatformType|null);
             ref?: (string|null);
+            offeredSuite?: (proto.ShortcakeSuite|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.CompanionEphemeralIdentity.$Properties;
@@ -17756,6 +17761,7 @@ export namespace proto {
             localChatState?: (proto.Message.RequestWelcomeMessageMetadata.LocalChatState|null);
             welcomeTrigger?: (proto.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null);
             botAgentMetadata?: (proto.BotAgentMetadata.$Properties|null);
+            activationVariant?: (number|null);
             static create(properties: proto.Message.RequestWelcomeMessageMetadata.$Shape): proto.Message.RequestWelcomeMessageMetadata & proto.Message.RequestWelcomeMessageMetadata.$Shape;
             static create(properties?: proto.Message.RequestWelcomeMessageMetadata.$Properties): proto.Message.RequestWelcomeMessageMetadata;
             static encode(m: proto.Message.RequestWelcomeMessageMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -17771,6 +17777,7 @@ export namespace proto {
                 localChatState?: (proto.Message.RequestWelcomeMessageMetadata.LocalChatState|null);
                 welcomeTrigger?: (proto.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null);
                 botAgentMetadata?: (proto.BotAgentMetadata.$Properties|null);
+                activationVariant?: (number|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.Message.RequestWelcomeMessageMetadata.$Properties;
@@ -21897,6 +21904,8 @@ export namespace proto {
         $unknowns?: Uint8Array[];
         publicKey?: (Uint8Array|null);
         nonce?: (Uint8Array|null);
+        selectedSuite?: (proto.ShortcakeSuite|null);
+        handoffSkip?: (boolean|null);
         static create(properties: proto.PrimaryEphemeralIdentity.$Shape): proto.PrimaryEphemeralIdentity & proto.PrimaryEphemeralIdentity.$Shape;
         static create(properties?: proto.PrimaryEphemeralIdentity.$Properties): proto.PrimaryEphemeralIdentity;
         static encode(m: proto.PrimaryEphemeralIdentity.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -21911,6 +21920,8 @@ export namespace proto {
         interface $Properties {
             publicKey?: (Uint8Array|null);
             nonce?: (Uint8Array|null);
+            selectedSuite?: (proto.ShortcakeSuite|null);
+            handoffSkip?: (boolean|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.PrimaryEphemeralIdentity.$Properties;
@@ -21976,6 +21987,7 @@ export namespace proto {
         $unknowns?: Uint8Array[];
         companionEphemeralIdentity?: (Uint8Array|null);
         commitment?: (proto.CompanionCommitment.$Properties|null);
+        shortcakeMessage1?: (Uint8Array|null);
         static create(properties: proto.ProloguePayload.$Shape): proto.ProloguePayload & proto.ProloguePayload.$Shape;
         static create(properties?: proto.ProloguePayload.$Properties): proto.ProloguePayload;
         static encode(m: proto.ProloguePayload.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -21990,6 +22002,7 @@ export namespace proto {
         interface $Properties {
             companionEphemeralIdentity?: (Uint8Array|null);
             commitment?: (proto.CompanionCommitment.$Properties|null);
+            shortcakeMessage1?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.ProloguePayload.$Properties;
@@ -34992,5 +35005,36 @@ export namespace proto {
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.CompanionRecoverySessionSigned.$Properties;
+    }
+
+    interface IPrimaryPayload extends proto.PrimaryPayload.$Properties {
+    }
+
+    class PrimaryPayload {
+        constructor(p?: proto.PrimaryPayload.$Properties);
+        $unknowns?: Uint8Array[];
+        primaryEphemeralIdentity?: (Uint8Array|null);
+        shortcakeMessage2?: (Uint8Array|null);
+        static create(properties: proto.PrimaryPayload.$Shape): proto.PrimaryPayload & proto.PrimaryPayload.$Shape;
+        static create(properties?: proto.PrimaryPayload.$Properties): proto.PrimaryPayload;
+        static encode(m: proto.PrimaryPayload.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.PrimaryPayload & proto.PrimaryPayload.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.PrimaryPayload;
+        static toObject(m: proto.PrimaryPayload, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PrimaryPayload {
+        interface $Properties {
+            primaryEphemeralIdentity?: (Uint8Array|null);
+            shortcakeMessage2?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.PrimaryPayload.$Properties;
+    }
+
+    enum ShortcakeSuite {
+        XWING = 1
     }
 }

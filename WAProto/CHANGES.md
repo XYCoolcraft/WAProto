@@ -2,6 +2,33 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1058320968 → 2.3000.1058460987
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (2)
+
+- PrimaryPayload
+- ShortcakeSuite
+
+### Field baru (5)
+
+- CompanionEphemeralIdentity.offeredSuite = 4
+- Message.RequestWelcomeMessageMetadata.activationVariant = 4
+- PrimaryEphemeralIdentity.selectedSuite = 3
+- PrimaryEphemeralIdentity.handoffSkip = 4
+- ProloguePayload.shortcakeMessage1 = 3
+
+### Nilai enum baru (3)
+
+- ClientPayload.UserAgent.Platform.WAIL_ALEXA = 42
+- ClientPayload.UserAgent.Platform.WAIL_WAI = 43
+- ClientPayload.UserAgent.Platform.WAIL_WINDOWS = 44
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+
 ## 2.3000.1058185128 → 2.3000.1058320968
 
 By: https://t.me/XYCoolcrafts
@@ -451,12 +478,3 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-## 2.3000.1056075170 → 2.3000.1056166380
-
-By: https://t.me/XYCoolcrafts
-
-### Field baru (2)
-
-- PrepareAddPeerDeviceSuccess.identityBindingBlob = 5
-- PrepareAddPeerDeviceSuccess.bindingSigByLabyrinthDevice = 6

@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1058320968",
+ "protoVersion": "2.3000.1058460987",
  "counts": {
-  "messages": 940,
-  "enums": 262
+  "messages": 941,
+  "enums": 263
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -986,7 +986,8 @@
   "CompanionEphemeralIdentity": {
    "publicKey": [1, "bytes", "optional"],
    "deviceType": [2, "DeviceProps.PlatformType", "optional"],
-   "ref": [3, "string", "optional"]
+   "ref": [3, "string", "optional"],
+   "offeredSuite": [4, "ShortcakeSuite", "optional"]
   },
   "CompanionRecoverySession": {
    "recoverySessionPubKey": [1, "bytes", "optional"],
@@ -3738,7 +3739,8 @@
   "Message.RequestWelcomeMessageMetadata": {
    "localChatState": [1, "LocalChatState", "optional"],
    "welcomeTrigger": [2, "WelcomeTrigger", "optional"],
-   "botAgentMetadata": [3, "BotAgentMetadata", "optional"]
+   "botAgentMetadata": [3, "BotAgentMetadata", "optional"],
+   "activationVariant": [4, "uint32", "optional"]
   },
   "Message.RootSecretDistributeMessage": {
    "chatJid": [1, "string", "optional"]
@@ -4671,7 +4673,13 @@
   },
   "PrimaryEphemeralIdentity": {
    "publicKey": [1, "bytes", "optional"],
-   "nonce": [2, "bytes", "optional"]
+   "nonce": [2, "bytes", "optional"],
+   "selectedSuite": [3, "ShortcakeSuite", "optional"],
+   "handoffSkip": [4, "bool", "optional"]
+  },
+  "PrimaryPayload": {
+   "primaryEphemeralIdentity": [16, "bytes", "optional"],
+   "shortcakeMessage2": [17, "bytes", "optional"]
   },
   "ProcessedVideo": {
    "directPath": [1, "string", "optional"],
@@ -4685,7 +4693,8 @@
   },
   "ProloguePayload": {
    "companionEphemeralIdentity": [1, "bytes", "optional"],
-   "commitment": [2, "CompanionCommitment", "optional"]
+   "commitment": [2, "CompanionCommitment", "optional"],
+   "shortcakeMessage1": [3, "bytes", "optional"]
   },
   "Pushname": {
    "id": [1, "string", "optional"],
@@ -6795,7 +6804,10 @@
    "WAIL": 38,
    "WORK_ANDROID": 39,
    "WORK_IOS": 40,
-   "AUTOMOTIVE": 41
+   "AUTOMOTIVE": 41,
+   "WAIL_ALEXA": 42,
+   "WAIL_WAI": 43,
+   "WAIL_WINDOWS": 44
   },
   "ClientPayload.UserAgent.ReleaseChannel": {
    "RELEASE": 0,
@@ -7985,6 +7997,9 @@
   "SessionTransparencyType": {
    "UNKNOWN_TYPE": 0,
    "NY_AI_SAFETY_DISCLAIMER": 1
+  },
+  "ShortcakeSuite": {
+   "XWING": 1
   },
   "StatusAttribution.AiCreatedAttribution.Source": {
    "UNKNOWN": 0,

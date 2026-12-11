@@ -7353,7 +7353,10 @@
                     "WAIL": 38,
                     "WORK_ANDROID": 39,
                     "WORK_IOS": 40,
-                    "AUTOMOTIVE": 41
+                    "AUTOMOTIVE": 41,
+                    "WAIL_ALEXA": 42,
+                    "WAIL_WAI": 43,
+                    "WAIL_WINDOWS": 44
                   }
                 },
                 "ReleaseChannel": {
@@ -7884,6 +7887,11 @@
               "oneof": [
                 "ref"
               ]
+            },
+            "_offeredSuite": {
+              "oneof": [
+                "offeredSuite"
+              ]
             }
           },
           "fields": {
@@ -7904,6 +7912,13 @@
             "ref": {
               "type": "string",
               "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "offeredSuite": {
+              "type": "ShortcakeSuite",
+              "id": 4,
               "options": {
                 "proto3_optional": true
               }
@@ -30567,6 +30582,11 @@
                   "oneof": [
                     "botAgentMetadata"
                   ]
+                },
+                "_activationVariant": {
+                  "oneof": [
+                    "activationVariant"
+                  ]
                 }
               },
               "fields": {
@@ -30587,6 +30607,13 @@
                 "botAgentMetadata": {
                   "type": "BotAgentMetadata",
                   "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "activationVariant": {
+                  "type": "uint32",
+                  "id": 4,
                   "options": {
                     "proto3_optional": true
                   }
@@ -38052,6 +38079,16 @@
               "oneof": [
                 "nonce"
               ]
+            },
+            "_selectedSuite": {
+              "oneof": [
+                "selectedSuite"
+              ]
+            },
+            "_handoffSkip": {
+              "oneof": [
+                "handoffSkip"
+              ]
             }
           },
           "fields": {
@@ -38065,6 +38102,20 @@
             "nonce": {
               "type": "bytes",
               "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "selectedSuite": {
+              "type": "ShortcakeSuite",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "handoffSkip": {
+              "type": "bool",
+              "id": 4,
               "options": {
                 "proto3_optional": true
               }
@@ -38194,6 +38245,11 @@
               "oneof": [
                 "commitment"
               ]
+            },
+            "_shortcakeMessage1": {
+              "oneof": [
+                "shortcakeMessage1"
+              ]
             }
           },
           "fields": {
@@ -38207,6 +38263,13 @@
             "commitment": {
               "type": "CompanionCommitment",
               "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "shortcakeMessage1": {
+              "type": "bytes",
+              "id": 3,
               "options": {
                 "proto3_optional": true
               }
@@ -57450,6 +57513,41 @@
                 "proto3_optional": true
               }
             }
+          }
+        },
+        "PrimaryPayload": {
+          "oneofs": {
+            "_primaryEphemeralIdentity": {
+              "oneof": [
+                "primaryEphemeralIdentity"
+              ]
+            },
+            "_shortcakeMessage2": {
+              "oneof": [
+                "shortcakeMessage2"
+              ]
+            }
+          },
+          "fields": {
+            "primaryEphemeralIdentity": {
+              "type": "bytes",
+              "id": 16,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "shortcakeMessage2": {
+              "type": "bytes",
+              "id": 17,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "ShortcakeSuite": {
+          "values": {
+            "XWING": 1
           }
         }
       }
