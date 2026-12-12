@@ -1801,7 +1801,9 @@ export namespace proto {
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
             AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
-            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
+            AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99
         }
     }
 
@@ -2639,6 +2641,7 @@ export namespace proto {
         responseStoppedByUser?: (boolean|null);
         internalMetadata?: (Uint8Array|null);
         interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
+        responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
         static create(properties: proto.BotMetadata.$Shape): proto.BotMetadata & proto.BotMetadata.$Shape;
         static create(properties?: proto.BotMetadata.$Properties): proto.BotMetadata;
         static encode(m: proto.BotMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -2696,6 +2699,7 @@ export namespace proto {
             responseStoppedByUser?: (boolean|null);
             internalMetadata?: (Uint8Array|null);
             interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
+            responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.BotMetadata.$Properties;
@@ -5770,7 +5774,8 @@ export namespace proto {
             STREAMED_VIDEO_CHILD = 12,
             ORIGINAL_VIDEO_CHILD = 13,
             ORIGINAL_IMAGE_CHILD = 14,
-            STREAMED_HEVC_VIDEO_CHILD = 15
+            STREAMED_HEVC_VIDEO_CHILD = 15,
+            AVIF_IMAGE_CHILD = 16
         }
 
         interface IPartiallySelectedContent extends proto.ContextInfo.PartiallySelectedContent.$Properties {
@@ -19335,7 +19340,8 @@ export namespace proto {
             STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
             ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
-            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25,
+            AVIF_IMAGE_DUAL_UPLOAD = 26
         }
     }
 
@@ -20954,7 +20960,8 @@ export namespace proto {
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003,
         HATCH_CVM_SECRET_ACTION = 101,
-        BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102
+        BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
+        TEE_CLUSTER_ASSIGNMENT_ACTION = 103
     }
 
     interface INoiseCertificate extends proto.NoiseCertificate.$Properties {
@@ -23598,6 +23605,7 @@ export namespace proto {
         sharedDeviceSecretAction?: (proto.SyncActionValue.SharedDeviceSecretAction.$Properties|null);
         hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
+        teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
         static create(properties: proto.SyncActionValue.$Shape): proto.SyncActionValue & proto.SyncActionValue.$Shape;
         static create(properties?: proto.SyncActionValue.$Properties): proto.SyncActionValue;
         static encode(m: proto.SyncActionValue.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -23703,6 +23711,7 @@ export namespace proto {
             sharedDeviceSecretAction?: (proto.SyncActionValue.SharedDeviceSecretAction.$Properties|null);
             hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
             businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
+            teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -23799,6 +23808,7 @@ export namespace proto {
           sharedDeviceSecretAction?: proto.SyncActionValue.SharedDeviceSecretAction.$Shape|null;
           hatchCvmSecretAction?: proto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
+          teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -26852,6 +26862,35 @@ export namespace proto {
                 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
             }
+        }
+
+        interface ITeeClusterAssignmentAction extends proto.SyncActionValue.TeeClusterAssignmentAction.$Properties {
+        }
+
+        class TeeClusterAssignmentAction {
+            constructor(p?: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties);
+            $unknowns?: Uint8Array[];
+            clusterId?: (Uint8Array|null);
+            membershipPublicKey?: (Uint8Array|null);
+            tier?: (string|null);
+            static create(properties: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape): proto.SyncActionValue.TeeClusterAssignmentAction & proto.SyncActionValue.TeeClusterAssignmentAction.$Shape;
+            static create(properties?: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties): proto.SyncActionValue.TeeClusterAssignmentAction;
+            static encode(m: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.TeeClusterAssignmentAction & proto.SyncActionValue.TeeClusterAssignmentAction.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.SyncActionValue.TeeClusterAssignmentAction;
+            static toObject(m: proto.SyncActionValue.TeeClusterAssignmentAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace TeeClusterAssignmentAction {
+            interface $Properties {
+                clusterId?: (Uint8Array|null);
+                membershipPublicKey?: (Uint8Array|null);
+                tier?: (string|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.SyncActionValue.TeeClusterAssignmentAction.$Properties;
         }
     }
 
@@ -33126,6 +33165,7 @@ export namespace proto {
         toolCallInfo: proto.TEEToolCallInfo.$Properties[];
         e2EMessage?: (Uint8Array|null);
         retrievalRank?: (number|null);
+        senderDeviceId?: (number|null);
         static create(properties: proto.TEEMessage.$Shape): proto.TEEMessage & proto.TEEMessage.$Shape;
         static create(properties?: proto.TEEMessage.$Properties): proto.TEEMessage;
         static encode(m: proto.TEEMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33156,6 +33196,7 @@ export namespace proto {
             toolCallInfo?: (proto.TEEToolCallInfo.$Properties[]|null);
             e2EMessage?: (Uint8Array|null);
             retrievalRank?: (number|null);
+            senderDeviceId?: (number|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -33177,6 +33218,7 @@ export namespace proto {
           toolCallInfo?: proto.TEEToolCallInfo.$Shape[]|null;
           e2EMessage?: Uint8Array|null;
           retrievalRank?: number|null;
+          senderDeviceId?: number|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -35036,5 +35078,142 @@ export namespace proto {
 
     enum ShortcakeSuite {
         XWING = 1
+    }
+
+    interface IBotResponsePartMetadata extends proto.BotResponsePartMetadata.$Properties {
+    }
+
+    class BotResponsePartMetadata {
+        constructor(p?: proto.BotResponsePartMetadata.$Properties);
+        $unknowns?: Uint8Array[];
+        morePartsExpected?: (boolean|null);
+        static create(properties: proto.BotResponsePartMetadata.$Shape): proto.BotResponsePartMetadata & proto.BotResponsePartMetadata.$Shape;
+        static create(properties?: proto.BotResponsePartMetadata.$Properties): proto.BotResponsePartMetadata;
+        static encode(m: proto.BotResponsePartMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.BotResponsePartMetadata & proto.BotResponsePartMetadata.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.BotResponsePartMetadata;
+        static toObject(m: proto.BotResponsePartMetadata, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace BotResponsePartMetadata {
+        interface $Properties {
+            morePartsExpected?: (boolean|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.BotResponsePartMetadata.$Properties;
+    }
+
+    enum TEESendOutcome {
+        TEE_SEND_OUTCOME_UNKNOWN = 0,
+        TEE_SEND_OUTCOME_ACCEPTED = 1,
+        TEE_SEND_OUTCOME_REFUSED_RETRYABLE = 2,
+        TEE_SEND_OUTCOME_REFUSED_PERMANENT = 3
+    }
+
+    enum TEESendReason {
+        TEE_SEND_REASON_UNSPECIFIED = 0,
+        TEE_SEND_REASON_ACCEPTED = 1,
+        TEE_SEND_REASON_TEE_GS_BUSY = 2,
+        TEE_SEND_REASON_CALLER_REFUSED = 3,
+        TEE_SEND_REASON_INVALID_REQUEST = 4,
+        TEE_SEND_REASON_RECIPIENT_REFUSED = 5,
+        TEE_SEND_REASON_WASS_UNAVAILABLE = 6,
+        TEE_SEND_REASON_OUTCOME_UNKNOWN = 7
+    }
+
+    interface ITEEServerInitiatedOutcome extends proto.TEEServerInitiatedOutcome.$Properties {
+    }
+
+    class TEEServerInitiatedOutcome {
+        constructor(p?: proto.TEEServerInitiatedOutcome.$Properties);
+        $unknowns?: Uint8Array[];
+        messageId?: (string|null);
+        outcome?: (proto.TEESendOutcome|null);
+        reason?: (proto.TEESendReason|null);
+        static create(properties: proto.TEEServerInitiatedOutcome.$Shape): proto.TEEServerInitiatedOutcome & proto.TEEServerInitiatedOutcome.$Shape;
+        static create(properties?: proto.TEEServerInitiatedOutcome.$Properties): proto.TEEServerInitiatedOutcome;
+        static encode(m: proto.TEEServerInitiatedOutcome.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TEEServerInitiatedOutcome & proto.TEEServerInitiatedOutcome.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TEEServerInitiatedOutcome;
+        static toObject(m: proto.TEEServerInitiatedOutcome, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEServerInitiatedOutcome {
+        interface $Properties {
+            messageId?: (string|null);
+            outcome?: (proto.TEESendOutcome|null);
+            reason?: (proto.TEESendReason|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TEEServerInitiatedOutcome.$Properties;
+    }
+
+    interface ITEEServerInitiatedSendRequest extends proto.TEEServerInitiatedSendRequest.$Properties {
+    }
+
+    class TEEServerInitiatedSendRequest {
+        constructor(p?: proto.TEEServerInitiatedSendRequest.$Properties);
+        $unknowns?: Uint8Array[];
+        senderJid?: (string|null);
+        chatJid?: (string|null);
+        threadKey?: (string|null);
+        senderDeviceId?: (number|null);
+        responses: proto.TEEResponse.$Properties[];
+        static create(properties: proto.TEEServerInitiatedSendRequest.$Shape): proto.TEEServerInitiatedSendRequest & proto.TEEServerInitiatedSendRequest.$Shape;
+        static create(properties?: proto.TEEServerInitiatedSendRequest.$Properties): proto.TEEServerInitiatedSendRequest;
+        static encode(m: proto.TEEServerInitiatedSendRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TEEServerInitiatedSendRequest & proto.TEEServerInitiatedSendRequest.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TEEServerInitiatedSendRequest;
+        static toObject(m: proto.TEEServerInitiatedSendRequest, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEServerInitiatedSendRequest {
+        interface $Properties {
+            senderJid?: (string|null);
+            chatJid?: (string|null);
+            threadKey?: (string|null);
+            senderDeviceId?: (number|null);
+            responses?: (proto.TEEResponse.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = {
+          senderJid?: string|null;
+          chatJid?: string|null;
+          threadKey?: string|null;
+          senderDeviceId?: number|null;
+          responses?: proto.TEEResponse.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    interface ITEEServerInitiatedSendResponse extends proto.TEEServerInitiatedSendResponse.$Properties {
+    }
+
+    class TEEServerInitiatedSendResponse {
+        constructor(p?: proto.TEEServerInitiatedSendResponse.$Properties);
+        $unknowns?: Uint8Array[];
+        outcomes: proto.TEEServerInitiatedOutcome.$Properties[];
+        static create(properties: proto.TEEServerInitiatedSendResponse.$Shape): proto.TEEServerInitiatedSendResponse & proto.TEEServerInitiatedSendResponse.$Shape;
+        static create(properties?: proto.TEEServerInitiatedSendResponse.$Properties): proto.TEEServerInitiatedSendResponse;
+        static encode(m: proto.TEEServerInitiatedSendResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TEEServerInitiatedSendResponse & proto.TEEServerInitiatedSendResponse.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TEEServerInitiatedSendResponse;
+        static toObject(m: proto.TEEServerInitiatedSendResponse, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEServerInitiatedSendResponse {
+        interface $Properties {
+            outcomes?: (proto.TEEServerInitiatedOutcome.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.TEEServerInitiatedSendResponse.$Properties;
     }
 }

@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1058460987",
+ "protoVersion": "2.3000.1058617510",
  "counts": {
-  "messages": 941,
-  "enums": 263
+  "messages": 946,
+  "enums": 265
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -564,6 +564,7 @@
    "botHistoryShareMetadata": [43, "BotHistoryShareMetadata", "optional"],
    "responseStoppedByUser": [44, "bool", "optional"],
    "interjectionMetadata": [45, "BotInterjectionMetadata", "optional"],
+   "responsePartMetadata": [46, "BotResponsePartMetadata", "optional"],
    "internalMetadata": [999, "bytes", "optional"]
   },
   "BotMetricsMetadata": {
@@ -667,6 +668,9 @@
   "BotResolvedToolCallMetadata": {
    "toolCallId": [1, "string", "optional"],
    "resolutionDataSerialized": [2, "string", "optional"]
+  },
+  "BotResponsePartMetadata": {
+   "morePartsExpected": [1, "bool", "optional"]
   },
   "BotSessionMetadata": {
    "sessionId": [1, "string", "optional"],
@@ -5124,7 +5128,8 @@
    "communityNestingStateAction": [99, "CommunityNestingStateAction", "optional"],
    "sharedDeviceSecretAction": [100, "SharedDeviceSecretAction", "optional"],
    "hatchCvmSecretAction": [101, "HatchCVMSecretAction", "optional"],
-   "businessFolderChatPreferenceAction": [102, "BusinessFolderChatPreferenceAction", "optional"]
+   "businessFolderChatPreferenceAction": [102, "BusinessFolderChatPreferenceAction", "optional"],
+   "teeClusterAssignmentAction": [103, "TeeClusterAssignmentAction", "optional"]
   },
   "SyncActionValue.AgentAction": {
    "name": [1, "string", "optional"],
@@ -5559,6 +5564,11 @@
    "lastSystemMessageTimestamp": [2, "int64", "optional"],
    "messages": [3, "SyncActionValue.SyncActionMessage", "repeated"]
   },
+  "SyncActionValue.TeeClusterAssignmentAction": {
+   "clusterId": [1, "bytes", "optional"],
+   "membershipPublicKey": [2, "bytes", "optional"],
+   "tier": [3, "string", "optional"]
+  },
   "SyncActionValue.ThreadPinAction": {
    "pinned": [1, "bool", "optional"]
   },
@@ -5740,7 +5750,8 @@
    "teeMediaInfo": [15, "TEEMediaInfo", "repeated"],
    "toolCallInfo": [16, "TEEToolCallInfo", "repeated"],
    "e2EMessage": [17, "bytes", "optional"],
-   "retrievalRank": [19, "int32", "optional"]
+   "retrievalRank": [19, "int32", "optional"],
+   "senderDeviceId": [22, "uint32", "optional"]
   },
   "TEEMessageAddon": {
    "targetMessageId": [1, "string", "optional"],
@@ -5835,6 +5846,21 @@
    "botFbid": [7, "string", "optional"],
    "encCount": [8, "int32", "optional"],
    "threadKey": [9, "string", "optional"]
+  },
+  "TEEServerInitiatedOutcome": {
+   "messageId": [1, "string", "optional"],
+   "outcome": [2, "TEESendOutcome", "optional"],
+   "reason": [3, "TEESendReason", "optional"]
+  },
+  "TEEServerInitiatedSendRequest": {
+   "senderJid": [1, "string", "optional"],
+   "chatJid": [2, "string", "optional"],
+   "threadKey": [3, "string", "optional"],
+   "senderDeviceId": [4, "uint32", "optional"],
+   "responses": [5, "TEEResponse", "repeated"]
+  },
+  "TEEServerInitiatedSendResponse": {
+   "outcomes": [1, "TEEServerInitiatedOutcome", "repeated"]
   },
   "TEETelemetry": {
    "toolCalls": [1, "TEEToolCallInfo", "repeated"],
@@ -6436,7 +6462,9 @@
    "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED": 94,
    "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED": 95,
    "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96,
-   "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97
+   "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97,
+   "AI_MUSE_WALLET_SETUP_UR_ENABLED": 98,
+   "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED": 99
   },
   "BotDocumentMessageMetadata.DocumentPluginType": {
    "TEXT_EXTRACTION": 0,
@@ -6906,7 +6934,8 @@
    "STREAMED_VIDEO_CHILD": 12,
    "ORIGINAL_VIDEO_CHILD": 13,
    "ORIGINAL_IMAGE_CHILD": 14,
-   "STREAMED_HEVC_VIDEO_CHILD": 15
+   "STREAMED_HEVC_VIDEO_CHILD": 15,
+   "AVIF_IMAGE_CHILD": 16
   },
   "ContextInfo.QuotedType": {
    "EXPLICIT": 0,
@@ -7723,7 +7752,8 @@
    "STREAMED_HD_VIDEO_DUAL_UPLOAD": 22,
    "ORIGINAL_VIDEO_DUAL_UPLOAD": 23,
    "ORIGINAL_IMAGE_DUAL_UPLOAD": 24,
-   "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25
+   "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25,
+   "AVIF_IMAGE_DUAL_UPLOAD": 26
   },
   "MessageContextInfo.MessageAddonExpiryType": {
    "STATIC": 1,
@@ -7846,6 +7876,7 @@
    "SHARED_DEVICE_SECRET_ACTION": 100,
    "HATCH_CVM_SECRET_ACTION": 101,
    "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
+   "TEE_CLUSTER_ASSIGNMENT_ACTION": 103,
    "SHARE_OWN_PN": 10001,
    "BUSINESS_BROADCAST_ACTION": 10002,
    "AI_THREAD_DELETE_ACTION": 10003
@@ -8311,6 +8342,22 @@
    "FAILED_CANNED_RESPONSE": 9,
    "IN_PROGRESS_REASONING": 10,
    "FAILURE_INCOMPLETE_RESPONSE": 11
+  },
+  "TEESendOutcome": {
+   "TEE_SEND_OUTCOME_UNKNOWN": 0,
+   "TEE_SEND_OUTCOME_ACCEPTED": 1,
+   "TEE_SEND_OUTCOME_REFUSED_RETRYABLE": 2,
+   "TEE_SEND_OUTCOME_REFUSED_PERMANENT": 3
+  },
+  "TEESendReason": {
+   "TEE_SEND_REASON_UNSPECIFIED": 0,
+   "TEE_SEND_REASON_ACCEPTED": 1,
+   "TEE_SEND_REASON_TEE_GS_BUSY": 2,
+   "TEE_SEND_REASON_CALLER_REFUSED": 3,
+   "TEE_SEND_REASON_INVALID_REQUEST": 4,
+   "TEE_SEND_REASON_RECIPIENT_REFUSED": 5,
+   "TEE_SEND_REASON_WASS_UNAVAILABLE": 6,
+   "TEE_SEND_REASON_OUTCOME_UNKNOWN": 7
   },
   "ThreadID.ThreadType": {
    "UNKNOWN": 0,

@@ -2499,7 +2499,9 @@
                 "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED": 94,
                 "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED": 95,
                 "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED": 96,
-                "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97
+                "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97,
+                "AI_MUSE_WALLET_SETUP_UR_ENABLED": 98,
+                "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED": 99
               }
             }
           }
@@ -3729,6 +3731,11 @@
               "oneof": [
                 "interjectionMetadata"
               ]
+            },
+            "_responsePartMetadata": {
+              "oneof": [
+                "responsePartMetadata"
+              ]
             }
           },
           "fields": {
@@ -4043,6 +4050,13 @@
             "interjectionMetadata": {
               "type": "BotInterjectionMetadata",
               "id": 45,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "responsePartMetadata": {
+              "type": "BotResponsePartMetadata",
+              "id": 46,
               "options": {
                 "proto3_optional": true
               }
@@ -9904,7 +9918,8 @@
                 "STREAMED_VIDEO_CHILD": 12,
                 "ORIGINAL_VIDEO_CHILD": 13,
                 "ORIGINAL_IMAGE_CHILD": 14,
-                "STREAMED_HEVC_VIDEO_CHILD": 15
+                "STREAMED_HEVC_VIDEO_CHILD": 15,
+                "AVIF_IMAGE_CHILD": 16
               }
             },
             "PartiallySelectedContent": {
@@ -33332,7 +33347,8 @@
                 "STREAMED_HD_VIDEO_DUAL_UPLOAD": 22,
                 "ORIGINAL_VIDEO_DUAL_UPLOAD": 23,
                 "ORIGINAL_IMAGE_DUAL_UPLOAD": 24,
-                "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25
+                "STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25,
+                "AVIF_IMAGE_DUAL_UPLOAD": 26
               }
             }
           }
@@ -36407,7 +36423,8 @@
             "BUSINESS_BROADCAST_ACTION": 10002,
             "AI_THREAD_DELETE_ACTION": 10003,
             "HATCH_CVM_SECRET_ACTION": 101,
-            "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102
+            "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
+            "TEE_CLUSTER_ASSIGNMENT_ACTION": 103
           }
         },
         "NoiseCertificate": {
@@ -40994,6 +41011,11 @@
               "oneof": [
                 "businessFolderChatPreferenceAction"
               ]
+            },
+            "_teeClusterAssignmentAction": {
+              "oneof": [
+                "teeClusterAssignmentAction"
+              ]
             }
           },
           "fields": {
@@ -41644,6 +41666,13 @@
             "businessFolderChatPreferenceAction": {
               "type": "BusinessFolderChatPreferenceAction",
               "id": 102,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "teeClusterAssignmentAction": {
+              "type": "TeeClusterAssignmentAction",
+              "id": 103,
               "options": {
                 "proto3_optional": true
               }
@@ -45585,6 +45614,48 @@
                     "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC": 1,
                     "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX": 2,
                     "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS": 3
+                  }
+                }
+              }
+            },
+            "TeeClusterAssignmentAction": {
+              "oneofs": {
+                "_clusterId": {
+                  "oneof": [
+                    "clusterId"
+                  ]
+                },
+                "_membershipPublicKey": {
+                  "oneof": [
+                    "membershipPublicKey"
+                  ]
+                },
+                "_tier": {
+                  "oneof": [
+                    "tier"
+                  ]
+                }
+              },
+              "fields": {
+                "clusterId": {
+                  "type": "bytes",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "membershipPublicKey": {
+                  "type": "bytes",
+                  "id": 2,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "tier": {
+                  "type": "string",
+                  "id": 3,
+                  "options": {
+                    "proto3_optional": true
                   }
                 }
               }
@@ -54871,6 +54942,11 @@
               "oneof": [
                 "retrievalRank"
               ]
+            },
+            "_senderDeviceId": {
+              "oneof": [
+                "senderDeviceId"
+              ]
             }
           },
           "fields": {
@@ -54984,6 +55060,13 @@
             "retrievalRank": {
               "type": "int32",
               "id": 19,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "senderDeviceId": {
+              "type": "uint32",
+              "id": 22,
               "options": {
                 "proto3_optional": true
               }
@@ -57548,6 +57631,154 @@
         "ShortcakeSuite": {
           "values": {
             "XWING": 1
+          }
+        },
+        "BotResponsePartMetadata": {
+          "oneofs": {
+            "_morePartsExpected": {
+              "oneof": [
+                "morePartsExpected"
+              ]
+            }
+          },
+          "fields": {
+            "morePartsExpected": {
+              "type": "bool",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "TEESendOutcome": {
+          "values": {
+            "TEE_SEND_OUTCOME_UNKNOWN": 0,
+            "TEE_SEND_OUTCOME_ACCEPTED": 1,
+            "TEE_SEND_OUTCOME_REFUSED_RETRYABLE": 2,
+            "TEE_SEND_OUTCOME_REFUSED_PERMANENT": 3
+          }
+        },
+        "TEESendReason": {
+          "values": {
+            "TEE_SEND_REASON_UNSPECIFIED": 0,
+            "TEE_SEND_REASON_ACCEPTED": 1,
+            "TEE_SEND_REASON_TEE_GS_BUSY": 2,
+            "TEE_SEND_REASON_CALLER_REFUSED": 3,
+            "TEE_SEND_REASON_INVALID_REQUEST": 4,
+            "TEE_SEND_REASON_RECIPIENT_REFUSED": 5,
+            "TEE_SEND_REASON_WASS_UNAVAILABLE": 6,
+            "TEE_SEND_REASON_OUTCOME_UNKNOWN": 7
+          }
+        },
+        "TEEServerInitiatedOutcome": {
+          "oneofs": {
+            "_messageId": {
+              "oneof": [
+                "messageId"
+              ]
+            },
+            "_outcome": {
+              "oneof": [
+                "outcome"
+              ]
+            },
+            "_reason": {
+              "oneof": [
+                "reason"
+              ]
+            }
+          },
+          "fields": {
+            "messageId": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "outcome": {
+              "type": "TEESendOutcome",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "reason": {
+              "type": "TEESendReason",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "TEEServerInitiatedSendRequest": {
+          "oneofs": {
+            "_senderJid": {
+              "oneof": [
+                "senderJid"
+              ]
+            },
+            "_chatJid": {
+              "oneof": [
+                "chatJid"
+              ]
+            },
+            "_threadKey": {
+              "oneof": [
+                "threadKey"
+              ]
+            },
+            "_senderDeviceId": {
+              "oneof": [
+                "senderDeviceId"
+              ]
+            }
+          },
+          "fields": {
+            "senderJid": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatJid": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "threadKey": {
+              "type": "string",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "senderDeviceId": {
+              "type": "uint32",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "responses": {
+              "rule": "repeated",
+              "type": "TEEResponse",
+              "id": 5
+            }
+          }
+        },
+        "TEEServerInitiatedSendResponse": {
+          "fields": {
+            "outcomes": {
+              "rule": "repeated",
+              "type": "TEEServerInitiatedOutcome",
+              "id": 1
+            }
           }
         }
       }
