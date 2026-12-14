@@ -2,6 +2,29 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1058852182 → 2.3000.1058888057
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1058800092 → 2.3000.1058852182
 
 By: https://t.me/XYCoolcrafts
@@ -529,16 +552,6 @@ By: https://t.me/XYCoolcrafts
 ### Field baru (1)
 
 - Message.StickerPackMessage.Sticker.audio = 8
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1056391422 → 2.3000.1056409569
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 
