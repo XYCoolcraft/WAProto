@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1058888057",
+ "protoVersion": "2.3000.1059074161",
  "counts": {
-  "messages": 946,
-  "enums": 265
+  "messages": 949,
+  "enums": 267
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -287,6 +287,13 @@
    "senderAuthPubKey": [4, "bytes", "optional"],
    "nextEpochId": [5, "uint64", "optional"]
   },
+  "AgentStateRootProvisioningRequest": {
+   "agentStateRootKey": [1, "bytes", "optional"],
+   "identityToken": [2, "IdentityToken", "optional"]
+  },
+  "AgentStateRootProvisioningResponse": {
+   "status": [1, "Status", "optional"]
+  },
   "AggregationData": {
    "key": [1, "bytes", "optional"],
    "value": [2, "int32", "optional"]
@@ -565,6 +572,7 @@
    "responseStoppedByUser": [44, "bool", "optional"],
    "interjectionMetadata": [45, "BotInterjectionMetadata", "optional"],
    "responsePartMetadata": [46, "BotResponsePartMetadata", "optional"],
+   "promptTemplateMetadata": [47, "BotPromptTemplateMetadata", "optional"],
    "internalMetadata": [999, "bytes", "optional"]
   },
   "BotMetricsMetadata": {
@@ -635,6 +643,9 @@
   },
   "BotPromptSuggestions": {
    "suggestions": [1, "BotPromptSuggestion", "repeated"]
+  },
+  "BotPromptTemplateMetadata": {
+   "promptKey": [1, "string", "optional"]
   },
   "BotPttPromptMetadata": {
    "transcript": [1, "string", "optional"]
@@ -5834,7 +5845,8 @@
    "dynamicArtifactDigests": [5, "DynamicArtifactDigest", "repeated"],
    "violationSignal": [6, "ViolationSignal", "optional"],
    "telemetry": [7, "TEETelemetry", "optional"],
-   "isLastChunk": [8, "bool", "optional"]
+   "isLastChunk": [8, "bool", "optional"],
+   "admissionRefusalReason": [9, "TEEAdmissionRefusalReason", "optional"]
   },
   "TEERoutingRT2DispatchPayload": {
    "teeIkId": [1, "string", "optional"],
@@ -5992,10 +6004,12 @@
    "userJid": [1, "string", "optional"],
    "labyrinthReadBundle": [2, "TEELabyrinthReadBundle", "optional"],
    "userRootKey": [3, "bytes", "optional"],
-   "identityToken": [4, "IdentityToken", "optional"]
+   "identityToken": [4, "IdentityToken", "optional"],
+   "agentStateRootEnrollment": [5, "AgentStateRootProvisioningRequest", "optional"]
   },
   "UserDataAccessProvisioningResponse": {
-   "status": [1, "Status", "optional"]
+   "status": [1, "Status", "optional"],
+   "agentStateRootEnrollment": [2, "AgentStateRootProvisioningResponse", "optional"]
   },
   "UserPassword": {
    "encoding": [1, "Encoding", "optional"],
@@ -6323,6 +6337,16 @@
    "AGE_UNKNOWN": 0,
    "AGE_OVER_18": 1,
    "AGE_UNDER_18": 2
+  },
+  "AgentStateRootProvisioningResponse.Status": {
+   "STATUS_UNSPECIFIED": 0,
+   "STATUS_STORED": 2,
+   "STATUS_INVALID_REQUEST": 3,
+   "STATUS_AUTH_REQUIRED": 4,
+   "STATUS_INVALID_PROOF": 6,
+   "STATUS_NO_CLUSTER": 8,
+   "STATUS_CONFLICT": 9,
+   "STATUS_RETRY": 10
   },
   "AletheiaResponse.ValidationResult.ResultCode": {
    "RESULT_CODE_UNSPECIFIED": 0,
@@ -8291,6 +8315,10 @@
   "SyncdMutation.SyncdOperation": {
    "SET": 0,
    "REMOVE": 1
+  },
+  "TEEAdmissionRefusalReason": {
+   "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED": 0,
+   "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED": 1
   },
   "TEEClientSurface": {
    "TEE_CLIENT_UNKNOWN": 0,

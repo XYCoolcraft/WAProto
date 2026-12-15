@@ -2642,6 +2642,7 @@ export namespace proto {
         internalMetadata?: (Uint8Array|null);
         interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
         responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
+        promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
         static create(properties: proto.BotMetadata.$Shape): proto.BotMetadata & proto.BotMetadata.$Shape;
         static create(properties?: proto.BotMetadata.$Properties): proto.BotMetadata;
         static encode(m: proto.BotMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -2700,6 +2701,7 @@ export namespace proto {
             internalMetadata?: (Uint8Array|null);
             interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
             responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
+            promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.BotMetadata.$Properties;
@@ -33597,6 +33599,7 @@ export namespace proto {
         violationSignal?: (proto.ViolationSignal.$Properties|null);
         telemetry?: (proto.TEETelemetry.$Properties|null);
         isLastChunk?: (boolean|null);
+        admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
         static create(properties: proto.TEEResponseMetadata.$Shape): proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape;
         static create(properties?: proto.TEEResponseMetadata.$Properties): proto.TEEResponseMetadata;
         static encode(m: proto.TEEResponseMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33617,6 +33620,7 @@ export namespace proto {
             violationSignal?: (proto.ViolationSignal.$Properties|null);
             telemetry?: (proto.TEETelemetry.$Properties|null);
             isLastChunk?: (boolean|null);
+            admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.TEEResponseMetadata.$Properties;
@@ -34069,6 +34073,7 @@ export namespace proto {
         labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
         userRootKey?: (Uint8Array|null);
         identityToken?: (proto.IdentityToken.$Properties|null);
+        agentStateRootEnrollment?: (proto.AgentStateRootProvisioningRequest.$Properties|null);
         static create(properties: proto.UserDataAccessProvisioningRequest.$Shape): proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape;
         static create(properties?: proto.UserDataAccessProvisioningRequest.$Properties): proto.UserDataAccessProvisioningRequest;
         static encode(m: proto.UserDataAccessProvisioningRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -34085,6 +34090,7 @@ export namespace proto {
             labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
             userRootKey?: (Uint8Array|null);
             identityToken?: (proto.IdentityToken.$Properties|null);
+            agentStateRootEnrollment?: (proto.AgentStateRootProvisioningRequest.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.UserDataAccessProvisioningRequest.$Properties;
@@ -34097,6 +34103,7 @@ export namespace proto {
         constructor(p?: proto.UserDataAccessProvisioningResponse.$Properties);
         $unknowns?: Uint8Array[];
         status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+        agentStateRootEnrollment?: (proto.AgentStateRootProvisioningResponse.$Properties|null);
         static create(properties: proto.UserDataAccessProvisioningResponse.$Shape): proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape;
         static create(properties?: proto.UserDataAccessProvisioningResponse.$Properties): proto.UserDataAccessProvisioningResponse;
         static encode(m: proto.UserDataAccessProvisioningResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -34110,6 +34117,7 @@ export namespace proto {
     namespace UserDataAccessProvisioningResponse {
         interface $Properties {
             status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+            agentStateRootEnrollment?: (proto.AgentStateRootProvisioningResponse.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.UserDataAccessProvisioningResponse.$Properties;
@@ -35215,5 +35223,98 @@ export namespace proto {
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.TEEServerInitiatedSendResponse.$Properties;
+    }
+
+    interface IAgentStateRootProvisioningRequest extends proto.AgentStateRootProvisioningRequest.$Properties {
+    }
+
+    class AgentStateRootProvisioningRequest {
+        constructor(p?: proto.AgentStateRootProvisioningRequest.$Properties);
+        $unknowns?: Uint8Array[];
+        agentStateRootKey?: (Uint8Array|null);
+        identityToken?: (proto.IdentityToken.$Properties|null);
+        static create(properties: proto.AgentStateRootProvisioningRequest.$Shape): proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape;
+        static create(properties?: proto.AgentStateRootProvisioningRequest.$Properties): proto.AgentStateRootProvisioningRequest;
+        static encode(m: proto.AgentStateRootProvisioningRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.AgentStateRootProvisioningRequest;
+        static toObject(m: proto.AgentStateRootProvisioningRequest, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningRequest {
+        interface $Properties {
+            agentStateRootKey?: (Uint8Array|null);
+            identityToken?: (proto.IdentityToken.$Properties|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.AgentStateRootProvisioningRequest.$Properties;
+    }
+
+    interface IAgentStateRootProvisioningResponse extends proto.AgentStateRootProvisioningResponse.$Properties {
+    }
+
+    class AgentStateRootProvisioningResponse {
+        constructor(p?: proto.AgentStateRootProvisioningResponse.$Properties);
+        $unknowns?: Uint8Array[];
+        status?: (proto.AgentStateRootProvisioningResponse.Status|null);
+        static create(properties: proto.AgentStateRootProvisioningResponse.$Shape): proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape;
+        static create(properties?: proto.AgentStateRootProvisioningResponse.$Properties): proto.AgentStateRootProvisioningResponse;
+        static encode(m: proto.AgentStateRootProvisioningResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.AgentStateRootProvisioningResponse;
+        static toObject(m: proto.AgentStateRootProvisioningResponse, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningResponse {
+        interface $Properties {
+            status?: (proto.AgentStateRootProvisioningResponse.Status|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.AgentStateRootProvisioningResponse.$Properties;
+
+        enum Status {
+            STATUS_UNSPECIFIED = 0,
+            STATUS_STORED = 2,
+            STATUS_INVALID_REQUEST = 3,
+            STATUS_AUTH_REQUIRED = 4,
+            STATUS_INVALID_PROOF = 6,
+            STATUS_NO_CLUSTER = 8,
+            STATUS_CONFLICT = 9,
+            STATUS_RETRY = 10
+        }
+    }
+
+    interface IBotPromptTemplateMetadata extends proto.BotPromptTemplateMetadata.$Properties {
+    }
+
+    class BotPromptTemplateMetadata {
+        constructor(p?: proto.BotPromptTemplateMetadata.$Properties);
+        $unknowns?: Uint8Array[];
+        promptKey?: (string|null);
+        static create(properties: proto.BotPromptTemplateMetadata.$Shape): proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape;
+        static create(properties?: proto.BotPromptTemplateMetadata.$Properties): proto.BotPromptTemplateMetadata;
+        static encode(m: proto.BotPromptTemplateMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.BotPromptTemplateMetadata;
+        static toObject(m: proto.BotPromptTemplateMetadata, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace BotPromptTemplateMetadata {
+        interface $Properties {
+            promptKey?: (string|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.BotPromptTemplateMetadata.$Properties;
+    }
+
+    enum TEEAdmissionRefusalReason {
+        TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED = 0,
+        TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED = 1
     }
 }

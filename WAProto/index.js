@@ -15703,6 +15703,7 @@ export const proto = $root.proto = (() => {
         BotMetadata.prototype.internalMetadata = null;
         BotMetadata.prototype.interjectionMetadata = null;
         BotMetadata.prototype.responsePartMetadata = null;
+        BotMetadata.prototype.promptTemplateMetadata = null;
 
         let $oneOfFields;
 
@@ -15982,6 +15983,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotMetadata.prototype, "_promptTemplateMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["promptTemplateMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         BotMetadata.create = function(properties) {
             return new BotMetadata(properties);
         };
@@ -16083,6 +16090,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.BotInterjectionMetadata.encode(m.interjectionMetadata, w.uint32(362).fork(), q + 1).ldelim();
             if (m.responsePartMetadata != null && $Object.hasOwnProperty.call(m, "responsePartMetadata"))
                 $root.proto.BotResponsePartMetadata.encode(m.responsePartMetadata, w.uint32(370).fork(), q + 1).ldelim();
+            if (m.promptTemplateMetadata != null && $Object.hasOwnProperty.call(m, "promptTemplateMetadata"))
+                $root.proto.BotPromptTemplateMetadata.encode(m.promptTemplateMetadata, w.uint32(378).fork(), q + 1).ldelim();
             if (m.internalMetadata != null && $Object.hasOwnProperty.call(m, "internalMetadata"))
                 w.uint32(7994).bytes(m.internalMetadata);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
@@ -16440,6 +16449,13 @@ export const proto = $root.proto = (() => {
                         m._responsePartMetadata = "responsePartMetadata";
                         continue;
                     }
+                case 47: {
+                        if (u !== 2)
+                            break;
+                        m.promptTemplateMetadata = $root.proto.BotPromptTemplateMetadata.decode(r, r.size(), $undefined, q + 1, m.promptTemplateMetadata);
+                        m._promptTemplateMetadata = "promptTemplateMetadata";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -16685,6 +16701,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.BotMetadata.responsePartMetadata: object expected");
                 m.responsePartMetadata = $root.proto.BotResponsePartMetadata.fromObject(d.responsePartMetadata, q + 1);
             }
+            if (d.promptTemplateMetadata != null) {
+                if (!$util.isObject(d.promptTemplateMetadata))
+                    throw $TypeError(".proto.BotMetadata.promptTemplateMetadata: object expected");
+                m.promptTemplateMetadata = $root.proto.BotPromptTemplateMetadata.fromObject(d.promptTemplateMetadata, q + 1);
+            }
             return m;
         };
 
@@ -16830,6 +16851,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.responsePartMetadata != null && $Object.hasOwnProperty.call(m, "responsePartMetadata")) {
                 d.responsePartMetadata = $root.proto.BotResponsePartMetadata.toObject(m.responsePartMetadata, o, q + 1);
+            }
+            if (m.promptTemplateMetadata != null && $Object.hasOwnProperty.call(m, "promptTemplateMetadata")) {
+                d.promptTemplateMetadata = $root.proto.BotPromptTemplateMetadata.toObject(m.promptTemplateMetadata, o, q + 1);
             }
             if (m.internalMetadata != null && $Object.hasOwnProperty.call(m, "internalMetadata")) {
                 d.internalMetadata = o.bytes === $String ? $util.base64.encode(m.internalMetadata, 0, m.internalMetadata.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.internalMetadata) : m.internalMetadata;
@@ -212958,6 +212982,7 @@ export const proto = $root.proto = (() => {
         TEEResponseMetadata.prototype.violationSignal = null;
         TEEResponseMetadata.prototype.telemetry = null;
         TEEResponseMetadata.prototype.isLastChunk = null;
+        TEEResponseMetadata.prototype.admissionRefusalReason = null;
 
         let $oneOfFields;
 
@@ -212997,6 +213022,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEResponseMetadata.prototype, "_admissionRefusalReason", {
+            get: $util.oneOfGetter($oneOfFields = ["admissionRefusalReason"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         TEEResponseMetadata.create = function(properties) {
             return new TEEResponseMetadata(properties);
         };
@@ -213028,6 +213059,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.TEETelemetry.encode(m.telemetry, w.uint32(58).fork(), q + 1).ldelim();
             if (m.isLastChunk != null && $Object.hasOwnProperty.call(m, "isLastChunk"))
                 w.uint32(64).bool(m.isLastChunk);
+            if (m.admissionRefusalReason != null && $Object.hasOwnProperty.call(m, "admissionRefusalReason"))
+                w.uint32(72).int32(m.admissionRefusalReason);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -213117,6 +213150,13 @@ export const proto = $root.proto = (() => {
                             break;
                         m.isLastChunk = r.bool();
                         m._isLastChunk = "isLastChunk";
+                        continue;
+                    }
+                case 9: {
+                        if (u !== 0)
+                            break;
+                        m.admissionRefusalReason = r.int32();
+                        m._admissionRefusalReason = "admissionRefusalReason";
                         continue;
                     }
                 }
@@ -213241,6 +213281,19 @@ export const proto = $root.proto = (() => {
             if (d.isLastChunk != null) {
                 m.isLastChunk = $Boolean(d.isLastChunk);
             }
+            switch (d.admissionRefusalReason) {
+            case "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED":
+            case 0:
+                m.admissionRefusalReason = 0;
+                break;
+            case "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED":
+            case 1:
+                m.admissionRefusalReason = 1;
+                break;
+            default:
+                if (typeof d.admissionRefusalReason === "number" && (d.admissionRefusalReason | 0) === d.admissionRefusalReason)
+                    m.admissionRefusalReason = d.admissionRefusalReason;
+            }
             return m;
         };
 
@@ -213285,6 +213338,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.isLastChunk != null && $Object.hasOwnProperty.call(m, "isLastChunk")) {
                 d.isLastChunk = m.isLastChunk;
+            }
+            if (m.admissionRefusalReason != null && $Object.hasOwnProperty.call(m, "admissionRefusalReason")) {
+                d.admissionRefusalReason = o.enums === $String ? $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] === $undefined ? m.admissionRefusalReason : $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] : m.admissionRefusalReason;
             }
             return d;
         };
@@ -216118,6 +216174,7 @@ export const proto = $root.proto = (() => {
         UserDataAccessProvisioningRequest.prototype.labyrinthReadBundle = null;
         UserDataAccessProvisioningRequest.prototype.userRootKey = null;
         UserDataAccessProvisioningRequest.prototype.identityToken = null;
+        UserDataAccessProvisioningRequest.prototype.agentStateRootEnrollment = null;
 
         let $oneOfFields;
 
@@ -216145,6 +216202,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_agentStateRootEnrollment", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootEnrollment"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         UserDataAccessProvisioningRequest.create = function(properties) {
             return new UserDataAccessProvisioningRequest(properties);
         };
@@ -216164,6 +216227,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(26).bytes(m.userRootKey);
             if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken"))
                 $root.proto.IdentityToken.encode(m.identityToken, w.uint32(34).fork(), q + 1).ldelim();
+            if (m.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(m, "agentStateRootEnrollment"))
+                $root.proto.AgentStateRootProvisioningRequest.encode(m.agentStateRootEnrollment, w.uint32(42).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -216225,6 +216290,13 @@ export const proto = $root.proto = (() => {
                         m._identityToken = "identityToken";
                         continue;
                     }
+                case 5: {
+                        if (u !== 2)
+                            break;
+                        m.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningRequest.decode(r, r.size(), $undefined, q + 1, m.agentStateRootEnrollment);
+                        m._agentStateRootEnrollment = "agentStateRootEnrollment";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -216271,6 +216343,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.UserDataAccessProvisioningRequest.identityToken: object expected");
                 m.identityToken = $root.proto.IdentityToken.fromObject(d.identityToken, q + 1);
             }
+            if (d.agentStateRootEnrollment != null) {
+                if (!$util.isObject(d.agentStateRootEnrollment))
+                    throw $TypeError(".proto.UserDataAccessProvisioningRequest.agentStateRootEnrollment: object expected");
+                m.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningRequest.fromObject(d.agentStateRootEnrollment, q + 1);
+            }
             return m;
         };
 
@@ -216293,6 +216370,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken")) {
                 d.identityToken = $root.proto.IdentityToken.toObject(m.identityToken, o, q + 1);
+            }
+            if (m.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(m, "agentStateRootEnrollment")) {
+                d.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningRequest.toObject(m.agentStateRootEnrollment, o, q + 1);
             }
             return d;
         };
@@ -216320,12 +216400,19 @@ export const proto = $root.proto = (() => {
         };
 
         UserDataAccessProvisioningResponse.prototype.status = null;
+        UserDataAccessProvisioningResponse.prototype.agentStateRootEnrollment = null;
 
         let $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(UserDataAccessProvisioningResponse.prototype, "_status", {
             get: $util.oneOfGetter($oneOfFields = ["status"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningResponse.prototype, "_agentStateRootEnrollment", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootEnrollment"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -216342,6 +216429,8 @@ export const proto = $root.proto = (() => {
                 throw $Error("max depth exceeded");
             if (m.status != null && $Object.hasOwnProperty.call(m, "status"))
                 w.uint32(8).int32(m.status);
+            if (m.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(m, "agentStateRootEnrollment"))
+                $root.proto.AgentStateRootProvisioningResponse.encode(m.agentStateRootEnrollment, w.uint32(18).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -216380,6 +216469,13 @@ export const proto = $root.proto = (() => {
                             break;
                         m.status = r.int32();
                         m._status = "status";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningResponse.decode(r, r.size(), $undefined, q + 1, m.agentStateRootEnrollment);
+                        m._agentStateRootEnrollment = "agentStateRootEnrollment";
                         continue;
                     }
                 }
@@ -216434,6 +216530,11 @@ export const proto = $root.proto = (() => {
                 if (typeof d.status === "number" && (d.status | 0) === d.status)
                     m.status = d.status;
             }
+            if (d.agentStateRootEnrollment != null) {
+                if (!$util.isObject(d.agentStateRootEnrollment))
+                    throw $TypeError(".proto.UserDataAccessProvisioningResponse.agentStateRootEnrollment: object expected");
+                m.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningResponse.fromObject(d.agentStateRootEnrollment, q + 1);
+            }
             return m;
         };
 
@@ -216447,6 +216548,9 @@ export const proto = $root.proto = (() => {
             var d = {};
             if (m.status != null && $Object.hasOwnProperty.call(m, "status")) {
                 d.status = o.enums === $String ? $root.proto.UserDataAccessProvisioningResponse.Status[m.status] === $undefined ? m.status : $root.proto.UserDataAccessProvisioningResponse.Status[m.status] : m.status;
+            }
+            if (m.agentStateRootEnrollment != null && $Object.hasOwnProperty.call(m, "agentStateRootEnrollment")) {
+                d.agentStateRootEnrollment = $root.proto.AgentStateRootProvisioningResponse.toObject(m.agentStateRootEnrollment, o, q + 1);
             }
             return d;
         };
@@ -223409,6 +223513,483 @@ export const proto = $root.proto = (() => {
         };
 
         return TEEServerInitiatedSendResponse;
+    })();
+
+    proto.AgentStateRootProvisioningRequest = (function() {
+
+        const AgentStateRootProvisioningRequest = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        AgentStateRootProvisioningRequest.prototype.agentStateRootKey = null;
+        AgentStateRootProvisioningRequest.prototype.identityToken = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningRequest.prototype, "_agentStateRootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        AgentStateRootProvisioningRequest.create = function(properties) {
+            return new AgentStateRootProvisioningRequest(properties);
+        };
+
+        AgentStateRootProvisioningRequest.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.agentStateRootKey != null && $Object.hasOwnProperty.call(m, "agentStateRootKey"))
+                w.uint32(10).bytes(m.agentStateRootKey);
+            if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken"))
+                $root.proto.IdentityToken.encode(m.identityToken, w.uint32(18).fork(), q + 1).ldelim();
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        AgentStateRootProvisioningRequest.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.AgentStateRootProvisioningRequest();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.agentStateRootKey = r.bytes();
+                        m._agentStateRootKey = "agentStateRootKey";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.identityToken = $root.proto.IdentityToken.decode(r, r.size(), $undefined, q + 1, m.identityToken);
+                        m._identityToken = "identityToken";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        AgentStateRootProvisioningRequest.fromObject = function (d, q) {
+            if (d instanceof $root.proto.AgentStateRootProvisioningRequest)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.AgentStateRootProvisioningRequest: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.AgentStateRootProvisioningRequest();
+            if (d.agentStateRootKey != null) {
+                if (typeof d.agentStateRootKey === "string")
+                    $util.base64.decode(d.agentStateRootKey, m.agentStateRootKey = $util.newBuffer($util.base64.length(d.agentStateRootKey)), 0);
+                else if (d.agentStateRootKey.length >= 0)
+                    m.agentStateRootKey = d.agentStateRootKey;
+            }
+            if (d.identityToken != null) {
+                if (!$util.isObject(d.identityToken))
+                    throw $TypeError(".proto.AgentStateRootProvisioningRequest.identityToken: object expected");
+                m.identityToken = $root.proto.IdentityToken.fromObject(d.identityToken, q + 1);
+            }
+            return m;
+        };
+
+        AgentStateRootProvisioningRequest.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.agentStateRootKey != null && $Object.hasOwnProperty.call(m, "agentStateRootKey")) {
+                d.agentStateRootKey = o.bytes === $String ? $util.base64.encode(m.agentStateRootKey, 0, m.agentStateRootKey.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.agentStateRootKey) : m.agentStateRootKey;
+            }
+            if (m.identityToken != null && $Object.hasOwnProperty.call(m, "identityToken")) {
+                d.identityToken = $root.proto.IdentityToken.toObject(m.identityToken, o, q + 1);
+            }
+            return d;
+        };
+
+        AgentStateRootProvisioningRequest.prototype.toJSON = function() {
+            return AgentStateRootProvisioningRequest.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        AgentStateRootProvisioningRequest.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.AgentStateRootProvisioningRequest";
+        };
+
+        return AgentStateRootProvisioningRequest;
+    })();
+
+    proto.AgentStateRootProvisioningResponse = (function() {
+
+        const AgentStateRootProvisioningResponse = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        AgentStateRootProvisioningResponse.prototype.status = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AgentStateRootProvisioningResponse.prototype, "_status", {
+            get: $util.oneOfGetter($oneOfFields = ["status"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        AgentStateRootProvisioningResponse.create = function(properties) {
+            return new AgentStateRootProvisioningResponse(properties);
+        };
+
+        AgentStateRootProvisioningResponse.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.status != null && $Object.hasOwnProperty.call(m, "status"))
+                w.uint32(8).int32(m.status);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        AgentStateRootProvisioningResponse.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m, v;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.AgentStateRootProvisioningResponse();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 0)
+                            break;
+                        m.status = r.int32();
+                        m._status = "status";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        AgentStateRootProvisioningResponse.fromObject = function (d, q) {
+            if (d instanceof $root.proto.AgentStateRootProvisioningResponse)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.AgentStateRootProvisioningResponse: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.AgentStateRootProvisioningResponse();
+            switch (d.status) {
+            case "STATUS_UNSPECIFIED":
+            case 0:
+                m.status = 0;
+                break;
+            case "STATUS_STORED":
+            case 2:
+                m.status = 2;
+                break;
+            case "STATUS_INVALID_REQUEST":
+            case 3:
+                m.status = 3;
+                break;
+            case "STATUS_AUTH_REQUIRED":
+            case 4:
+                m.status = 4;
+                break;
+            case "STATUS_INVALID_PROOF":
+            case 6:
+                m.status = 6;
+                break;
+            case "STATUS_NO_CLUSTER":
+            case 8:
+                m.status = 8;
+                break;
+            case "STATUS_CONFLICT":
+            case 9:
+                m.status = 9;
+                break;
+            case "STATUS_RETRY":
+            case 10:
+                m.status = 10;
+                break;
+            default:
+                if (typeof d.status === "number" && (d.status | 0) === d.status)
+                    m.status = d.status;
+            }
+            return m;
+        };
+
+        AgentStateRootProvisioningResponse.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.status != null && $Object.hasOwnProperty.call(m, "status")) {
+                d.status = o.enums === $String ? $root.proto.AgentStateRootProvisioningResponse.Status[m.status] === $undefined ? m.status : $root.proto.AgentStateRootProvisioningResponse.Status[m.status] : m.status;
+            }
+            return d;
+        };
+
+        AgentStateRootProvisioningResponse.prototype.toJSON = function() {
+            return AgentStateRootProvisioningResponse.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        AgentStateRootProvisioningResponse.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.AgentStateRootProvisioningResponse";
+        };
+
+        AgentStateRootProvisioningResponse.Status = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "STATUS_UNSPECIFIED"] = 0;
+            values[valuesById[2] = "STATUS_STORED"] = 2;
+            values[valuesById[3] = "STATUS_INVALID_REQUEST"] = 3;
+            values[valuesById[4] = "STATUS_AUTH_REQUIRED"] = 4;
+            values[valuesById[6] = "STATUS_INVALID_PROOF"] = 6;
+            values[valuesById[8] = "STATUS_NO_CLUSTER"] = 8;
+            values[valuesById[9] = "STATUS_CONFLICT"] = 9;
+            values[valuesById[10] = "STATUS_RETRY"] = 10;
+            return values;
+        })();
+
+        return AgentStateRootProvisioningResponse;
+    })();
+
+    proto.BotPromptTemplateMetadata = (function() {
+
+        const BotPromptTemplateMetadata = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        BotPromptTemplateMetadata.prototype.promptKey = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotPromptTemplateMetadata.prototype, "_promptKey", {
+            get: $util.oneOfGetter($oneOfFields = ["promptKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        BotPromptTemplateMetadata.create = function(properties) {
+            return new BotPromptTemplateMetadata(properties);
+        };
+
+        BotPromptTemplateMetadata.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.promptKey != null && $Object.hasOwnProperty.call(m, "promptKey"))
+                w.uint32(10).string(m.promptKey);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        BotPromptTemplateMetadata.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.BotPromptTemplateMetadata();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.promptKey = r.stringVerify();
+                        m._promptKey = "promptKey";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        BotPromptTemplateMetadata.fromObject = function (d, q) {
+            if (d instanceof $root.proto.BotPromptTemplateMetadata)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.BotPromptTemplateMetadata: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.BotPromptTemplateMetadata();
+            if (d.promptKey != null) {
+                m.promptKey = $String(d.promptKey);
+            }
+            return m;
+        };
+
+        BotPromptTemplateMetadata.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.promptKey != null && $Object.hasOwnProperty.call(m, "promptKey")) {
+                d.promptKey = m.promptKey;
+            }
+            return d;
+        };
+
+        BotPromptTemplateMetadata.prototype.toJSON = function() {
+            return BotPromptTemplateMetadata.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        BotPromptTemplateMetadata.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.BotPromptTemplateMetadata";
+        };
+
+        return BotPromptTemplateMetadata;
+    })();
+
+    proto.TEEAdmissionRefusalReason = (function() {
+        const valuesById = $Object.create(null), values = $Object.create(valuesById);
+        values[valuesById[0] = "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED"] = 0;
+        values[valuesById[1] = "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED"] = 1;
+        return values;
     })();
 
     return proto;

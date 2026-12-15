@@ -3736,6 +3736,11 @@
               "oneof": [
                 "responsePartMetadata"
               ]
+            },
+            "_promptTemplateMetadata": {
+              "oneof": [
+                "promptTemplateMetadata"
+              ]
             }
           },
           "fields": {
@@ -4057,6 +4062,13 @@
             "responsePartMetadata": {
               "type": "BotResponsePartMetadata",
               "id": 46,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "promptTemplateMetadata": {
+              "type": "BotPromptTemplateMetadata",
+              "id": 47,
               "options": {
                 "proto3_optional": true
               }
@@ -55654,6 +55666,11 @@
               "oneof": [
                 "isLastChunk"
               ]
+            },
+            "_admissionRefusalReason": {
+              "oneof": [
+                "admissionRefusalReason"
+              ]
             }
           },
           "fields": {
@@ -55705,6 +55722,13 @@
             "isLastChunk": {
               "type": "bool",
               "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "admissionRefusalReason": {
+              "type": "TEEAdmissionRefusalReason",
+              "id": 9,
               "options": {
                 "proto3_optional": true
               }
@@ -56300,6 +56324,11 @@
               "oneof": [
                 "identityToken"
               ]
+            },
+            "_agentStateRootEnrollment": {
+              "oneof": [
+                "agentStateRootEnrollment"
+              ]
             }
           },
           "fields": {
@@ -56330,6 +56359,13 @@
               "options": {
                 "proto3_optional": true
               }
+            },
+            "agentStateRootEnrollment": {
+              "type": "AgentStateRootProvisioningRequest",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
             }
           }
         },
@@ -56339,12 +56375,24 @@
               "oneof": [
                 "status"
               ]
+            },
+            "_agentStateRootEnrollment": {
+              "oneof": [
+                "agentStateRootEnrollment"
+              ]
             }
           },
           "fields": {
             "status": {
               "type": "Status",
               "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "agentStateRootEnrollment": {
+              "type": "AgentStateRootProvisioningResponse",
+              "id": 2,
               "options": {
                 "proto3_optional": true
               }
@@ -57779,6 +57827,92 @@
               "type": "TEEServerInitiatedOutcome",
               "id": 1
             }
+          }
+        },
+        "AgentStateRootProvisioningRequest": {
+          "oneofs": {
+            "_agentStateRootKey": {
+              "oneof": [
+                "agentStateRootKey"
+              ]
+            },
+            "_identityToken": {
+              "oneof": [
+                "identityToken"
+              ]
+            }
+          },
+          "fields": {
+            "agentStateRootKey": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "identityToken": {
+              "type": "IdentityToken",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "AgentStateRootProvisioningResponse": {
+          "oneofs": {
+            "_status": {
+              "oneof": [
+                "status"
+              ]
+            }
+          },
+          "fields": {
+            "status": {
+              "type": "Status",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "Status": {
+              "values": {
+                "STATUS_UNSPECIFIED": 0,
+                "STATUS_STORED": 2,
+                "STATUS_INVALID_REQUEST": 3,
+                "STATUS_AUTH_REQUIRED": 4,
+                "STATUS_INVALID_PROOF": 6,
+                "STATUS_NO_CLUSTER": 8,
+                "STATUS_CONFLICT": 9,
+                "STATUS_RETRY": 10
+              }
+            }
+          }
+        },
+        "BotPromptTemplateMetadata": {
+          "oneofs": {
+            "_promptKey": {
+              "oneof": [
+                "promptKey"
+              ]
+            }
+          },
+          "fields": {
+            "promptKey": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "TEEAdmissionRefusalReason": {
+          "values": {
+            "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED": 0,
+            "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED": 1
           }
         }
       }
