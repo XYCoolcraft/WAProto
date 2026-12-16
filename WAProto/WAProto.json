@@ -36449,7 +36449,8 @@
             "HATCH_CVM_SECRET_ACTION": 101,
             "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
             "TEE_CLUSTER_ASSIGNMENT_ACTION": 103,
-            "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION": 104
+            "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION": 104,
+            "LABEL_SCHEDULE_ACTION": 105
           }
         },
         "NoiseCertificate": {
@@ -41046,6 +41047,11 @@
               "oneof": [
                 "channelsFolderChatPreferenceAction"
               ]
+            },
+            "_labelScheduleAction": {
+              "oneof": [
+                "labelScheduleAction"
+              ]
             }
           },
           "fields": {
@@ -41710,6 +41716,13 @@
             "channelsFolderChatPreferenceAction": {
               "type": "ChannelsFolderChatPreferenceAction",
               "id": 104,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "labelScheduleAction": {
+              "type": "LabelScheduleAction",
+              "id": 105,
               "options": {
                 "proto3_optional": true
               }
@@ -45720,6 +45733,121 @@
                     "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN": 0,
                     "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY": 1,
                     "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS": 2
+                  }
+                }
+              }
+            },
+            "LabelScheduleAction": {
+              "oneofs": {
+                "_notificationScheduleEnabled": {
+                  "oneof": [
+                    "notificationScheduleEnabled"
+                  ]
+                },
+                "_muteOutside": {
+                  "oneof": [
+                    "muteOutside"
+                  ]
+                },
+                "_hideOutside": {
+                  "oneof": [
+                    "hideOutside"
+                  ]
+                },
+                "_unmutedUntilMs": {
+                  "oneof": [
+                    "unmutedUntilMs"
+                  ]
+                },
+                "_unhiddenUntilMs": {
+                  "oneof": [
+                    "unhiddenUntilMs"
+                  ]
+                }
+              },
+              "fields": {
+                "notificationScheduleEnabled": {
+                  "type": "bool",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "windows": {
+                  "rule": "repeated",
+                  "type": "ScheduleWindow",
+                  "id": 2
+                },
+                "muteOutside": {
+                  "type": "bool",
+                  "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "hideOutside": {
+                  "type": "bool",
+                  "id": 4,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "unmutedUntilMs": {
+                  "type": "int64",
+                  "id": 5,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "unhiddenUntilMs": {
+                  "type": "int64",
+                  "id": 6,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              },
+              "nested": {
+                "ScheduleWindow": {
+                  "oneofs": {
+                    "_days": {
+                      "oneof": [
+                        "days"
+                      ]
+                    },
+                    "_startMinutes": {
+                      "oneof": [
+                        "startMinutes"
+                      ]
+                    },
+                    "_endMinutes": {
+                      "oneof": [
+                        "endMinutes"
+                      ]
+                    }
+                  },
+                  "fields": {
+                    "days": {
+                      "type": "int32",
+                      "id": 1,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "startMinutes": {
+                      "type": "int32",
+                      "id": 2,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "endMinutes": {
+                      "type": "int32",
+                      "id": 3,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    }
                   }
                 }
               }

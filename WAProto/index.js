@@ -133251,6 +133251,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
+        values[valuesById[105] = "LABEL_SCHEDULE_ACTION"] = 105;
         return values;
     })();
 
@@ -149710,6 +149711,7 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
         SyncActionValue.prototype.teeClusterAssignmentAction = null;
         SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
+        SyncActionValue.prototype.labelScheduleAction = null;
 
         let $oneOfFields;
 
@@ -150283,6 +150285,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_labelScheduleAction", {
+            get: $util.oneOfGetter($oneOfFields = ["labelScheduleAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         SyncActionValue.create = function(properties) {
             return new SyncActionValue(properties);
         };
@@ -150484,6 +150492,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(m.teeClusterAssignmentAction, w.uint32(826).fork(), q + 1).ldelim();
             if (m.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction"))
                 $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(m.channelsFolderChatPreferenceAction, w.uint32(834).fork(), q + 1).ldelim();
+            if (m.labelScheduleAction != null && $Object.hasOwnProperty.call(m, "labelScheduleAction"))
+                $root.proto.SyncActionValue.LabelScheduleAction.encode(m.labelScheduleAction, w.uint32(842).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -151182,6 +151192,13 @@ export const proto = $root.proto = (() => {
                         m._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
                         continue;
                     }
+                case 105: {
+                        if (u !== 2)
+                            break;
+                        m.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.decode(r, r.size(), $undefined, q + 1, m.labelScheduleAction);
+                        m._labelScheduleAction = "labelScheduleAction";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -151689,6 +151706,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
                 m.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(d.channelsFolderChatPreferenceAction, q + 1);
             }
+            if (d.labelScheduleAction != null) {
+                if (!$util.isObject(d.labelScheduleAction))
+                    throw $TypeError(".proto.SyncActionValue.labelScheduleAction: object expected");
+                m.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.fromObject(d.labelScheduleAction, q + 1);
+            }
             return m;
         };
 
@@ -151989,6 +152011,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction")) {
                 d.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(m.channelsFolderChatPreferenceAction, o, q + 1);
+            }
+            if (m.labelScheduleAction != null && $Object.hasOwnProperty.call(m, "labelScheduleAction")) {
+                d.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.toObject(m.labelScheduleAction, o, q + 1);
             }
             return d;
         };
@@ -170572,6 +170597,459 @@ export const proto = $root.proto = (() => {
             })();
 
             return ChannelsFolderChatPreferenceAction;
+        })();
+
+        SyncActionValue.LabelScheduleAction = (function() {
+
+            const LabelScheduleAction = function (p) {
+                this.windows = [];
+                if (p)
+                    for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            };
+
+            LabelScheduleAction.prototype.notificationScheduleEnabled = null;
+            LabelScheduleAction.prototype.windows = $util.emptyArray;
+            LabelScheduleAction.prototype.muteOutside = null;
+            LabelScheduleAction.prototype.hideOutside = null;
+            LabelScheduleAction.prototype.unmutedUntilMs = null;
+            LabelScheduleAction.prototype.unhiddenUntilMs = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_notificationScheduleEnabled", {
+                get: $util.oneOfGetter($oneOfFields = ["notificationScheduleEnabled"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_muteOutside", {
+                get: $util.oneOfGetter($oneOfFields = ["muteOutside"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_hideOutside", {
+                get: $util.oneOfGetter($oneOfFields = ["hideOutside"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_unmutedUntilMs", {
+                get: $util.oneOfGetter($oneOfFields = ["unmutedUntilMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_unhiddenUntilMs", {
+                get: $util.oneOfGetter($oneOfFields = ["unhiddenUntilMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            LabelScheduleAction.create = function(properties) {
+                return new LabelScheduleAction(properties);
+            };
+
+            LabelScheduleAction.encode = function (m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (m.notificationScheduleEnabled != null && $Object.hasOwnProperty.call(m, "notificationScheduleEnabled"))
+                    w.uint32(8).bool(m.notificationScheduleEnabled);
+                if (m.windows != null && m.windows.length) {
+                    for (var i = 0; i < m.windows.length; ++i)
+                        $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.encode(m.windows[i], w.uint32(18).fork(), q + 1).ldelim();
+                }
+                if (m.muteOutside != null && $Object.hasOwnProperty.call(m, "muteOutside"))
+                    w.uint32(24).bool(m.muteOutside);
+                if (m.hideOutside != null && $Object.hasOwnProperty.call(m, "hideOutside"))
+                    w.uint32(32).bool(m.hideOutside);
+                if (m.unmutedUntilMs != null && $Object.hasOwnProperty.call(m, "unmutedUntilMs"))
+                    w.uint32(40).int64(m.unmutedUntilMs);
+                if (m.unhiddenUntilMs != null && $Object.hasOwnProperty.call(m, "unhiddenUntilMs"))
+                    w.uint32(48).int64(m.unhiddenUntilMs);
+                if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                    for (var i = 0; i < m.$unknowns.length; ++i)
+                        w.raw(m.$unknowns[i]);
+                return w;
+            };
+
+            LabelScheduleAction.decode = function (r, l, z, q, g) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (q === $undefined)
+                    q = 0;
+                if (q > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var c, m;
+                if (l === $undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw $RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = g || new $root.proto.SyncActionValue.LabelScheduleAction();
+                while (r.pos < c) {
+                    var s = r.pos;
+                    var t = r.tag();
+                    if (t === z) {
+                        z = $undefined;
+                        break;
+                    }
+                    var u = t & 7;
+                    switch (t >>>= 3) {
+                    case 1: {
+                            if (u !== 0)
+                                break;
+                            m.notificationScheduleEnabled = r.bool();
+                            m._notificationScheduleEnabled = "notificationScheduleEnabled";
+                            continue;
+                        }
+                    case 2: {
+                            if (u !== 2)
+                                break;
+                            if (!(m.windows && m.windows.length))
+                                m.windows = [];
+                            m.windows.push($root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.decode(r, r.size(), $undefined, q + 1));
+                            continue;
+                        }
+                    case 3: {
+                            if (u !== 0)
+                                break;
+                            m.muteOutside = r.bool();
+                            m._muteOutside = "muteOutside";
+                            continue;
+                        }
+                    case 4: {
+                            if (u !== 0)
+                                break;
+                            m.hideOutside = r.bool();
+                            m._hideOutside = "hideOutside";
+                            continue;
+                        }
+                    case 5: {
+                            if (u !== 0)
+                                break;
+                            m.unmutedUntilMs = r.int64();
+                            m._unmutedUntilMs = "unmutedUntilMs";
+                            continue;
+                        }
+                    case 6: {
+                            if (u !== 0)
+                                break;
+                            m.unhiddenUntilMs = r.int64();
+                            m._unhiddenUntilMs = "unhiddenUntilMs";
+                            continue;
+                        }
+                    }
+                    r.skipType(u, q, t);
+                    if (!r.discardUnknown) {
+                        $util.makeProp(m, "$unknowns", false);
+                        (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                    }
+                }
+                if (l !== $undefined) {
+                    if (r.pos !== c)
+                        throw $RangeError("index out of range");
+                    r.len = l;
+                }
+                if (z !== $undefined)
+                    throw $Error("missing end group");
+                return m;
+            };
+
+            LabelScheduleAction.fromObject = function (d, q) {
+                if (d instanceof $root.proto.SyncActionValue.LabelScheduleAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw $TypeError(".proto.SyncActionValue.LabelScheduleAction: object expected");
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var m = new $root.proto.SyncActionValue.LabelScheduleAction();
+                if (d.notificationScheduleEnabled != null) {
+                    m.notificationScheduleEnabled = $Boolean(d.notificationScheduleEnabled);
+                }
+                if (d.windows) {
+                    if (!$Array.isArray(d.windows))
+                        throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.windows: array expected");
+                    m.windows = $Array(d.windows.length);
+                    for (var i = 0; i < d.windows.length; ++i) {
+                        if (!$util.isObject(d.windows[i]))
+                            throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.windows: object expected");
+                        m.windows[i] = $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.fromObject(d.windows[i], q + 1);
+                    }
+                }
+                if (d.muteOutside != null) {
+                    m.muteOutside = $Boolean(d.muteOutside);
+                }
+                if (d.hideOutside != null) {
+                    m.hideOutside = $Boolean(d.hideOutside);
+                }
+                if (d.unmutedUntilMs != null) {
+                    if ($util.Long)
+                        m.unmutedUntilMs = $util.Long.fromValue(d.unmutedUntilMs, false);
+                    else if (typeof d.unmutedUntilMs === "string")
+                        m.unmutedUntilMs = $parseInt(d.unmutedUntilMs, 10);
+                    else if (typeof d.unmutedUntilMs === "number")
+                        m.unmutedUntilMs = d.unmutedUntilMs;
+                    else if (typeof d.unmutedUntilMs === "object")
+                        m.unmutedUntilMs = new $util.LongBits(d.unmutedUntilMs.low >>> 0, d.unmutedUntilMs.high >>> 0).toNumber();
+                }
+                if (d.unhiddenUntilMs != null) {
+                    if ($util.Long)
+                        m.unhiddenUntilMs = $util.Long.fromValue(d.unhiddenUntilMs, false);
+                    else if (typeof d.unhiddenUntilMs === "string")
+                        m.unhiddenUntilMs = $parseInt(d.unhiddenUntilMs, 10);
+                    else if (typeof d.unhiddenUntilMs === "number")
+                        m.unhiddenUntilMs = d.unhiddenUntilMs;
+                    else if (typeof d.unhiddenUntilMs === "object")
+                        m.unhiddenUntilMs = new $util.LongBits(d.unhiddenUntilMs.low >>> 0, d.unhiddenUntilMs.high >>> 0).toNumber();
+                }
+                return m;
+            };
+
+            LabelScheduleAction.toObject = function (m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.windows = [];
+                }
+                if (m.notificationScheduleEnabled != null && $Object.hasOwnProperty.call(m, "notificationScheduleEnabled")) {
+                    d.notificationScheduleEnabled = m.notificationScheduleEnabled;
+                }
+                if (m.windows && m.windows.length) {
+                    d.windows = $Array(m.windows.length);
+                    for (var j = 0; j < m.windows.length; ++j) {
+                        d.windows[j] = $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.toObject(m.windows[j], o, q + 1);
+                    }
+                }
+                if (m.muteOutside != null && $Object.hasOwnProperty.call(m, "muteOutside")) {
+                    d.muteOutside = m.muteOutside;
+                }
+                if (m.hideOutside != null && $Object.hasOwnProperty.call(m, "hideOutside")) {
+                    d.hideOutside = m.hideOutside;
+                }
+                if (m.unmutedUntilMs != null && $Object.hasOwnProperty.call(m, "unmutedUntilMs")) {
+                    if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                        d.unmutedUntilMs = typeof m.unmutedUntilMs === "number" ? $BigInt(m.unmutedUntilMs) : $util.Long.fromBits(m.unmutedUntilMs.low >>> 0, m.unmutedUntilMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.unmutedUntilMs === "number")
+                        d.unmutedUntilMs = o.longs === $String ? $String(m.unmutedUntilMs) : m.unmutedUntilMs;
+                    else
+                        d.unmutedUntilMs = o.longs === $String ? $util.Long.prototype.toString.call(m.unmutedUntilMs) : o.longs === $Number ? new $util.LongBits(m.unmutedUntilMs.low >>> 0, m.unmutedUntilMs.high >>> 0).toNumber() : m.unmutedUntilMs;
+                }
+                if (m.unhiddenUntilMs != null && $Object.hasOwnProperty.call(m, "unhiddenUntilMs")) {
+                    if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                        d.unhiddenUntilMs = typeof m.unhiddenUntilMs === "number" ? $BigInt(m.unhiddenUntilMs) : $util.Long.fromBits(m.unhiddenUntilMs.low >>> 0, m.unhiddenUntilMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.unhiddenUntilMs === "number")
+                        d.unhiddenUntilMs = o.longs === $String ? $String(m.unhiddenUntilMs) : m.unhiddenUntilMs;
+                    else
+                        d.unhiddenUntilMs = o.longs === $String ? $util.Long.prototype.toString.call(m.unhiddenUntilMs) : o.longs === $Number ? new $util.LongBits(m.unhiddenUntilMs.low >>> 0, m.unhiddenUntilMs.high >>> 0).toNumber() : m.unhiddenUntilMs;
+                }
+                return d;
+            };
+
+            LabelScheduleAction.prototype.toJSON = function() {
+                return LabelScheduleAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            LabelScheduleAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.SyncActionValue.LabelScheduleAction";
+            };
+
+            LabelScheduleAction.ScheduleWindow = (function() {
+
+                const ScheduleWindow = function (p) {
+                    if (p)
+                        for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                };
+
+                ScheduleWindow.prototype.days = null;
+                ScheduleWindow.prototype.startMinutes = null;
+                ScheduleWindow.prototype.endMinutes = null;
+
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_days", {
+                    get: $util.oneOfGetter($oneOfFields = ["days"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_startMinutes", {
+                    get: $util.oneOfGetter($oneOfFields = ["startMinutes"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_endMinutes", {
+                    get: $util.oneOfGetter($oneOfFields = ["endMinutes"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                ScheduleWindow.create = function(properties) {
+                    return new ScheduleWindow(properties);
+                };
+
+                ScheduleWindow.encode = function (m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    if (m.days != null && $Object.hasOwnProperty.call(m, "days"))
+                        w.uint32(8).int32(m.days);
+                    if (m.startMinutes != null && $Object.hasOwnProperty.call(m, "startMinutes"))
+                        w.uint32(16).int32(m.startMinutes);
+                    if (m.endMinutes != null && $Object.hasOwnProperty.call(m, "endMinutes"))
+                        w.uint32(24).int32(m.endMinutes);
+                    if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                        for (var i = 0; i < m.$unknowns.length; ++i)
+                            w.raw(m.$unknowns[i]);
+                    return w;
+                };
+
+                ScheduleWindow.decode = function (r, l, z, q, g) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $Reader.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var c, m;
+                    if (l === $undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw $RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = g || new $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow();
+                    while (r.pos < c) {
+                        var s = r.pos;
+                        var t = r.tag();
+                        if (t === z) {
+                            z = $undefined;
+                            break;
+                        }
+                        var u = t & 7;
+                        switch (t >>>= 3) {
+                        case 1: {
+                                if (u !== 0)
+                                    break;
+                                m.days = r.int32();
+                                m._days = "days";
+                                continue;
+                            }
+                        case 2: {
+                                if (u !== 0)
+                                    break;
+                                m.startMinutes = r.int32();
+                                m._startMinutes = "startMinutes";
+                                continue;
+                            }
+                        case 3: {
+                                if (u !== 0)
+                                    break;
+                                m.endMinutes = r.int32();
+                                m._endMinutes = "endMinutes";
+                                continue;
+                            }
+                        }
+                        r.skipType(u, q, t);
+                        if (!r.discardUnknown) {
+                            $util.makeProp(m, "$unknowns", false);
+                            (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                        }
+                    }
+                    if (l !== $undefined) {
+                        if (r.pos !== c)
+                            throw $RangeError("index out of range");
+                        r.len = l;
+                    }
+                    if (z !== $undefined)
+                        throw $Error("missing end group");
+                    return m;
+                };
+
+                ScheduleWindow.fromObject = function (d, q) {
+                    if (d instanceof $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.ScheduleWindow: object expected");
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var m = new $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow();
+                    if (d.days != null) {
+                        m.days = d.days | 0;
+                    }
+                    if (d.startMinutes != null) {
+                        m.startMinutes = d.startMinutes | 0;
+                    }
+                    if (d.endMinutes != null) {
+                        m.endMinutes = d.endMinutes | 0;
+                    }
+                    return m;
+                };
+
+                ScheduleWindow.toObject = function (m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var d = {};
+                    if (m.days != null && $Object.hasOwnProperty.call(m, "days")) {
+                        d.days = m.days;
+                    }
+                    if (m.startMinutes != null && $Object.hasOwnProperty.call(m, "startMinutes")) {
+                        d.startMinutes = m.startMinutes;
+                    }
+                    if (m.endMinutes != null && $Object.hasOwnProperty.call(m, "endMinutes")) {
+                        d.endMinutes = m.endMinutes;
+                    }
+                    return d;
+                };
+
+                ScheduleWindow.prototype.toJSON = function() {
+                    return ScheduleWindow.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                ScheduleWindow.getTypeUrl = function(prefix) {
+                    if (prefix === $undefined)
+                        prefix = "type.googleapis.com";
+                    return prefix + "/proto.SyncActionValue.LabelScheduleAction.ScheduleWindow";
+                };
+
+                return ScheduleWindow;
+            })();
+
+            return LabelScheduleAction;
         })();
 
         return SyncActionValue;

@@ -20966,7 +20966,8 @@ export namespace proto {
         HATCH_CVM_SECRET_ACTION = 101,
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
         TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
-        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
+        LABEL_SCHEDULE_ACTION = 105
     }
 
     interface INoiseCertificate extends proto.NoiseCertificate.$Properties {
@@ -23612,6 +23613,7 @@ export namespace proto {
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
         teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
         channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+        labelScheduleAction?: (proto.SyncActionValue.LabelScheduleAction.$Properties|null);
         static create(properties: proto.SyncActionValue.$Shape): proto.SyncActionValue & proto.SyncActionValue.$Shape;
         static create(properties?: proto.SyncActionValue.$Properties): proto.SyncActionValue;
         static encode(m: proto.SyncActionValue.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -23719,6 +23721,7 @@ export namespace proto {
             businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
             teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
             channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+            labelScheduleAction?: (proto.SyncActionValue.LabelScheduleAction.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -23817,6 +23820,7 @@ export namespace proto {
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
           teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
           channelsFolderChatPreferenceAction?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
+          labelScheduleAction?: proto.SyncActionValue.LabelScheduleAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -26929,6 +26933,70 @@ export namespace proto {
                 CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
                 CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1,
                 CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2
+            }
+        }
+
+        interface ILabelScheduleAction extends proto.SyncActionValue.LabelScheduleAction.$Properties {
+        }
+
+        class LabelScheduleAction {
+            constructor(p?: proto.SyncActionValue.LabelScheduleAction.$Properties);
+            $unknowns?: Uint8Array[];
+            notificationScheduleEnabled?: (boolean|null);
+            windows: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties[];
+            muteOutside?: (boolean|null);
+            hideOutside?: (boolean|null);
+            unmutedUntilMs?: (number|Long|null);
+            unhiddenUntilMs?: (number|Long|null);
+            static create(properties: proto.SyncActionValue.LabelScheduleAction.$Shape): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+            static create(properties?: proto.SyncActionValue.LabelScheduleAction.$Properties): proto.SyncActionValue.LabelScheduleAction;
+            static encode(m: proto.SyncActionValue.LabelScheduleAction.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction;
+            static toObject(m: proto.SyncActionValue.LabelScheduleAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace LabelScheduleAction {
+            interface $Properties {
+                notificationScheduleEnabled?: (boolean|null);
+                windows?: (proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties[]|null);
+                muteOutside?: (boolean|null);
+                hideOutside?: (boolean|null);
+                unmutedUntilMs?: (number|Long|null);
+                unhiddenUntilMs?: (number|Long|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.SyncActionValue.LabelScheduleAction.$Properties;
+
+            interface IScheduleWindow extends proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties {
+            }
+
+            class ScheduleWindow {
+                constructor(p?: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties);
+                $unknowns?: Uint8Array[];
+                days?: (number|null);
+                startMinutes?: (number|null);
+                endMinutes?: (number|null);
+                static create(properties: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+                static create(properties?: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                static encode(m: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+                static fromObject(d: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                static toObject(m: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                toJSON(): { [k: string]: any };
+                static getTypeUrl(prefix?: string): string;
+            }
+
+            namespace ScheduleWindow {
+                interface $Properties {
+                    days?: (number|null);
+                    startMinutes?: (number|null);
+                    endMinutes?: (number|null);
+                    $unknowns?: Uint8Array[];
+                }
+                type $Shape = proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties;
             }
         }
     }

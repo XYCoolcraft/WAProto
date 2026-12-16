@@ -1,7 +1,7 @@
 {
- "protoVersion": "2.3000.1059265014",
+ "protoVersion": "2.3000.1059353698",
  "counts": {
-  "messages": 950,
+  "messages": 952,
   "enums": 268
  },
  "fields": "[nomor, tipe, label]",
@@ -5142,7 +5142,8 @@
    "hatchCvmSecretAction": [101, "HatchCVMSecretAction", "optional"],
    "businessFolderChatPreferenceAction": [102, "BusinessFolderChatPreferenceAction", "optional"],
    "teeClusterAssignmentAction": [103, "TeeClusterAssignmentAction", "optional"],
-   "channelsFolderChatPreferenceAction": [104, "ChannelsFolderChatPreferenceAction", "optional"]
+   "channelsFolderChatPreferenceAction": [104, "ChannelsFolderChatPreferenceAction", "optional"],
+   "labelScheduleAction": [105, "LabelScheduleAction", "optional"]
   },
   "SyncActionValue.AgentAction": {
    "name": [1, "string", "optional"],
@@ -5341,6 +5342,19 @@
   },
   "SyncActionValue.LabelReorderingAction": {
    "sortedLabelIds": [1, "int32", "repeated"]
+  },
+  "SyncActionValue.LabelScheduleAction": {
+   "notificationScheduleEnabled": [1, "bool", "optional"],
+   "windows": [2, "ScheduleWindow", "repeated"],
+   "muteOutside": [3, "bool", "optional"],
+   "hideOutside": [4, "bool", "optional"],
+   "unmutedUntilMs": [5, "int64", "optional"],
+   "unhiddenUntilMs": [6, "int64", "optional"]
+  },
+  "SyncActionValue.LabelScheduleAction.ScheduleWindow": {
+   "days": [1, "int32", "optional"],
+   "startMinutes": [2, "int32", "optional"],
+   "endMinutes": [3, "int32", "optional"]
   },
   "SyncActionValue.LabelSublistAction": {
    "subListId": [1, "int32", "optional"]
@@ -7909,6 +7923,7 @@
    "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
    "TEE_CLUSTER_ASSIGNMENT_ACTION": 103,
    "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION": 104,
+   "LABEL_SCHEDULE_ACTION": 105,
    "SHARE_OWN_PN": 10001,
    "BUSINESS_BROADCAST_ACTION": 10002,
    "AI_THREAD_DELETE_ACTION": 10003
