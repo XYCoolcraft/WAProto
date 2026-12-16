@@ -7190,6 +7190,7 @@ export namespace proto {
             effectiveMigrated?: (boolean|null);
             countdownEndsAt?: (number|Long|null);
             rolledBack?: (boolean|null);
+            channelsFolder?: (boolean|null);
             static create(properties: proto.DeviceCapabilities.NewsletterChatsMigration.$Shape): proto.DeviceCapabilities.NewsletterChatsMigration & proto.DeviceCapabilities.NewsletterChatsMigration.$Shape;
             static create(properties?: proto.DeviceCapabilities.NewsletterChatsMigration.$Properties): proto.DeviceCapabilities.NewsletterChatsMigration;
             static encode(m: proto.DeviceCapabilities.NewsletterChatsMigration.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -7205,6 +7206,7 @@ export namespace proto {
                 effectiveMigrated?: (boolean|null);
                 countdownEndsAt?: (number|Long|null);
                 rolledBack?: (boolean|null);
+                channelsFolder?: (boolean|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.DeviceCapabilities.NewsletterChatsMigration.$Properties;
@@ -20963,7 +20965,8 @@ export namespace proto {
         AI_THREAD_DELETE_ACTION = 10003,
         HATCH_CVM_SECRET_ACTION = 101,
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
-        TEE_CLUSTER_ASSIGNMENT_ACTION = 103
+        TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104
     }
 
     interface INoiseCertificate extends proto.NoiseCertificate.$Properties {
@@ -23608,6 +23611,7 @@ export namespace proto {
         hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
         teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
+        channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
         static create(properties: proto.SyncActionValue.$Shape): proto.SyncActionValue & proto.SyncActionValue.$Shape;
         static create(properties?: proto.SyncActionValue.$Properties): proto.SyncActionValue;
         static encode(m: proto.SyncActionValue.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -23714,6 +23718,7 @@ export namespace proto {
             hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
             businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
             teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
+            channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -23811,6 +23816,7 @@ export namespace proto {
           hatchCvmSecretAction?: proto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
           teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
+          channelsFolderChatPreferenceAction?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -26893,6 +26899,37 @@ export namespace proto {
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.SyncActionValue.TeeClusterAssignmentAction.$Properties;
+        }
+
+        interface IChannelsFolderChatPreferenceAction extends proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties {
+        }
+
+        class ChannelsFolderChatPreferenceAction {
+            constructor(p?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties);
+            $unknowns?: Uint8Array[];
+            preference?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+            static create(properties: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape): proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+            static create(properties?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties): proto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+            static encode(m: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+            static toObject(m: proto.SyncActionValue.ChannelsFolderChatPreferenceAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ChannelsFolderChatPreferenceAction {
+            interface $Properties {
+                preference?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties;
+
+            enum ChannelsFolderChatPreference {
+                CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+                CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1,
+                CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2
+            }
         }
     }
 
@@ -33600,6 +33637,7 @@ export namespace proto {
         telemetry?: (proto.TEETelemetry.$Properties|null);
         isLastChunk?: (boolean|null);
         admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
+        agentStateRootStatus?: (proto.AgentStateRootProvisioningResponse.Status|null);
         static create(properties: proto.TEEResponseMetadata.$Shape): proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape;
         static create(properties?: proto.TEEResponseMetadata.$Properties): proto.TEEResponseMetadata;
         static encode(m: proto.TEEResponseMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33621,6 +33659,7 @@ export namespace proto {
             telemetry?: (proto.TEETelemetry.$Properties|null);
             isLastChunk?: (boolean|null);
             admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
+            agentStateRootStatus?: (proto.AgentStateRootProvisioningResponse.Status|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.TEEResponseMetadata.$Properties;
@@ -33810,6 +33849,7 @@ export namespace proto {
         clientToolResponses: proto.TEEClientToolResponse.$Properties[];
         personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
         prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
+        agentStateRootKey?: (Uint8Array|null);
         static create(properties: proto.TeeChatRequest.$Shape): proto.TeeChatRequest & proto.TeeChatRequest.$Shape;
         static create(properties?: proto.TeeChatRequest.$Properties): proto.TeeChatRequest;
         static encode(m: proto.TeeChatRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33832,6 +33872,7 @@ export namespace proto {
             clientToolResponses?: (proto.TEEClientToolResponse.$Properties[]|null);
             personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
             prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
+            agentStateRootKey?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -33845,6 +33886,7 @@ export namespace proto {
           clientToolResponses?: proto.TEEClientToolResponse.$Shape[]|null;
           personalizationInfo?: proto.PersonalizationInfo.$Shape|null;
           prefixCacheContext?: proto.TEEPrefixCacheContext.$Shape|null;
+          agentStateRootKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
     }

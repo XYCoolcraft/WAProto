@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1059074161
+/// WhatsApp Version: 2.3000.1059265014
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -2190,6 +2190,7 @@ message DeviceCapabilities {
         optional bool effectiveMigrated = 1;
         optional int64 countdownEndsAt = 2;
         optional bool rolledBack = 3;
+        optional bool channelsFolder = 4;
     }
     
     message ReverseHistorySync {
@@ -5993,6 +5994,7 @@ enum MutationProps {
     HATCH_CVM_SECRET_ACTION = 101;
     BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
     TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+    CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
 }
 message NoiseCertificate {
     optional bytes details = 1;
@@ -6784,6 +6786,7 @@ message SyncActionValue {
     optional HatchCVMSecretAction hatchCvmSecretAction = 101;
     optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
     optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+    optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -7549,6 +7552,15 @@ message SyncActionValue {
         optional bytes clusterId = 1;
         optional bytes membershipPublicKey = 2;
         optional string tier = 3;
+    }
+
+    message ChannelsFolderChatPreferenceAction {
+        optional ChannelsFolderChatPreference preference = 1;
+        enum ChannelsFolderChatPreference {
+            CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+        }
     }
 }
 
@@ -9398,6 +9410,7 @@ message TEEResponseMetadata {
     optional TEETelemetry telemetry = 7;
     optional bool isLastChunk = 8;
     optional TEEAdmissionRefusalReason admissionRefusalReason = 9;
+    optional AgentStateRootProvisioningResponse.Status agentStateRootStatus = 10;
 }
 
 enum TEEResponseStatus {
@@ -9458,6 +9471,7 @@ message TeeChatRequest {
     repeated TEEClientToolResponse clientToolResponses = 8;
     optional PersonalizationInfo personalizationInfo = 9;
     optional TEEPrefixCacheContext prefixCacheContext = 18;
+    optional bytes agentStateRootKey = 20;
 }
 
 message TeeChatResponse {

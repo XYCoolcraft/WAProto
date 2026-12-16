@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1059074161",
+ "protoVersion": "2.3000.1059265014",
  "counts": {
-  "messages": 949,
-  "enums": 267
+  "messages": 950,
+  "enums": 268
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -1576,7 +1576,8 @@
   "DeviceCapabilities.NewsletterChatsMigration": {
    "effectiveMigrated": [1, "bool", "optional"],
    "countdownEndsAt": [2, "int64", "optional"],
-   "rolledBack": [3, "bool", "optional"]
+   "rolledBack": [3, "bool", "optional"],
+   "channelsFolder": [4, "bool", "optional"]
   },
   "DeviceCapabilities.PhoneNumberSharing": {
    "phoneSharingSupported": [1, "bool", "optional"]
@@ -5140,7 +5141,8 @@
    "sharedDeviceSecretAction": [100, "SharedDeviceSecretAction", "optional"],
    "hatchCvmSecretAction": [101, "HatchCVMSecretAction", "optional"],
    "businessFolderChatPreferenceAction": [102, "BusinessFolderChatPreferenceAction", "optional"],
-   "teeClusterAssignmentAction": [103, "TeeClusterAssignmentAction", "optional"]
+   "teeClusterAssignmentAction": [103, "TeeClusterAssignmentAction", "optional"],
+   "channelsFolderChatPreferenceAction": [104, "ChannelsFolderChatPreferenceAction", "optional"]
   },
   "SyncActionValue.AgentAction": {
    "name": [1, "string", "optional"],
@@ -5221,6 +5223,9 @@
   },
   "SyncActionValue.CallLogAction": {
    "callLogRecord": [1, "CallLogRecord", "optional"]
+  },
+  "SyncActionValue.ChannelsFolderChatPreferenceAction": {
+   "preference": [1, "ChannelsFolderChatPreference", "optional"]
   },
   "SyncActionValue.ChatAssignmentAction": {
    "deviceAgentId": [1, "string", "optional"]
@@ -5846,7 +5851,8 @@
    "violationSignal": [6, "ViolationSignal", "optional"],
    "telemetry": [7, "TEETelemetry", "optional"],
    "isLastChunk": [8, "bool", "optional"],
-   "admissionRefusalReason": [9, "TEEAdmissionRefusalReason", "optional"]
+   "admissionRefusalReason": [9, "TEEAdmissionRefusalReason", "optional"],
+   "agentStateRootStatus": [10, "AgentStateRootProvisioningResponse.Status", "optional"]
   },
   "TEERoutingRT2DispatchPayload": {
    "teeIkId": [1, "string", "optional"],
@@ -5904,7 +5910,8 @@
    "clientSkills": [7, "TEEClientSkill", "repeated"],
    "clientToolResponses": [8, "TEEClientToolResponse", "repeated"],
    "personalizationInfo": [9, "PersonalizationInfo", "optional"],
-   "prefixCacheContext": [18, "TEEPrefixCacheContext", "optional"]
+   "prefixCacheContext": [18, "TEEPrefixCacheContext", "optional"],
+   "agentStateRootKey": [20, "bytes", "optional"]
   },
   "TeeChatResponse": {
    "response": [1, "string", "optional"],
@@ -7901,6 +7908,7 @@
    "HATCH_CVM_SECRET_ACTION": 101,
    "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
    "TEE_CLUSTER_ASSIGNMENT_ACTION": 103,
+   "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION": 104,
    "SHARE_OWN_PN": 10001,
    "BUSINESS_BROADCAST_ACTION": 10002,
    "AI_THREAD_DELETE_ACTION": 10003
@@ -8158,6 +8166,11 @@
    "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC": 1,
    "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX": 2,
    "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS": 3
+  },
+  "SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference": {
+   "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN": 0,
+   "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY": 1,
+   "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS": 2
   },
   "SyncActionValue.CommunityNestingStateAction.NestingState": {
    "NESTING_STATE_UNKNOWN": 0,

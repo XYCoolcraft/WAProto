@@ -12266,6 +12266,11 @@
                   "oneof": [
                     "rolledBack"
                   ]
+                },
+                "_channelsFolder": {
+                  "oneof": [
+                    "channelsFolder"
+                  ]
                 }
               },
               "fields": {
@@ -12286,6 +12291,13 @@
                 "rolledBack": {
                   "type": "bool",
                   "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "channelsFolder": {
+                  "type": "bool",
+                  "id": 4,
                   "options": {
                     "proto3_optional": true
                   }
@@ -36436,7 +36448,8 @@
             "AI_THREAD_DELETE_ACTION": 10003,
             "HATCH_CVM_SECRET_ACTION": 101,
             "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION": 102,
-            "TEE_CLUSTER_ASSIGNMENT_ACTION": 103
+            "TEE_CLUSTER_ASSIGNMENT_ACTION": 103,
+            "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION": 104
           }
         },
         "NoiseCertificate": {
@@ -41028,6 +41041,11 @@
               "oneof": [
                 "teeClusterAssignmentAction"
               ]
+            },
+            "_channelsFolderChatPreferenceAction": {
+              "oneof": [
+                "channelsFolderChatPreferenceAction"
+              ]
             }
           },
           "fields": {
@@ -41685,6 +41703,13 @@
             "teeClusterAssignmentAction": {
               "type": "TeeClusterAssignmentAction",
               "id": 103,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "channelsFolderChatPreferenceAction": {
+              "type": "ChannelsFolderChatPreferenceAction",
+              "id": 104,
               "options": {
                 "proto3_optional": true
               }
@@ -45668,6 +45693,33 @@
                   "id": 3,
                   "options": {
                     "proto3_optional": true
+                  }
+                }
+              }
+            },
+            "ChannelsFolderChatPreferenceAction": {
+              "oneofs": {
+                "_preference": {
+                  "oneof": [
+                    "preference"
+                  ]
+                }
+              },
+              "fields": {
+                "preference": {
+                  "type": "ChannelsFolderChatPreference",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              },
+              "nested": {
+                "ChannelsFolderChatPreference": {
+                  "values": {
+                    "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN": 0,
+                    "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY": 1,
+                    "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS": 2
                   }
                 }
               }
@@ -55671,6 +55723,11 @@
               "oneof": [
                 "admissionRefusalReason"
               ]
+            },
+            "_agentStateRootStatus": {
+              "oneof": [
+                "agentStateRootStatus"
+              ]
             }
           },
           "fields": {
@@ -55729,6 +55786,13 @@
             "admissionRefusalReason": {
               "type": "TEEAdmissionRefusalReason",
               "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "agentStateRootStatus": {
+              "type": "AgentStateRootProvisioningResponse.Status",
+              "id": 10,
               "options": {
                 "proto3_optional": true
               }
@@ -55988,6 +56052,11 @@
               "oneof": [
                 "prefixCacheContext"
               ]
+            },
+            "_agentStateRootKey": {
+              "oneof": [
+                "agentStateRootKey"
+              ]
             }
           },
           "fields": {
@@ -56050,6 +56119,13 @@
             "prefixCacheContext": {
               "type": "TEEPrefixCacheContext",
               "id": 18,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "agentStateRootKey": {
+              "type": "bytes",
+              "id": 20,
               "options": {
                 "proto3_optional": true
               }

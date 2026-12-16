@@ -2,6 +2,43 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1059074161 → 2.3000.1059265014
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (2)
+
+- SyncActionValue.ChannelsFolderChatPreferenceAction
+- SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference
+
+### Field baru (4)
+
+- DeviceCapabilities.NewsletterChatsMigration.channelsFolder = 4
+- SyncActionValue.channelsFolderChatPreferenceAction = 104
+- TEEResponseMetadata.agentStateRootStatus = 10
+- TeeChatRequest.agentStateRootKey = 20
+
+### Nilai enum baru (1)
+
+- MutationProps.CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1058888057 → 2.3000.1059074161
 
 By: https://t.me/XYCoolcrafts
@@ -430,148 +467,6 @@ By: https://t.me/XYCoolcrafts
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1056643362 → 2.3000.1056795695
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (116)
-
-- AIAgentsChatDestination
-- AIAgentsChatRequest
-- AIAgentsChatResponse
-- AIConfigOverrides
-- AIPersonaMetadata
-- AISuggestedPromptsRequest
-- AISuggestedPromptsResponse
-- ActionSuggestionsRequest
-- ActionSuggestionsResponse
-- AgeStatus
-- AggregationData
-- AggregationRequest
-- AletheiaRequest
-- AletheiaResponse
-- AletheiaResponse.ValidationResult
-- AletheiaResponse.ValidationResult.ResultCode
-- AletheiaUserRequest
-- AskMetaAIAction
-- ChatMessage
-- ChatParticipationRequest
-- ChatRole
-- CheckIntegrityRequest
-- CheckIntegrityResponse
-- ClientAction
-- ConfigOverrideValue
-- ConversationContext
-- ConversationType
-- CreateAPollAction
-- CreateATaskAction
-- CreateATaskAction.Repeat
-- DynamicArtifactDigest
-- EpochRoot
-- GaiaRequest
-- GaiaRequestV1
-- GenericRequest
-- GenericResponse
-- GroupParticipationInferenceRequest
-- GroupParticipationInferenceResponse
-- GroupParticipationReactionResponse
-- GroupParticipationRequest
-- GroupParticipationResponse
-- GroupParticipationResponse.NotTriggeredReason
-- GroupParticipationResponse.TriggeredReason
-- IdentityToken
-- MediaDigestsResponse
-- MsgOpaqueData.ReportingTokenContentInfo
-- PSIConversation
-- PSIConversation.PSIConversationType
-- PSIConversationContext
-- PSIMetadata
-- PSIToolQueryData
-- PSIToolQueryPlan
-- PSIToolQueryPlan.PSIToolQueryPlanLastNScope
-- PSIToolQueryPlan.PSIToolQueryPlanScope
-- PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy
-- PSIToolRequest
-- PaymentGift
-- PaymentGift.Occasion
-- PersonalizationInfo
-- StickerAudio
-- SuggestedPrompt
-- SuggestedPromptAction
-- SummaryRequest
-- SummaryResponse
-- TEEChatInfo
-- TEEChatParticipantInfo
-- TEEClientSkill
-- TEEClientSurface
-- TEEClientToolResponse
-- TEEClientToolResponse.PlanStatus
-- TEEClientToolSpec
-- TEEEncryptedMediaInfo
-- TEEFetchPrekeyBundleRequest
-- TEEFetchPrekeyBundleResponse
-- TEELabyrinthContext
-- TEELabyrinthReadBundle
-- TEELabyrinthThreadKeys
-- TEEMediaInfo
-- TEEMessage
-- TEEMessage.TEEMessageType
-- TEEMessageAddon
-- TEEModelConfig
-- TEEPrefixCacheContext
-- TEERequest
-- TEERequestKVStorageKeys
-- TEERequestMetadata
-- TEEResponse
-- TEEResponseMetadata
-- TEEResponseStatus
-- TEERoutingRT2DispatchPayload
-- TEETelemetry
-- TEEToolCallInfo
-- TeeChatContext
-- TeeChatReaction
-- TeeChatRequest
-- TeeChatResponse
-- TeeClientToolRequest
-- TeeLabRequest
-- TeeLabResponse
-- TestRequest
-- TestResponse
-- UserDataAccessProvisioningRequest
-- UserDataAccessProvisioningResponse
-- UserDataAccessProvisioningResponse.Status
-- ViolationRecord
-- ViolationSignal
-- ViolationState
-- ViolationStatus
-- VoiceSessionRequest
-- VoiceSessionResponse
-- WAConversation
-- WAMessage
-- WAMessageAdditionalInfo
-- WAMessageAdditionalInfo.MediaDigestSource
-- WriteWithAIRequest
-- WriteWithAIResponse
-
-### Field baru (8)
-
-- Message.audioStickerPackMessage = 142
-- Message.AudioMessage.caption = 24
-- Message.PollCreationMessage.shuffleOptions = 12
-- Message.SendPaymentMessage.gift = 6
-- MsgOpaqueData.reportingTokenContentInfo = 69
-- StickerMetadata.audio = 15
-- SyncActionValue.StickerAction.audio = 14
-- SyncActionValue.UnarchiveChatsSetting.unarchiveChannels = 2
-
-### Nilai enum baru (1)
-
-- WebMessageInfo.StubType.SCHEDULED_MESSAGE_DELETED = 294
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 

@@ -45881,6 +45881,7 @@ export const proto = $root.proto = (() => {
             NewsletterChatsMigration.prototype.effectiveMigrated = null;
             NewsletterChatsMigration.prototype.countdownEndsAt = null;
             NewsletterChatsMigration.prototype.rolledBack = null;
+            NewsletterChatsMigration.prototype.channelsFolder = null;
 
             let $oneOfFields;
 
@@ -45902,6 +45903,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             NewsletterChatsMigration.create = function(properties) {
                 return new NewsletterChatsMigration(properties);
             };
@@ -45919,6 +45926,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(16).int64(m.countdownEndsAt);
                 if (m.rolledBack != null && $Object.hasOwnProperty.call(m, "rolledBack"))
                     w.uint32(24).bool(m.rolledBack);
+                if (m.channelsFolder != null && $Object.hasOwnProperty.call(m, "channelsFolder"))
+                    w.uint32(32).bool(m.channelsFolder);
                 if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                     for (var i = 0; i < m.$unknowns.length; ++i)
                         w.raw(m.$unknowns[i]);
@@ -45973,6 +45982,13 @@ export const proto = $root.proto = (() => {
                             m._rolledBack = "rolledBack";
                             continue;
                         }
+                    case 4: {
+                            if (u !== 0)
+                                break;
+                            m.channelsFolder = r.bool();
+                            m._channelsFolder = "channelsFolder";
+                            continue;
+                        }
                     }
                     r.skipType(u, q, t);
                     if (!r.discardUnknown) {
@@ -46016,6 +46032,9 @@ export const proto = $root.proto = (() => {
                 if (d.rolledBack != null) {
                     m.rolledBack = $Boolean(d.rolledBack);
                 }
+                if (d.channelsFolder != null) {
+                    m.channelsFolder = $Boolean(d.channelsFolder);
+                }
                 return m;
             };
 
@@ -46040,6 +46059,9 @@ export const proto = $root.proto = (() => {
                 }
                 if (m.rolledBack != null && $Object.hasOwnProperty.call(m, "rolledBack")) {
                     d.rolledBack = m.rolledBack;
+                }
+                if (m.channelsFolder != null && $Object.hasOwnProperty.call(m, "channelsFolder")) {
+                    d.channelsFolder = m.channelsFolder;
                 }
                 return d;
             };
@@ -133228,6 +133250,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
+        values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
         return values;
     })();
 
@@ -149686,6 +149709,7 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.hatchCvmSecretAction = null;
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
         SyncActionValue.prototype.teeClusterAssignmentAction = null;
+        SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
 
         let $oneOfFields;
 
@@ -150253,6 +150277,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_channelsFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["channelsFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         SyncActionValue.create = function(properties) {
             return new SyncActionValue(properties);
         };
@@ -150452,6 +150482,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(m.businessFolderChatPreferenceAction, w.uint32(818).fork(), q + 1).ldelim();
             if (m.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(m, "teeClusterAssignmentAction"))
                 $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(m.teeClusterAssignmentAction, w.uint32(826).fork(), q + 1).ldelim();
+            if (m.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction"))
+                $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(m.channelsFolderChatPreferenceAction, w.uint32(834).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -151143,6 +151175,13 @@ export const proto = $root.proto = (() => {
                         m._teeClusterAssignmentAction = "teeClusterAssignmentAction";
                         continue;
                     }
+                case 104: {
+                        if (u !== 2)
+                            break;
+                        m.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(r, r.size(), $undefined, q + 1, m.channelsFolderChatPreferenceAction);
+                        m._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -151645,6 +151684,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.SyncActionValue.teeClusterAssignmentAction: object expected");
                 m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.fromObject(d.teeClusterAssignmentAction, q + 1);
             }
+            if (d.channelsFolderChatPreferenceAction != null) {
+                if (!$util.isObject(d.channelsFolderChatPreferenceAction))
+                    throw $TypeError(".proto.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
+                m.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(d.channelsFolderChatPreferenceAction, q + 1);
+            }
             return m;
         };
 
@@ -151942,6 +151986,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(m, "teeClusterAssignmentAction")) {
                 d.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(m.teeClusterAssignmentAction, o, q + 1);
+            }
+            if (m.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction")) {
+                d.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(m.channelsFolderChatPreferenceAction, o, q + 1);
             }
             return d;
         };
@@ -170371,6 +170418,160 @@ export const proto = $root.proto = (() => {
             };
 
             return TeeClusterAssignmentAction;
+        })();
+
+        SyncActionValue.ChannelsFolderChatPreferenceAction = (function() {
+
+            const ChannelsFolderChatPreferenceAction = function (p) {
+                if (p)
+                    for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            };
+
+            ChannelsFolderChatPreferenceAction.prototype.preference = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ChannelsFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            ChannelsFolderChatPreferenceAction.create = function(properties) {
+                return new ChannelsFolderChatPreferenceAction(properties);
+            };
+
+            ChannelsFolderChatPreferenceAction.encode = function (m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (m.preference != null && $Object.hasOwnProperty.call(m, "preference"))
+                    w.uint32(8).int32(m.preference);
+                if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                    for (var i = 0; i < m.$unknowns.length; ++i)
+                        w.raw(m.$unknowns[i]);
+                return w;
+            };
+
+            ChannelsFolderChatPreferenceAction.decode = function (r, l, z, q, g) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (q === $undefined)
+                    q = 0;
+                if (q > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var c, m, v;
+                if (l === $undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw $RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = g || new $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                while (r.pos < c) {
+                    var s = r.pos;
+                    var t = r.tag();
+                    if (t === z) {
+                        z = $undefined;
+                        break;
+                    }
+                    var u = t & 7;
+                    switch (t >>>= 3) {
+                    case 1: {
+                            if (u !== 0)
+                                break;
+                            m.preference = r.int32();
+                            m._preference = "preference";
+                            continue;
+                        }
+                    }
+                    r.skipType(u, q, t);
+                    if (!r.discardUnknown) {
+                        $util.makeProp(m, "$unknowns", false);
+                        (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                    }
+                }
+                if (l !== $undefined) {
+                    if (r.pos !== c)
+                        throw $RangeError("index out of range");
+                    r.len = l;
+                }
+                if (z !== $undefined)
+                    throw $Error("missing end group");
+                return m;
+            };
+
+            ChannelsFolderChatPreferenceAction.fromObject = function (d, q) {
+                if (d instanceof $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw $TypeError(".proto.SyncActionValue.ChannelsFolderChatPreferenceAction: object expected");
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var m = new $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                switch (d.preference) {
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    m.preference = 0;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY":
+                case 1:
+                    m.preference = 1;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS":
+                case 2:
+                    m.preference = 2;
+                    break;
+                default:
+                    if (typeof d.preference === "number" && (d.preference | 0) === d.preference)
+                        m.preference = d.preference;
+                }
+                return m;
+            };
+
+            ChannelsFolderChatPreferenceAction.toObject = function (m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var d = {};
+                if (m.preference != null && $Object.hasOwnProperty.call(m, "preference")) {
+                    d.preference = o.enums === $String ? $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[m.preference] === $undefined ? m.preference : $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[m.preference] : m.preference;
+                }
+                return d;
+            };
+
+            ChannelsFolderChatPreferenceAction.prototype.toJSON = function() {
+                return ChannelsFolderChatPreferenceAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            ChannelsFolderChatPreferenceAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.SyncActionValue.ChannelsFolderChatPreferenceAction";
+            };
+
+            ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference = (function() {
+                const valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY"] = 1;
+                values[valuesById[2] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS"] = 2;
+                return values;
+            })();
+
+            return ChannelsFolderChatPreferenceAction;
         })();
 
         return SyncActionValue;
@@ -212983,6 +213184,7 @@ export const proto = $root.proto = (() => {
         TEEResponseMetadata.prototype.telemetry = null;
         TEEResponseMetadata.prototype.isLastChunk = null;
         TEEResponseMetadata.prototype.admissionRefusalReason = null;
+        TEEResponseMetadata.prototype.agentStateRootStatus = null;
 
         let $oneOfFields;
 
@@ -213028,6 +213230,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEResponseMetadata.prototype, "_agentStateRootStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         TEEResponseMetadata.create = function(properties) {
             return new TEEResponseMetadata(properties);
         };
@@ -213061,6 +213269,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(64).bool(m.isLastChunk);
             if (m.admissionRefusalReason != null && $Object.hasOwnProperty.call(m, "admissionRefusalReason"))
                 w.uint32(72).int32(m.admissionRefusalReason);
+            if (m.agentStateRootStatus != null && $Object.hasOwnProperty.call(m, "agentStateRootStatus"))
+                w.uint32(80).int32(m.agentStateRootStatus);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -213157,6 +213367,13 @@ export const proto = $root.proto = (() => {
                             break;
                         m.admissionRefusalReason = r.int32();
                         m._admissionRefusalReason = "admissionRefusalReason";
+                        continue;
+                    }
+                case 10: {
+                        if (u !== 0)
+                            break;
+                        m.agentStateRootStatus = r.int32();
+                        m._agentStateRootStatus = "agentStateRootStatus";
                         continue;
                     }
                 }
@@ -213294,6 +213511,43 @@ export const proto = $root.proto = (() => {
                 if (typeof d.admissionRefusalReason === "number" && (d.admissionRefusalReason | 0) === d.admissionRefusalReason)
                     m.admissionRefusalReason = d.admissionRefusalReason;
             }
+            switch (d.agentStateRootStatus) {
+            case "STATUS_UNSPECIFIED":
+            case 0:
+                m.agentStateRootStatus = 0;
+                break;
+            case "STATUS_STORED":
+            case 2:
+                m.agentStateRootStatus = 2;
+                break;
+            case "STATUS_INVALID_REQUEST":
+            case 3:
+                m.agentStateRootStatus = 3;
+                break;
+            case "STATUS_AUTH_REQUIRED":
+            case 4:
+                m.agentStateRootStatus = 4;
+                break;
+            case "STATUS_INVALID_PROOF":
+            case 6:
+                m.agentStateRootStatus = 6;
+                break;
+            case "STATUS_NO_CLUSTER":
+            case 8:
+                m.agentStateRootStatus = 8;
+                break;
+            case "STATUS_CONFLICT":
+            case 9:
+                m.agentStateRootStatus = 9;
+                break;
+            case "STATUS_RETRY":
+            case 10:
+                m.agentStateRootStatus = 10;
+                break;
+            default:
+                if (typeof d.agentStateRootStatus === "number" && (d.agentStateRootStatus | 0) === d.agentStateRootStatus)
+                    m.agentStateRootStatus = d.agentStateRootStatus;
+            }
             return m;
         };
 
@@ -213341,6 +213595,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.admissionRefusalReason != null && $Object.hasOwnProperty.call(m, "admissionRefusalReason")) {
                 d.admissionRefusalReason = o.enums === $String ? $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] === $undefined ? m.admissionRefusalReason : $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] : m.admissionRefusalReason;
+            }
+            if (m.agentStateRootStatus != null && $Object.hasOwnProperty.call(m, "agentStateRootStatus")) {
+                d.agentStateRootStatus = o.enums === $String ? $root.proto.AgentStateRootProvisioningResponse.Status[m.agentStateRootStatus] === $undefined ? m.agentStateRootStatus : $root.proto.AgentStateRootProvisioningResponse.Status[m.agentStateRootStatus] : m.agentStateRootStatus;
             }
             return d;
         };
@@ -214431,6 +214688,7 @@ export const proto = $root.proto = (() => {
         TeeChatRequest.prototype.clientToolResponses = $util.emptyArray;
         TeeChatRequest.prototype.personalizationInfo = null;
         TeeChatRequest.prototype.prefixCacheContext = null;
+        TeeChatRequest.prototype.agentStateRootKey = null;
 
         let $oneOfFields;
 
@@ -214467,6 +214725,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TeeChatRequest.prototype, "_prefixCacheContext", {
             get: $util.oneOfGetter($oneOfFields = ["prefixCacheContext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TeeChatRequest.prototype, "_agentStateRootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -214511,6 +214775,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.PersonalizationInfo.encode(m.personalizationInfo, w.uint32(74).fork(), q + 1).ldelim();
             if (m.prefixCacheContext != null && $Object.hasOwnProperty.call(m, "prefixCacheContext"))
                 $root.proto.TEEPrefixCacheContext.encode(m.prefixCacheContext, w.uint32(146).fork(), q + 1).ldelim();
+            if (m.agentStateRootKey != null && $Object.hasOwnProperty.call(m, "agentStateRootKey"))
+                w.uint32(162).bytes(m.agentStateRootKey);
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -214646,6 +214912,13 @@ export const proto = $root.proto = (() => {
                         m._prefixCacheContext = "prefixCacheContext";
                         continue;
                     }
+                case 20: {
+                        if (u !== 2)
+                            break;
+                        m.agentStateRootKey = r.bytes();
+                        m._agentStateRootKey = "agentStateRootKey";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -214745,6 +215018,12 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.TeeChatRequest.prefixCacheContext: object expected");
                 m.prefixCacheContext = $root.proto.TEEPrefixCacheContext.fromObject(d.prefixCacheContext, q + 1);
             }
+            if (d.agentStateRootKey != null) {
+                if (typeof d.agentStateRootKey === "string")
+                    $util.base64.decode(d.agentStateRootKey, m.agentStateRootKey = $util.newBuffer($util.base64.length(d.agentStateRootKey)), 0);
+                else if (d.agentStateRootKey.length >= 0)
+                    m.agentStateRootKey = d.agentStateRootKey;
+            }
             return m;
         };
 
@@ -214808,6 +215087,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.prefixCacheContext != null && $Object.hasOwnProperty.call(m, "prefixCacheContext")) {
                 d.prefixCacheContext = $root.proto.TEEPrefixCacheContext.toObject(m.prefixCacheContext, o, q + 1);
+            }
+            if (m.agentStateRootKey != null && $Object.hasOwnProperty.call(m, "agentStateRootKey")) {
+                d.agentStateRootKey = o.bytes === $String ? $util.base64.encode(m.agentStateRootKey, 0, m.agentStateRootKey.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.agentStateRootKey) : m.agentStateRootKey;
             }
             return d;
         };
