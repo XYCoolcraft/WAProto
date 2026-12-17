@@ -2,6 +2,31 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1059353698 → 2.3000.1059381131
+
+By: https://t.me/XYCoolcrafts
+
+### Nilai enum baru (1)
+
+- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1059265014 → 2.3000.1059353698
 
 By: https://t.me/XYCoolcrafts
@@ -443,54 +468,6 @@ By: https://t.me/XYCoolcrafts
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1056942037 → 2.3000.1057193885
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (20)
-
-- AmdSevSnpPolicy
-- AppraisalPolicy
-- ArtifactPolicy
-- GuestPolicy
-- LocalServiceStream
-- MetadataSnapshotRequest
-- MetadataSnapshotResponse
-- MetadataSnapshotResponse.Status
-- MinimumTcbPolicy
-- NodeIdentity
-- NodeIdentityType
-- NodeToken
-- PlatformPolicy
-- Policy
-- RevocationPolicy
-- TeePlatformTcb
-- TransparencyPolicy
-- TransparencyReport
-- TrustedNode
-- TrustedNodePolicy
-
-### Field baru (7)
-
-- ContextInfo.FeatureEligibilities.canReceivePersonalizedQuickReplyEmojis = 6
-- HistorySync.spieKey = 27
-- InteractiveAnnotation.sticker = 10
-- StatusAttribution.StatusTemplate.isAiGenerated = 4
-- StatusAttribution.StatusTemplate.categoryId = 5
-- TEERequest.metadataSnapshotRequest = 20
-- TEEResponse.metadataSnapshotResponse = 18
-
-### Nilai enum baru (4)
-
-- ContextInfo.PairedMediaType.STREAMED_HEVC_VIDEO_CHILD = 15
-- Message.RequestWelcomeMessageMetadata.WelcomeTrigger.NON_META_AI_ACTIVATION = 2
-- MessageAssociation.AssociationType.STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
-- StatusAttribution.RLAttribution.Source.META_GLASSES = 4
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 
