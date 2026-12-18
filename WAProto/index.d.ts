@@ -1804,7 +1804,8 @@ export namespace proto {
             RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
             AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
             AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99,
-            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100
+            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100,
+            HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101
         }
     }
 
@@ -2644,6 +2645,7 @@ export namespace proto {
         interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
         responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
         promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
+        streamPhase?: (proto.BotMetadata.StreamPhase|null);
         static create(properties: proto.BotMetadata.$Shape): proto.BotMetadata & proto.BotMetadata.$Shape;
         static create(properties?: proto.BotMetadata.$Properties): proto.BotMetadata;
         static encode(m: proto.BotMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -2703,9 +2705,17 @@ export namespace proto {
             interjectionMetadata?: (proto.BotInterjectionMetadata.$Properties|null);
             responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
             promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
+            streamPhase?: (proto.BotMetadata.StreamPhase|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.BotMetadata.$Properties;
+
+        enum StreamPhase {
+            UNSPECIFIED = 0,
+            FIRST = 1,
+            INNER = 2,
+            LAST = 3
+        }
     }
 
     enum BotMetricsEntryPoint {
@@ -3923,6 +3933,7 @@ export namespace proto {
             $unknowns?: Uint8Array[];
             details?: (Uint8Array|null);
             signature?: (Uint8Array|null);
+            altSignature?: (Uint8Array|null);
             static create(properties: proto.CertChain.NoiseCertificate.$Shape): proto.CertChain.NoiseCertificate & proto.CertChain.NoiseCertificate.$Shape;
             static create(properties?: proto.CertChain.NoiseCertificate.$Properties): proto.CertChain.NoiseCertificate;
             static encode(m: proto.CertChain.NoiseCertificate.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -3937,6 +3948,7 @@ export namespace proto {
             interface $Properties {
                 details?: (Uint8Array|null);
                 signature?: (Uint8Array|null);
+                altSignature?: (Uint8Array|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.CertChain.NoiseCertificate.$Properties;
@@ -3952,6 +3964,8 @@ export namespace proto {
                 key?: (Uint8Array|null);
                 notBefore?: (number|Long|null);
                 notAfter?: (number|Long|null);
+                altKey?: (Uint8Array|null);
+                certificateProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
                 static create(properties: proto.CertChain.NoiseCertificate.Details.$Shape): proto.CertChain.NoiseCertificate.Details & proto.CertChain.NoiseCertificate.Details.$Shape;
                 static create(properties?: proto.CertChain.NoiseCertificate.Details.$Properties): proto.CertChain.NoiseCertificate.Details;
                 static encode(m: proto.CertChain.NoiseCertificate.Details.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -3969,9 +3983,21 @@ export namespace proto {
                     key?: (Uint8Array|null);
                     notBefore?: (number|Long|null);
                     notAfter?: (number|Long|null);
+                    altKey?: (Uint8Array|null);
+                    certificateProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
                     $unknowns?: Uint8Array[];
                 }
                 type $Shape = proto.CertChain.NoiseCertificate.Details.$Properties;
+
+                enum CertificateProfile {
+                    CERTIFICATE_PROFILE_UNSPECIFIED = 0,
+                    XED25519_X25519 = 1,
+                    P_384_X25519_ML_KEM_512 = 2,
+                    RSA_3072_X25519_ML_KEM_512 = 3,
+                    XED25519_ML_DSA_44_X25519_ML_KEM_512 = 4,
+                    XED25519_ML_DSA_65_X25519_ML_KEM_512 = 5,
+                    XED25519_X25519_ML_KEM_512 = 6
+                }
             }
         }
     }
@@ -9137,6 +9163,7 @@ export namespace proto {
             simulateXxkemFs?: (boolean|null);
             pqMode?: (proto.HandshakeMessage.HandshakePqMode|null);
             extendedEphemeral?: (Uint8Array|null);
+            serverAuthProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
             static create(properties: proto.HandshakeMessage.ClientHello.$Shape): proto.HandshakeMessage.ClientHello & proto.HandshakeMessage.ClientHello.$Shape;
             static create(properties?: proto.HandshakeMessage.ClientHello.$Properties): proto.HandshakeMessage.ClientHello;
             static encode(m: proto.HandshakeMessage.ClientHello.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9159,6 +9186,7 @@ export namespace proto {
                 simulateXxkemFs?: (boolean|null);
                 pqMode?: (proto.HandshakeMessage.HandshakePqMode|null);
                 extendedEphemeral?: (Uint8Array|null);
+                serverAuthProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.HandshakeMessage.ClientHello.$Properties;

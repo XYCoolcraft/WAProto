@@ -2,6 +2,44 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1059381131 → 2.3000.1059834868
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (2)
+
+- BotMetadata.StreamPhase
+- CertChain.NoiseCertificate.Details.CertificateProfile
+
+### Field baru (5)
+
+- BotMetadata.streamPhase = 48
+- CertChain.NoiseCertificate.altSignature = 3
+- CertChain.NoiseCertificate.Details.altKey = 6
+- CertChain.NoiseCertificate.Details.certificateProfile = 8
+- HandshakeMessage.ClientHello.serverAuthProfile = 12
+
+### Nilai enum baru (1)
+
+- BotCapabilityMetadata.BotCapabilityType.HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1059353698 → 2.3000.1059381131
 
 By: https://t.me/XYCoolcrafts
@@ -458,16 +496,6 @@ By: https://t.me/XYCoolcrafts
 
 - MsgOpaqueData.pollShuffleOptions = 70
 - MsgOpaqueData.PollOption.authoredIndex = 6
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057193885 → 2.3000.1057332910
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 

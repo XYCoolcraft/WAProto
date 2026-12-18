@@ -2502,7 +2502,8 @@
                 "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING": 97,
                 "AI_MUSE_WALLET_SETUP_UR_ENABLED": 98,
                 "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED": 99,
-                "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED": 100
+                "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED": 100,
+                "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED": 101
               }
             }
           }
@@ -3742,6 +3743,11 @@
               "oneof": [
                 "promptTemplateMetadata"
               ]
+            },
+            "_streamPhase": {
+              "oneof": [
+                "streamPhase"
+              ]
             }
           },
           "fields": {
@@ -4072,6 +4078,23 @@
               "id": 47,
               "options": {
                 "proto3_optional": true
+              }
+            },
+            "streamPhase": {
+              "type": "StreamPhase",
+              "id": 48,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "StreamPhase": {
+              "values": {
+                "UNSPECIFIED": 0,
+                "FIRST": 1,
+                "INNER": 2,
+                "LAST": 3
               }
             }
           }
@@ -5759,6 +5782,11 @@
                   "oneof": [
                     "signature"
                   ]
+                },
+                "_altSignature": {
+                  "oneof": [
+                    "altSignature"
+                  ]
                 }
               },
               "fields": {
@@ -5772,6 +5800,13 @@
                 "signature": {
                   "type": "bytes",
                   "id": 2,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "altSignature": {
+                  "type": "bytes",
+                  "id": 3,
                   "options": {
                     "proto3_optional": true
                   }
@@ -5803,6 +5838,16 @@
                     "_notAfter": {
                       "oneof": [
                         "notAfter"
+                      ]
+                    },
+                    "_altKey": {
+                      "oneof": [
+                        "altKey"
+                      ]
+                    },
+                    "_certificateProfile": {
+                      "oneof": [
+                        "certificateProfile"
                       ]
                     }
                   },
@@ -5840,6 +5885,33 @@
                       "id": 5,
                       "options": {
                         "proto3_optional": true
+                      }
+                    },
+                    "altKey": {
+                      "type": "bytes",
+                      "id": 6,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "certificateProfile": {
+                      "type": "CertificateProfile",
+                      "id": 8,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    }
+                  },
+                  "nested": {
+                    "CertificateProfile": {
+                      "values": {
+                        "CERTIFICATE_PROFILE_UNSPECIFIED": 0,
+                        "XED25519_X25519": 1,
+                        "P_384_X25519_ML_KEM_512": 2,
+                        "RSA_3072_X25519_ML_KEM_512": 3,
+                        "XED25519_ML_DSA_44_X25519_ML_KEM_512": 4,
+                        "XED25519_ML_DSA_65_X25519_ML_KEM_512": 5,
+                        "XED25519_X25519_ML_KEM_512": 6
                       }
                     }
                   }
@@ -15566,6 +15638,11 @@
                   "oneof": [
                     "extendedEphemeral"
                   ]
+                },
+                "_serverAuthProfile": {
+                  "oneof": [
+                    "serverAuthProfile"
+                  ]
                 }
               },
               "fields": {
@@ -15635,6 +15712,13 @@
                 "extendedEphemeral": {
                   "type": "bytes",
                   "id": 10,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "serverAuthProfile": {
+                  "type": "CertChain.NoiseCertificate.Details.CertificateProfile",
+                  "id": 12,
                   "options": {
                     "proto3_optional": true
                   }
