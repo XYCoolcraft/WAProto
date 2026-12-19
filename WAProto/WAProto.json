@@ -19646,6 +19646,11 @@
               "oneof": [
                 "audioStickerPackMessage"
               ]
+            },
+            "_upiQrImageMessage": {
+              "oneof": [
+                "upiQrImageMessage"
+              ]
             }
           },
           "fields": {
@@ -20492,6 +20497,13 @@
             "audioStickerPackMessage": {
               "type": "FutureProofMessage",
               "id": 142,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "upiQrImageMessage": {
+              "type": "UpiQrImageMessage",
+              "id": 143,
               "options": {
                 "proto3_optional": true
               }
@@ -33178,6 +33190,11 @@
                   "oneof": [
                     "chatMode"
                   ]
+                },
+                "trigger": {
+                  "oneof": [
+                    "internalPilot"
+                  ]
                 }
               },
               "fields": {
@@ -33187,6 +33204,10 @@
                   "options": {
                     "proto3_optional": true
                   }
+                },
+                "internalPilot": {
+                  "type": "Message.ChatModeFutureProof.InternalPilotTrigger",
+                  "id": 20
                 }
               },
               "nested": {
@@ -33196,6 +33217,9 @@
                     "READ_ONLY": 1,
                     "BLOCKED": 2
                   }
+                },
+                "InternalPilotTrigger": {
+                  "fields": {}
                 }
               }
             },
@@ -33235,6 +33259,36 @@
                 "primaryRecoveryKemPubKey": {
                   "type": "bytes",
                   "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              }
+            },
+            "UpiQrImageMessage": {
+              "oneofs": {
+                "_imageMessage": {
+                  "oneof": [
+                    "imageMessage"
+                  ]
+                },
+                "_isPaymentRequest": {
+                  "oneof": [
+                    "isPaymentRequest"
+                  ]
+                }
+              },
+              "fields": {
+                "imageMessage": {
+                  "type": "Message.ImageMessage",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "isPaymentRequest": {
+                  "type": "bool",
+                  "id": 2,
                   "options": {
                     "proto3_optional": true
                   }

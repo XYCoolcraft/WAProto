@@ -72992,6 +72992,7 @@ export const proto = $root.proto = (() => {
         Message.prototype.instantVideoMessage = null;
         Message.prototype.paymentDetailsMessage = null;
         Message.prototype.audioStickerPackMessage = null;
+        Message.prototype.upiQrImageMessage = null;
 
         let $oneOfFields;
 
@@ -73721,6 +73722,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Message.prototype, "_upiQrImageMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["upiQrImageMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Message.create = function(properties) {
             return new Message(properties);
         };
@@ -73974,6 +73981,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.Message.PaymentDetailsMessage.encode(m.paymentDetailsMessage, w.uint32(1130).fork(), q + 1).ldelim();
             if (m.audioStickerPackMessage != null && $Object.hasOwnProperty.call(m, "audioStickerPackMessage"))
                 $root.proto.Message.FutureProofMessage.encode(m.audioStickerPackMessage, w.uint32(1138).fork(), q + 1).ldelim();
+            if (m.upiQrImageMessage != null && $Object.hasOwnProperty.call(m, "upiQrImageMessage"))
+                $root.proto.Message.UpiQrImageMessage.encode(m.upiQrImageMessage, w.uint32(1146).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -74854,6 +74863,13 @@ export const proto = $root.proto = (() => {
                         m._audioStickerPackMessage = "audioStickerPackMessage";
                         continue;
                     }
+                case 143: {
+                        if (u !== 2)
+                            break;
+                        m.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.decode(r, r.size(), $undefined, q + 1, m.upiQrImageMessage);
+                        m._upiQrImageMessage = "upiQrImageMessage";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -75484,6 +75500,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.Message.audioStickerPackMessage: object expected");
                 m.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerPackMessage, q + 1);
             }
+            if (d.upiQrImageMessage != null) {
+                if (!$util.isObject(d.upiQrImageMessage))
+                    throw $TypeError(".proto.Message.upiQrImageMessage: object expected");
+                m.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.fromObject(d.upiQrImageMessage, q + 1);
+            }
             return m;
         };
 
@@ -75857,6 +75878,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.audioStickerPackMessage != null && $Object.hasOwnProperty.call(m, "audioStickerPackMessage")) {
                 d.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerPackMessage, o, q + 1);
+            }
+            if (m.upiQrImageMessage != null && $Object.hasOwnProperty.call(m, "upiQrImageMessage")) {
+                d.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.toObject(m.upiQrImageMessage, o, q + 1);
             }
             return d;
         };
@@ -121649,12 +121673,18 @@ export const proto = $root.proto = (() => {
             };
 
             ChatModeFutureProof.prototype.chatMode = null;
+            ChatModeFutureProof.prototype.internalPilot = null;
 
             let $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(ChatModeFutureProof.prototype, "_chatMode", {
                 get: $util.oneOfGetter($oneOfFields = ["chatMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            $Object.defineProperty(ChatModeFutureProof.prototype, "trigger", {
+                get: $util.oneOfGetter($oneOfFields = ["internalPilot"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -121671,6 +121701,8 @@ export const proto = $root.proto = (() => {
                     throw $Error("max depth exceeded");
                 if (m.chatMode != null && $Object.hasOwnProperty.call(m, "chatMode"))
                     w.uint32(8).int32(m.chatMode);
+                if (m.internalPilot != null && $Object.hasOwnProperty.call(m, "internalPilot"))
+                    $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger.encode(m.internalPilot, w.uint32(162).fork(), q + 1).ldelim();
                 if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                     for (var i = 0; i < m.$unknowns.length; ++i)
                         w.raw(m.$unknowns[i]);
@@ -121709,6 +121741,13 @@ export const proto = $root.proto = (() => {
                                 break;
                             m.chatMode = r.int32();
                             m._chatMode = "chatMode";
+                            continue;
+                        }
+                    case 20: {
+                            if (u !== 2)
+                                break;
+                            m.internalPilot = $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger.decode(r, r.size(), $undefined, q + 1, m.internalPilot);
+                            m.trigger = "internalPilot";
                             continue;
                         }
                     }
@@ -121755,6 +121794,11 @@ export const proto = $root.proto = (() => {
                     if (typeof d.chatMode === "number" && (d.chatMode | 0) === d.chatMode)
                         m.chatMode = d.chatMode;
                 }
+                if (d.internalPilot != null) {
+                    if (!$util.isObject(d.internalPilot))
+                        throw $TypeError(".proto.Message.ChatModeFutureProof.internalPilot: object expected");
+                    m.internalPilot = $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger.fromObject(d.internalPilot, q + 1);
+                }
                 return m;
             };
 
@@ -121768,6 +121812,11 @@ export const proto = $root.proto = (() => {
                 var d = {};
                 if (m.chatMode != null && $Object.hasOwnProperty.call(m, "chatMode")) {
                     d.chatMode = o.enums === $String ? $root.proto.Message.ChatModeFutureProof.ChatMode[m.chatMode] === $undefined ? m.chatMode : $root.proto.Message.ChatModeFutureProof.ChatMode[m.chatMode] : m.chatMode;
+                }
+                if (m.internalPilot != null && $Object.hasOwnProperty.call(m, "internalPilot")) {
+                    d.internalPilot = $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger.toObject(m.internalPilot, o, q + 1);
+                    if (o.oneofs)
+                        d.trigger = "internalPilot";
                 }
                 return d;
             };
@@ -121788,6 +121837,102 @@ export const proto = $root.proto = (() => {
                 values[valuesById[1] = "READ_ONLY"] = 1;
                 values[valuesById[2] = "BLOCKED"] = 2;
                 return values;
+            })();
+
+            ChatModeFutureProof.InternalPilotTrigger = (function() {
+
+                const InternalPilotTrigger = function (p) {
+                    if (p)
+                        for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                };
+
+                InternalPilotTrigger.create = function(properties) {
+                    return new InternalPilotTrigger(properties);
+                };
+
+                InternalPilotTrigger.encode = function (m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                        for (var i = 0; i < m.$unknowns.length; ++i)
+                            w.raw(m.$unknowns[i]);
+                    return w;
+                };
+
+                InternalPilotTrigger.decode = function (r, l, z, q, g) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $Reader.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var c, m;
+                    if (l === $undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw $RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = g || new $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger();
+                    while (r.pos < c) {
+                        var s = r.pos;
+                        var t = r.tag();
+                        if (t === z) {
+                            z = $undefined;
+                            break;
+                        }
+                        r.skipType(t & 7, q, t);
+                        if (!r.discardUnknown) {
+                            $util.makeProp(m, "$unknowns", false);
+                            (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                        }
+                    }
+                    if (l !== $undefined) {
+                        if (r.pos !== c)
+                            throw $RangeError("index out of range");
+                        r.len = l;
+                    }
+                    if (z !== $undefined)
+                        throw $Error("missing end group");
+                    return m;
+                };
+
+                InternalPilotTrigger.fromObject = function (d, q) {
+                    if (d instanceof $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw $TypeError(".proto.Message.ChatModeFutureProof.InternalPilotTrigger: object expected");
+                    if (q === $undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    return new $root.proto.Message.ChatModeFutureProof.InternalPilotTrigger();
+                };
+
+                InternalPilotTrigger.toObject = function () {
+                    return {};
+                };
+
+                InternalPilotTrigger.prototype.toJSON = function() {
+                    return InternalPilotTrigger.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                InternalPilotTrigger.getTypeUrl = function(prefix) {
+                    if (prefix === $undefined)
+                        prefix = "type.googleapis.com";
+                    return prefix + "/proto.Message.ChatModeFutureProof.InternalPilotTrigger";
+                };
+
+                return InternalPilotTrigger;
             })();
 
             return ChatModeFutureProof;
@@ -121985,6 +122130,162 @@ export const proto = $root.proto = (() => {
             };
 
             return CompanionRecoveryKeyDistribution;
+        })();
+
+        Message.UpiQrImageMessage = (function() {
+
+            const UpiQrImageMessage = function (p) {
+                if (p)
+                    for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            };
+
+            UpiQrImageMessage.prototype.imageMessage = null;
+            UpiQrImageMessage.prototype.isPaymentRequest = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(UpiQrImageMessage.prototype, "_imageMessage", {
+                get: $util.oneOfGetter($oneOfFields = ["imageMessage"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(UpiQrImageMessage.prototype, "_isPaymentRequest", {
+                get: $util.oneOfGetter($oneOfFields = ["isPaymentRequest"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            UpiQrImageMessage.create = function(properties) {
+                return new UpiQrImageMessage(properties);
+            };
+
+            UpiQrImageMessage.encode = function (m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (m.imageMessage != null && $Object.hasOwnProperty.call(m, "imageMessage"))
+                    $root.proto.Message.ImageMessage.encode(m.imageMessage, w.uint32(10).fork(), q + 1).ldelim();
+                if (m.isPaymentRequest != null && $Object.hasOwnProperty.call(m, "isPaymentRequest"))
+                    w.uint32(16).bool(m.isPaymentRequest);
+                if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                    for (var i = 0; i < m.$unknowns.length; ++i)
+                        w.raw(m.$unknowns[i]);
+                return w;
+            };
+
+            UpiQrImageMessage.decode = function (r, l, z, q, g) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (q === $undefined)
+                    q = 0;
+                if (q > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var c, m;
+                if (l === $undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw $RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = g || new $root.proto.Message.UpiQrImageMessage();
+                while (r.pos < c) {
+                    var s = r.pos;
+                    var t = r.tag();
+                    if (t === z) {
+                        z = $undefined;
+                        break;
+                    }
+                    var u = t & 7;
+                    switch (t >>>= 3) {
+                    case 1: {
+                            if (u !== 2)
+                                break;
+                            m.imageMessage = $root.proto.Message.ImageMessage.decode(r, r.size(), $undefined, q + 1, m.imageMessage);
+                            m._imageMessage = "imageMessage";
+                            continue;
+                        }
+                    case 2: {
+                            if (u !== 0)
+                                break;
+                            m.isPaymentRequest = r.bool();
+                            m._isPaymentRequest = "isPaymentRequest";
+                            continue;
+                        }
+                    }
+                    r.skipType(u, q, t);
+                    if (!r.discardUnknown) {
+                        $util.makeProp(m, "$unknowns", false);
+                        (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                    }
+                }
+                if (l !== $undefined) {
+                    if (r.pos !== c)
+                        throw $RangeError("index out of range");
+                    r.len = l;
+                }
+                if (z !== $undefined)
+                    throw $Error("missing end group");
+                return m;
+            };
+
+            UpiQrImageMessage.fromObject = function (d, q) {
+                if (d instanceof $root.proto.Message.UpiQrImageMessage)
+                    return d;
+                if (!$util.isObject(d))
+                    throw $TypeError(".proto.Message.UpiQrImageMessage: object expected");
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var m = new $root.proto.Message.UpiQrImageMessage();
+                if (d.imageMessage != null) {
+                    if (!$util.isObject(d.imageMessage))
+                        throw $TypeError(".proto.Message.UpiQrImageMessage.imageMessage: object expected");
+                    m.imageMessage = $root.proto.Message.ImageMessage.fromObject(d.imageMessage, q + 1);
+                }
+                if (d.isPaymentRequest != null) {
+                    m.isPaymentRequest = $Boolean(d.isPaymentRequest);
+                }
+                return m;
+            };
+
+            UpiQrImageMessage.toObject = function (m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var d = {};
+                if (m.imageMessage != null && $Object.hasOwnProperty.call(m, "imageMessage")) {
+                    d.imageMessage = $root.proto.Message.ImageMessage.toObject(m.imageMessage, o, q + 1);
+                }
+                if (m.isPaymentRequest != null && $Object.hasOwnProperty.call(m, "isPaymentRequest")) {
+                    d.isPaymentRequest = m.isPaymentRequest;
+                }
+                return d;
+            };
+
+            UpiQrImageMessage.prototype.toJSON = function() {
+                return UpiQrImageMessage.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            UpiQrImageMessage.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.Message.UpiQrImageMessage";
+            };
+
+            return UpiQrImageMessage;
         })();
 
         return Message;

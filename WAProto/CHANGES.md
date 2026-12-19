@@ -2,6 +2,25 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1059834868 → 2.3000.1060036402
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (2)
+
+- Message.ChatModeFutureProof.InternalPilotTrigger
+- Message.UpiQrImageMessage
+
+### Field baru (2)
+
+- Message.upiQrImageMessage = 143
+- Message.ChatModeFutureProof.internalPilot = 20
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (2)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+
 ## 2.3000.1059381131 → 2.3000.1059834868
 
 By: https://t.me/XYCoolcrafts
@@ -483,19 +502,6 @@ By: https://t.me/XYCoolcrafts
 
 - BotCapabilityMetadata.BotCapabilityType.RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
 - Message.ProtocolMessage.Type.COMPANION_RECOVERY_KEY_DISTRIBUTION = 46
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057332910 → 2.3000.1057393032
-
-By: https://t.me/XYCoolcrafts
-
-### Field baru (2)
-
-- MsgOpaqueData.pollShuffleOptions = 70
-- MsgOpaqueData.PollOption.authoredIndex = 6
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 

@@ -1,7 +1,7 @@
 {
- "protoVersion": "2.3000.1059834868",
+ "protoVersion": "2.3000.1060036402",
  "counts": {
-  "messages": 952,
+  "messages": 954,
   "enums": 270
  },
  "fields": "[nomor, tipe, label]",
@@ -2663,7 +2663,8 @@
    "vpcRequestMessage": [139, "VpcRequestMessage", "optional"],
    "instantVideoMessage": [140, "VideoMessage", "optional"],
    "paymentDetailsMessage": [141, "PaymentDetailsMessage", "optional"],
-   "audioStickerPackMessage": [142, "FutureProofMessage", "optional"]
+   "audioStickerPackMessage": [142, "FutureProofMessage", "optional"],
+   "upiQrImageMessage": [143, "UpiQrImageMessage", "optional"]
   },
   "Message.AlbumMessage": {
    "expectedImageCount": [2, "uint32", "optional"],
@@ -2811,8 +2812,10 @@
    "isDoodleEnabled": [1, "bool", "optional"]
   },
   "Message.ChatModeFutureProof": {
-   "chatMode": [1, "ChatMode", "optional"]
+   "chatMode": [1, "ChatMode", "optional"],
+   "internalPilot": [20, "Message.ChatModeFutureProof.InternalPilotTrigger", ""]
   },
+  "Message.ChatModeFutureProof.InternalPilotTrigger": {},
   "Message.ChatSolidColorWallpaper": {
    "backgroundLightArgb": [1, "fixed32", "optional"],
    "backgroundDarkArgb": [2, "fixed32", "optional"],
@@ -3954,6 +3957,10 @@
   },
   "Message.URLMetadata": {
    "fbExperimentId": [1, "uint32", "optional"]
+  },
+  "Message.UpiQrImageMessage": {
+   "imageMessage": [1, "Message.ImageMessage", "optional"],
+   "isPaymentRequest": [2, "bool", "optional"]
   },
   "Message.VideoEndCard": {
    "username": [1, "string", "optional"],

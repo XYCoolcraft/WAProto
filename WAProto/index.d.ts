@@ -11516,6 +11516,7 @@ export namespace proto {
         instantVideoMessage?: (proto.Message.VideoMessage.$Properties|null);
         paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
         audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
+        upiQrImageMessage?: (proto.Message.UpiQrImageMessage.$Properties|null);
         static create(properties: proto.Message.$Shape): proto.Message & proto.Message.$Shape;
         static create(properties?: proto.Message.$Properties): proto.Message;
         static encode(m: proto.Message.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -11649,6 +11650,7 @@ export namespace proto {
             instantVideoMessage?: (proto.Message.VideoMessage.$Properties|null);
             paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
             audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
+            upiQrImageMessage?: (proto.Message.UpiQrImageMessage.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -11773,6 +11775,7 @@ export namespace proto {
           instantVideoMessage?: proto.Message.VideoMessage.$Shape|null;
           paymentDetailsMessage?: proto.Message.PaymentDetailsMessage.$Shape|null;
           audioStickerPackMessage?: proto.Message.FutureProofMessage.$Shape|null;
+          upiQrImageMessage?: proto.Message.UpiQrImageMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -19180,6 +19183,8 @@ export namespace proto {
             constructor(p?: proto.Message.ChatModeFutureProof.$Properties);
             $unknowns?: Uint8Array[];
             chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+            internalPilot?: (proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties|null);
+            trigger?: "internalPilot";
             static create(properties: proto.Message.ChatModeFutureProof.$Shape): proto.Message.ChatModeFutureProof & proto.Message.ChatModeFutureProof.$Shape;
             static create(properties?: proto.Message.ChatModeFutureProof.$Properties): proto.Message.ChatModeFutureProof;
             static encode(m: proto.Message.ChatModeFutureProof.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -19193,14 +19198,45 @@ export namespace proto {
         namespace ChatModeFutureProof {
             interface $Properties {
                 chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+                internalPilot?: (proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties|null);
+                trigger?: "internalPilot";
                 $unknowns?: Uint8Array[];
             }
-            type $Shape = proto.Message.ChatModeFutureProof.$Properties;
+            type $Shape = {
+              chatMode?: proto.Message.ChatModeFutureProof.ChatMode|null;
+              internalPilot?: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape|null;
+              $unknowns?: Uint8Array[];
+            } & (
+              ({ trigger?: undefined; internalPilot?: null }|{ trigger?: "internalPilot"; internalPilot: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape })
+            );
 
             enum ChatMode {
                 NOTIFIED = 0,
                 READ_ONLY = 1,
                 BLOCKED = 2
+            }
+
+            interface IInternalPilotTrigger extends proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties {
+            }
+
+            class InternalPilotTrigger {
+                constructor(p?: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties);
+                $unknowns?: Uint8Array[];
+                static create(properties: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape): proto.Message.ChatModeFutureProof.InternalPilotTrigger & proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape;
+                static create(properties?: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties): proto.Message.ChatModeFutureProof.InternalPilotTrigger;
+                static encode(m: proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.ChatModeFutureProof.InternalPilotTrigger & proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape;
+                static fromObject(d: { [k: string]: any }): proto.Message.ChatModeFutureProof.InternalPilotTrigger;
+                static toObject(m: proto.Message.ChatModeFutureProof.InternalPilotTrigger, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                toJSON(): { [k: string]: any };
+                static getTypeUrl(prefix?: string): string;
+            }
+
+            namespace InternalPilotTrigger {
+                interface $Properties {
+                    $unknowns?: Uint8Array[];
+                }
+                type $Shape = proto.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties;
             }
         }
 
@@ -19231,6 +19267,37 @@ export namespace proto {
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.Message.CompanionRecoveryKeyDistribution.$Properties;
+        }
+
+        interface IUpiQrImageMessage extends proto.Message.UpiQrImageMessage.$Properties {
+        }
+
+        class UpiQrImageMessage {
+            constructor(p?: proto.Message.UpiQrImageMessage.$Properties);
+            $unknowns?: Uint8Array[];
+            imageMessage?: (proto.Message.ImageMessage.$Properties|null);
+            isPaymentRequest?: (boolean|null);
+            static create(properties: proto.Message.UpiQrImageMessage.$Shape): proto.Message.UpiQrImageMessage & proto.Message.UpiQrImageMessage.$Shape;
+            static create(properties?: proto.Message.UpiQrImageMessage.$Properties): proto.Message.UpiQrImageMessage;
+            static encode(m: proto.Message.UpiQrImageMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.UpiQrImageMessage & proto.Message.UpiQrImageMessage.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.Message.UpiQrImageMessage;
+            static toObject(m: proto.Message.UpiQrImageMessage, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace UpiQrImageMessage {
+            interface $Properties {
+                imageMessage?: (proto.Message.ImageMessage.$Properties|null);
+                isPaymentRequest?: (boolean|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = {
+              imageMessage?: proto.Message.ImageMessage.$Shape|null;
+              isPaymentRequest?: boolean|null;
+              $unknowns?: Uint8Array[];
+            };
         }
     }
 
@@ -19444,7 +19511,32 @@ export namespace proto {
             chatModeFutureProof?: (proto.Message.ChatModeFutureProof.$Properties|null);
             $unknowns?: Uint8Array[];
         }
-        type $Shape = proto.MessageContextInfo.$Properties;
+        type $Shape = {
+          deviceListMetadata?: proto.DeviceListMetadata.$Shape|null;
+          deviceListMetadataVersion?: number|null;
+          messageSecret?: Uint8Array|null;
+          paddingBytes?: Uint8Array|null;
+          messageAddOnDurationInSecs?: number|null;
+          botMessageSecret?: Uint8Array|null;
+          botMetadata?: proto.BotMetadata.$Shape|null;
+          reportingTokenVersion?: number|null;
+          messageAddOnExpiryType?: proto.MessageContextInfo.MessageAddonExpiryType|null;
+          messageAssociation?: proto.MessageAssociation.$Shape|null;
+          capiCreatedGroup?: boolean|null;
+          supportPayload?: string|null;
+          limitSharing?: proto.LimitSharing.$Shape|null;
+          limitSharingV2?: proto.LimitSharing.$Shape|null;
+          threadId?: proto.ThreadID.$Shape[]|null;
+          weblinkRenderConfig?: proto.WebLinkRenderConfig|null;
+          teeBotMetadata?: Uint8Array|null;
+          accountEncryptionAttestation?: proto.NonE2EEAttestation.$Shape|null;
+          associatedPrimaryIdentityKey?: Uint8Array|null;
+          teeContextAnchorMessageId?: string|null;
+          acp2Setting?: proto.ACP2Setting.$Shape|null;
+          lightE2Ee?: boolean|null;
+          chatModeFutureProof?: proto.Message.ChatModeFutureProof.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
 
         enum MessageAddonExpiryType {
             STATIC = 1,

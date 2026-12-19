@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1059834868
+/// WhatsApp Version: 2.3000.1060036402
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -3493,6 +3493,7 @@ message Message {
     optional VideoMessage instantVideoMessage = 140;
     optional PaymentDetailsMessage paymentDetailsMessage = 141;
     optional FutureProofMessage audioStickerPackMessage = 142;
+    optional UpiQrImageMessage upiQrImageMessage = 143;
     message AlbumMessage {
         optional uint32 expectedImageCount = 2;
         optional uint32 expectedVideoCount = 3;
@@ -5452,12 +5453,23 @@ message Message {
             READ_ONLY = 1;
             BLOCKED = 2;
         }
+
+        message InternalPilotTrigger {
+        }
+        oneof trigger {
+            Message.ChatModeFutureProof.InternalPilotTrigger internalPilot = 20;
+        }
     }
 
     message CompanionRecoveryKeyDistribution {
         optional bytes primaryRecoveryPubKey = 1;
         optional int64 recoveryKeyDistributionTimestamp = 2;
         optional bytes primaryRecoveryKemPubKey = 3;
+    }
+
+    message UpiQrImageMessage {
+        optional Message.ImageMessage imageMessage = 1;
+        optional bool isPaymentRequest = 2;
     }
 }
 
