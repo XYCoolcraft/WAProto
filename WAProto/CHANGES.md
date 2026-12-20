@@ -2,6 +2,17 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1060036402 → 2.3000.1060071175
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (2)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+
 ## 2.3000.1059834868 → 2.3000.1060036402
 
 By: https://t.me/XYCoolcrafts
@@ -476,32 +487,6 @@ By: https://t.me/XYCoolcrafts
 ### Field baru (1)
 
 - TEELabyrinthReadBundle.waCanonicalUserFbid = 6
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057393032 → 2.3000.1057478004
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (5)
-
-- CompanionRecoverySession
-- CompanionRecoverySessionSigned
-- Message.ChatModeFutureProof
-- Message.ChatModeFutureProof.ChatMode
-- Message.CompanionRecoveryKeyDistribution
-
-### Field baru (2)
-
-- Message.ProtocolMessage.companionRecoveryKeyDistribution = 44
-- MessageContextInfo.chatModeFutureProof = 23
-
-### Nilai enum baru (2)
-
-- BotCapabilityMetadata.BotCapabilityType.RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
-- Message.ProtocolMessage.Type.COMPANION_RECOVERY_KEY_DISTRIBUTION = 46
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 
