@@ -2,6 +2,69 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1060071175 → 2.3000.1060266369
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (17)
+
+- ChatModeFutureProofRecord
+- ChatModeFutureProofState
+- Message.Call.ServiceCallContext
+- UserDataDeletionRequest
+- UserDataDeletionResponse
+- UserDataDeletionResponse.Status
+- UserDataDeletionResponse.Step
+- UserDataDeletionResponse.Step.Kind
+- UserDataDeletionResponse.Step.Outcome
+- UserDataIndexStatusRequest
+- UserDataIndexStatusResponse
+- UserDataIndexStatusResponse.LabyrinthRead
+- UserDataIndexStatusResponse.Status
+- WasaPairingConfirm
+- WasaPairingOffer
+- WasaPairingSuite
+- WasaPairingSuiteOffer
+
+### Field baru (14)
+
+- BotAgentDeepLinkMetadata.pqPairingCiphertext = 5
+- BotAgentDeepLinkMetadata.pairingSuite = 6
+- HistorySync.chatModeFutureProofStates = 33
+- Message.Call.serviceCallContext = 14
+- Message.ProtocolMessage.wasaPairingConfirm = 45
+- TEEFetchPrekeyBundleRequest.pqSupport = 3
+- TEEFetchPrekeyBundleResponse.kyberPrekeyPublic = 9
+- TEEFetchPrekeyBundleResponse.kyberPrekeySignature = 10
+- TEEFetchPrekeyBundleResponse.kyberPrekeyId = 11
+- TEELabyrinthReadBundle.initialEpochRootKey = 7
+- UserDataAccessProvisioningRequest.indexStatus = 7
+- UserDataAccessProvisioningRequest.deletion = 8
+- UserDataAccessProvisioningResponse.indexStatus = 3
+- UserDataAccessProvisioningResponse.deletion = 4
+
+### Nilai enum baru (2)
+
+- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED = 102
+- Message.ProtocolMessage.Type.WASA_PAIRING_CONFIRM = 47
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1060036402 → 2.3000.1060071175
 
 By: https://t.me/XYCoolcrafts
@@ -475,18 +538,6 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057478004 → 2.3000.1057531129
-
-By: https://t.me/XYCoolcrafts
-
-### Field baru (1)
-
-- TEELabyrinthReadBundle.waCanonicalUserFbid = 6
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 

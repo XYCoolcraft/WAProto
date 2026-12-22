@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1060071175",
+ "protoVersion": "2.3000.1060266369",
  "counts": {
-  "messages": 954,
-  "enums": 270
+  "messages": 965,
+  "enums": 276
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -397,7 +397,9 @@
   },
   "BotAgentDeepLinkMetadata": {
    "token": [1, "string", "optional"],
-   "clientPublicKey": [2, "bytes", "optional"]
+   "clientPublicKey": [2, "bytes", "optional"],
+   "pqPairingCiphertext": [5, "bytes", "optional"],
+   "pairingSuite": [6, "WasaPairingSuite", "optional"]
   },
   "BotAgentMetadata": {
    "deepLinkMetadata": [1, "BotAgentDeepLinkMetadata", "optional"]
@@ -783,6 +785,15 @@
   "ChatMessage": {
    "role": [1, "ChatRole", "optional"],
    "content": [2, "string", "optional"]
+  },
+  "ChatModeFutureProofRecord": {
+   "fpVersion": [1, "uint32", "optional"],
+   "fpType": [2, "uint32", "optional"],
+   "fpBlob": [3, "bytes", "optional"]
+  },
+  "ChatModeFutureProofState": {
+   "chatId": [1, "string", "optional"],
+   "records": [2, "ChatModeFutureProofRecord", "repeated"]
   },
   "ChatParticipationRequest": {
    "teeChatRequest": [1, "TeeChatRequest", "optional"],
@@ -2155,7 +2166,8 @@
    "omittedConversationsProvided": [24, "bool", "optional"],
    "omittedConversationMetadata": [25, "OmittedConversationMetadata", "optional"],
    "omittedConversationMetadataSnapshotId": [26, "string", "optional"],
-   "spieKey": [27, "bytes", "optional"]
+   "spieKey": [27, "bytes", "optional"],
+   "chatModeFutureProofStates": [33, "ChatModeFutureProofState", "repeated"]
   },
   "HistorySyncMsg": {
    "message": [1, "WebMessageInfo", "optional"],
@@ -2772,12 +2784,19 @@
    "messageContextInfo": [10, "MessageContextInfo", "optional"],
    "callEntryPoint": [11, "uint32", "optional"],
    "callReason": [12, "string", "optional"],
-   "reasonForCalling": [13, "ReasonForCalling", "optional"]
+   "reasonForCalling": [13, "ReasonForCalling", "optional"],
+   "serviceCallContext": [14, "ServiceCallContext", "optional"]
   },
   "Message.Call.ReasonForCalling": {
    "callId": [1, "string", "optional"],
    "revision": [2, "uint32", "optional"],
    "reason": [3, "string", "optional"]
+  },
+  "Message.Call.ServiceCallContext": {
+   "version": [1, "uint32", "optional"],
+   "businessLid": [2, "string", "optional"],
+   "callerDeviceJid": [3, "string", "optional"],
+   "nativeCallId": [4, "string", "optional"]
   },
   "Message.CallLogMessage": {
    "isVideo": [1, "bool", "optional"],
@@ -3728,7 +3747,8 @@
    "groupRootKeyShare": [41, "GroupRootKeyShare", "optional"],
    "messageEditDisplayType": [42, "MessageEditDisplayType", "optional"],
    "draftMessageSync": [43, "DraftMessageSync", "optional"],
-   "companionRecoveryKeyDistribution": [44, "Message.CompanionRecoveryKeyDistribution", "optional"]
+   "companionRecoveryKeyDistribution": [44, "Message.CompanionRecoveryKeyDistribution", "optional"],
+   "wasaPairingConfirm": [45, "WasaPairingConfirm", "optional"]
   },
   "Message.QuestionResponseMessage": {
    "key": [1, "MessageKey", "optional"],
@@ -5736,7 +5756,8 @@
   },
   "TEEFetchPrekeyBundleRequest": {
    "identityToken": [1, "IdentityToken", "optional"],
-   "identifier": [2, "string", "optional"]
+   "identifier": [2, "string", "optional"],
+   "pqSupport": [3, "bool", "optional"]
   },
   "TEEFetchPrekeyBundleResponse": {
    "identityKey": [1, "bytes", "optional"],
@@ -5746,7 +5767,10 @@
    "registrationId": [5, "uint32", "optional"],
    "deviceId": [6, "uint32", "optional"],
    "identifier": [7, "string", "optional"],
-   "status": [8, "TEEResponseStatus", "optional"]
+   "status": [8, "TEEResponseStatus", "optional"],
+   "kyberPrekeyPublic": [9, "bytes", "optional"],
+   "kyberPrekeySignature": [10, "bytes", "optional"],
+   "kyberPrekeyId": [11, "uint32", "optional"]
   },
   "TEELabyrinthContext": {
    "labyrinthReadBundle": [1, "TEELabyrinthReadBundle", "optional"],
@@ -5758,7 +5782,8 @@
    "backupDeviceId": [3, "uint64", "optional"],
    "epochs": [4, "EpochRoot", "repeated"],
    "orfClientKey": [5, "bytes", "optional"],
-   "waCanonicalUserFbid": [6, "uint64", "optional"]
+   "waCanonicalUserFbid": [6, "uint64", "optional"],
+   "initialEpochRootKey": [7, "bytes", "optional"]
   },
   "TEELabyrinthThreadKeys": {
    "chatJid": [1, "string", "optional"],
@@ -6038,11 +6063,51 @@
    "labyrinthReadBundle": [2, "TEELabyrinthReadBundle", "optional"],
    "userRootKey": [3, "bytes", "optional"],
    "identityToken": [4, "IdentityToken", "optional"],
-   "agentStateRootEnrollment": [5, "AgentStateRootProvisioningRequest", "optional"]
+   "agentStateRootEnrollment": [5, "AgentStateRootProvisioningRequest", "optional"],
+   "indexStatus": [7, "UserDataIndexStatusRequest", "optional"],
+   "deletion": [8, "UserDataDeletionRequest", "optional"]
   },
   "UserDataAccessProvisioningResponse": {
    "status": [1, "Status", "optional"],
-   "agentStateRootEnrollment": [2, "AgentStateRootProvisioningResponse", "optional"]
+   "agentStateRootEnrollment": [2, "AgentStateRootProvisioningResponse", "optional"],
+   "indexStatus": [3, "UserDataIndexStatusResponse", "optional"],
+   "deletion": [4, "UserDataDeletionResponse", "optional"]
+  },
+  "UserDataDeletionRequest": {},
+  "UserDataDeletionResponse": {
+   "status": [1, "Status", "optional"],
+   "steps": [2, "Step", "repeated"]
+  },
+  "UserDataDeletionResponse.Step": {
+   "kind": [1, "Kind", "optional"],
+   "outcome": [2, "Outcome", "optional"]
+  },
+  "UserDataIndexStatusRequest": {
+   "userJid": [1, "string", "optional"],
+   "graphqlAccessToken": [2, "bytes", "optional"],
+   "backupDeviceId": [3, "uint64", "optional"]
+  },
+  "UserDataIndexStatusResponse": {
+   "status": [1, "Status", "optional"],
+   "nowMs": [2, "int64", "optional"],
+   "indexExists": [3, "bool", "optional"],
+   "indexStartedMs": [5, "int64", "optional"],
+   "messagesIndexed": [6, "int64", "optional"],
+   "newestMessageMs": [7, "int64", "optional"],
+   "oldestMessageMs": [8, "int64", "optional"],
+   "chatsTotal": [9, "int32", "optional"],
+   "chatsComplete": [10, "int32", "optional"],
+   "chatsAtOldest": [11, "int32", "optional"],
+   "chatsBackfilling": [12, "int32", "optional"],
+   "chatsNotStarted": [13, "int32", "optional"],
+   "chatsStopped": [14, "int32", "optional"],
+   "chatsWithGap": [15, "int32", "optional"],
+   "chatsNewerUnread": [16, "int32", "optional"],
+   "chatsOlderUnread": [17, "int32", "optional"],
+   "backfillPausedAt": [19, "int64", "optional"],
+   "inIndexingList": [24, "bool", "optional"],
+   "nextPassAtMs": [25, "int64", "optional"],
+   "labyrinthRead": [27, "LabyrinthRead", "optional"]
   },
   "UserPassword": {
    "encoding": [1, "Encoding", "optional"],
@@ -6133,6 +6198,23 @@
    "filename": [1, "string", "optional"],
    "opacity": [2, "uint32", "optional"],
    "isGenAi": [3, "bool", "optional"]
+  },
+  "WasaPairingConfirm": {
+   "pairingSuite": [1, "WasaPairingSuite", "optional"],
+   "pairingRoutingToken": [2, "string", "optional"],
+   "offerDigest": [3, "bytes", "optional"],
+   "confirmTag": [4, "bytes", "optional"]
+  },
+  "WasaPairingOffer": {
+   "version": [1, "uint32", "optional"],
+   "pairingRoutingToken": [2, "string", "optional"],
+   "suites": [3, "WasaPairingSuiteOffer", "repeated"]
+  },
+  "WasaPairingSuiteOffer": {
+   "suite": [1, "WasaPairingSuite", "optional"],
+   "classicalPublicKey": [2, "bytes", "optional"],
+   "pqPublicKey": [3, "bytes", "optional"],
+   "pqKeyHash": [4, "bytes", "optional"]
   },
   "WebFeatures": {
    "labelsDisplay": [1, "Flag", "optional"],
@@ -6523,7 +6605,8 @@
    "AI_MUSE_WALLET_SETUP_UR_ENABLED": 98,
    "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED": 99,
    "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED": 100,
-   "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED": 101
+   "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED": 101,
+   "AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED": 102
   },
   "BotDocumentMessageMetadata.DocumentPluginType": {
    "TEXT_EXTRACTION": 0,
@@ -7708,7 +7791,8 @@
    "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION": 43,
    "GROUP_ROOT_KEY_SHARE": 44,
    "DRAFT_MESSAGE_SYNC": 45,
-   "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46
+   "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46,
+   "WASA_PAIRING_CONFIRM": 47
   },
   "Message.RequestLocationUpdateMessage.UpdateType": {
    "UNKNOWN": 0,
@@ -8456,6 +8540,45 @@
    "AUTH_REQUIRED": 3,
    "RETRY": 4
   },
+  "UserDataDeletionResponse.Status": {
+   "STATUS_UNKNOWN": 0,
+   "DELETED": 1,
+   "INVALID": 2,
+   "RETRY": 3,
+   "REFUSED": 4,
+   "AUTH_REQUIRED": 5
+  },
+  "UserDataDeletionResponse.Step.Kind": {
+   "KIND_UNKNOWN": 0,
+   "INDEXING_LIST": 1,
+   "INDEX_STORE": 2,
+   "METADATA_STORE": 3,
+   "KG_STORE": 4,
+   "GAIA_RECORD": 5,
+   "STORAGE_KEYS": 6
+  },
+  "UserDataDeletionResponse.Step.Outcome": {
+   "OUTCOME_UNKNOWN": 0,
+   "DONE": 1,
+   "NOTHING_TO_DELETE": 2,
+   "FAILED": 3,
+   "NOT_RUN": 4
+  },
+  "UserDataIndexStatusResponse.LabyrinthRead": {
+   "LABYRINTH_READ_UNKNOWN": 0,
+   "READ_OK": 1,
+   "READ_REFUSED": 2,
+   "READ_FAILED": 3,
+   "NO_READ_BUNDLE": 4
+  },
+  "UserDataIndexStatusResponse.Status": {
+   "STATUS_UNKNOWN": 0,
+   "OK": 1,
+   "REFUSED": 2,
+   "INVALID": 3,
+   "RETRY": 4,
+   "AUTH_REQUIRED": 5
+  },
   "UserPassword.Encoding": {
    "UTF8": 0,
    "UTF8_BROKEN": 1
@@ -8475,6 +8598,17 @@
    "MEDIA_DIGEST_SOURCE_UNSPECIFIED": 0,
    "SERVER": 1,
    "CLIENT_TRANSCRIPT": 2
+  },
+  "WasaPairingSuite": {
+   "WASA_PAIRING_SUITE_UNSPECIFIED": 0,
+   "WASA_PAIRING_SUITE_X25519": 1,
+   "WASA_PAIRING_SUITE_P384": 2,
+   "WASA_PAIRING_SUITE_MLKEM_768": 3,
+   "WASA_PAIRING_SUITE_MLKEM_1024": 4,
+   "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519": 5,
+   "WASA_PAIRING_SUITE_MLKEM1024_P384": 6,
+   "WASA_PAIRING_SUITE_MLKEM768_P384": 7,
+   "WASA_PAIRING_SUITE_MLKEM1024_X25519": 8
   },
   "WebFeatures.Flag": {
    "NOT_STARTED": 0,

@@ -2354,6 +2354,16 @@
               "oneof": [
                 "clientPublicKey"
               ]
+            },
+            "_pqPairingCiphertext": {
+              "oneof": [
+                "pqPairingCiphertext"
+              ]
+            },
+            "_pairingSuite": {
+              "oneof": [
+                "pairingSuite"
+              ]
             }
           },
           "fields": {
@@ -2367,6 +2377,20 @@
             "clientPublicKey": {
               "type": "bytes",
               "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pqPairingCiphertext": {
+              "type": "bytes",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pairingSuite": {
+              "type": "WasaPairingSuite",
+              "id": 6,
               "options": {
                 "proto3_optional": true
               }
@@ -2503,7 +2527,8 @@
                 "AI_MUSE_WALLET_SETUP_UR_ENABLED": 98,
                 "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED": 99,
                 "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED": 100,
-                "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED": 101
+                "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED": 101,
+                "AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED": 102
               }
             }
           }
@@ -16099,6 +16124,11 @@
               "options": {
                 "proto3_optional": true
               }
+            },
+            "chatModeFutureProofStates": {
+              "rule": "repeated",
+              "type": "ChatModeFutureProofState",
+              "id": 33
             }
           },
           "nested": {
@@ -21366,6 +21396,11 @@
                   "oneof": [
                     "reasonForCalling"
                   ]
+                },
+                "_serviceCallContext": {
+                  "oneof": [
+                    "serviceCallContext"
+                  ]
                 }
               },
               "fields": {
@@ -21459,6 +21494,13 @@
                   "options": {
                     "proto3_optional": true
                   }
+                },
+                "serviceCallContext": {
+                  "type": "ServiceCallContext",
+                  "id": 14,
+                  "options": {
+                    "proto3_optional": true
+                  }
                 }
               },
               "nested": {
@@ -21498,6 +21540,60 @@
                     "reason": {
                       "type": "string",
                       "id": 3,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    }
+                  }
+                },
+                "ServiceCallContext": {
+                  "oneofs": {
+                    "_version": {
+                      "oneof": [
+                        "version"
+                      ]
+                    },
+                    "_businessLid": {
+                      "oneof": [
+                        "businessLid"
+                      ]
+                    },
+                    "_callerDeviceJid": {
+                      "oneof": [
+                        "callerDeviceJid"
+                      ]
+                    },
+                    "_nativeCallId": {
+                      "oneof": [
+                        "nativeCallId"
+                      ]
+                    }
+                  },
+                  "fields": {
+                    "version": {
+                      "type": "uint32",
+                      "id": 1,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "businessLid": {
+                      "type": "string",
+                      "id": 2,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "callerDeviceJid": {
+                      "type": "string",
+                      "id": 3,
+                      "options": {
+                        "proto3_optional": true
+                      }
+                    },
+                    "nativeCallId": {
+                      "type": "string",
+                      "id": 4,
                       "options": {
                         "proto3_optional": true
                       }
@@ -30107,6 +30203,11 @@
                   "oneof": [
                     "companionRecoveryKeyDistribution"
                   ]
+                },
+                "_wasaPairingConfirm": {
+                  "oneof": [
+                    "wasaPairingConfirm"
+                  ]
                 }
               },
               "fields": {
@@ -30387,6 +30488,13 @@
                   "options": {
                     "proto3_optional": true
                   }
+                },
+                "wasaPairingConfirm": {
+                  "type": "WasaPairingConfirm",
+                  "id": 45,
+                  "options": {
+                    "proto3_optional": true
+                  }
                 }
               },
               "nested": {
@@ -30431,7 +30539,8 @@
                     "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION": 43,
                     "GROUP_ROOT_KEY_SHARE": 44,
                     "DRAFT_MESSAGE_SYNC": 45,
-                    "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46
+                    "COMPANION_RECOVERY_KEY_DISTRIBUTION": 46,
+                    "WASA_PAIRING_CONFIRM": 47
                   }
                 },
                 "MessageEditDisplayType": {
@@ -54878,6 +54987,11 @@
               "oneof": [
                 "identifier"
               ]
+            },
+            "_pqSupport": {
+              "oneof": [
+                "pqSupport"
+              ]
             }
           },
           "fields": {
@@ -54891,6 +55005,13 @@
             "identifier": {
               "type": "string",
               "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pqSupport": {
+              "type": "bool",
+              "id": 3,
               "options": {
                 "proto3_optional": true
               }
@@ -54937,6 +55058,21 @@
             "_status": {
               "oneof": [
                 "status"
+              ]
+            },
+            "_kyberPrekeyPublic": {
+              "oneof": [
+                "kyberPrekeyPublic"
+              ]
+            },
+            "_kyberPrekeySignature": {
+              "oneof": [
+                "kyberPrekeySignature"
+              ]
+            },
+            "_kyberPrekeyId": {
+              "oneof": [
+                "kyberPrekeyId"
               ]
             }
           },
@@ -54996,6 +55132,27 @@
               "options": {
                 "proto3_optional": true
               }
+            },
+            "kyberPrekeyPublic": {
+              "type": "bytes",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "kyberPrekeySignature": {
+              "type": "bytes",
+              "id": 10,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "kyberPrekeyId": {
+              "type": "uint32",
+              "id": 11,
+              "options": {
+                "proto3_optional": true
+              }
             }
           }
         },
@@ -55043,6 +55200,11 @@
               "oneof": [
                 "waCanonicalUserFbid"
               ]
+            },
+            "_initialEpochRootKey": {
+              "oneof": [
+                "initialEpochRootKey"
+              ]
             }
           },
           "fields": {
@@ -55080,6 +55242,13 @@
             "waCanonicalUserFbid": {
               "type": "uint64",
               "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "initialEpochRootKey": {
+              "type": "bytes",
+              "id": 7,
               "options": {
                 "proto3_optional": true
               }
@@ -56672,6 +56841,16 @@
               "oneof": [
                 "agentStateRootEnrollment"
               ]
+            },
+            "_indexStatus": {
+              "oneof": [
+                "indexStatus"
+              ]
+            },
+            "_deletion": {
+              "oneof": [
+                "deletion"
+              ]
             }
           },
           "fields": {
@@ -56709,6 +56888,20 @@
               "options": {
                 "proto3_optional": true
               }
+            },
+            "indexStatus": {
+              "type": "UserDataIndexStatusRequest",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "deletion": {
+              "type": "UserDataDeletionRequest",
+              "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
             }
           }
         },
@@ -56723,6 +56916,16 @@
               "oneof": [
                 "agentStateRootEnrollment"
               ]
+            },
+            "_indexStatus": {
+              "oneof": [
+                "indexStatus"
+              ]
+            },
+            "_deletion": {
+              "oneof": [
+                "deletion"
+              ]
             }
           },
           "fields": {
@@ -56736,6 +56939,20 @@
             "agentStateRootEnrollment": {
               "type": "AgentStateRootProvisioningResponse",
               "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "indexStatus": {
+              "type": "UserDataIndexStatusResponse",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "deletion": {
+              "type": "UserDataDeletionResponse",
+              "id": 4,
               "options": {
                 "proto3_optional": true
               }
@@ -58256,6 +58473,626 @@
           "values": {
             "TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED": 0,
             "TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED": 1
+          }
+        },
+        "ChatModeFutureProofRecord": {
+          "oneofs": {
+            "_fpVersion": {
+              "oneof": [
+                "fpVersion"
+              ]
+            },
+            "_fpType": {
+              "oneof": [
+                "fpType"
+              ]
+            },
+            "_fpBlob": {
+              "oneof": [
+                "fpBlob"
+              ]
+            }
+          },
+          "fields": {
+            "fpVersion": {
+              "type": "uint32",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "fpType": {
+              "type": "uint32",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "fpBlob": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "ChatModeFutureProofState": {
+          "oneofs": {
+            "_chatId": {
+              "oneof": [
+                "chatId"
+              ]
+            }
+          },
+          "fields": {
+            "chatId": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "records": {
+              "rule": "repeated",
+              "type": "ChatModeFutureProofRecord",
+              "id": 2
+            }
+          }
+        },
+        "UserDataDeletionRequest": {
+          "fields": {}
+        },
+        "UserDataDeletionResponse": {
+          "oneofs": {
+            "_status": {
+              "oneof": [
+                "status"
+              ]
+            }
+          },
+          "fields": {
+            "status": {
+              "type": "Status",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "steps": {
+              "rule": "repeated",
+              "type": "Step",
+              "id": 2
+            }
+          },
+          "nested": {
+            "Status": {
+              "values": {
+                "STATUS_UNKNOWN": 0,
+                "DELETED": 1,
+                "INVALID": 2,
+                "RETRY": 3,
+                "REFUSED": 4,
+                "AUTH_REQUIRED": 5
+              }
+            },
+            "Step": {
+              "oneofs": {
+                "_kind": {
+                  "oneof": [
+                    "kind"
+                  ]
+                },
+                "_outcome": {
+                  "oneof": [
+                    "outcome"
+                  ]
+                }
+              },
+              "fields": {
+                "kind": {
+                  "type": "Kind",
+                  "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "outcome": {
+                  "type": "Outcome",
+                  "id": 2,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              },
+              "nested": {
+                "Kind": {
+                  "values": {
+                    "KIND_UNKNOWN": 0,
+                    "INDEXING_LIST": 1,
+                    "INDEX_STORE": 2,
+                    "METADATA_STORE": 3,
+                    "KG_STORE": 4,
+                    "GAIA_RECORD": 5,
+                    "STORAGE_KEYS": 6
+                  }
+                },
+                "Outcome": {
+                  "values": {
+                    "OUTCOME_UNKNOWN": 0,
+                    "DONE": 1,
+                    "NOTHING_TO_DELETE": 2,
+                    "FAILED": 3,
+                    "NOT_RUN": 4
+                  }
+                }
+              }
+            }
+          }
+        },
+        "UserDataIndexStatusRequest": {
+          "oneofs": {
+            "_userJid": {
+              "oneof": [
+                "userJid"
+              ]
+            },
+            "_graphqlAccessToken": {
+              "oneof": [
+                "graphqlAccessToken"
+              ]
+            },
+            "_backupDeviceId": {
+              "oneof": [
+                "backupDeviceId"
+              ]
+            }
+          },
+          "fields": {
+            "userJid": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "graphqlAccessToken": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "backupDeviceId": {
+              "type": "uint64",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "UserDataIndexStatusResponse": {
+          "oneofs": {
+            "_status": {
+              "oneof": [
+                "status"
+              ]
+            },
+            "_nowMs": {
+              "oneof": [
+                "nowMs"
+              ]
+            },
+            "_indexExists": {
+              "oneof": [
+                "indexExists"
+              ]
+            },
+            "_indexStartedMs": {
+              "oneof": [
+                "indexStartedMs"
+              ]
+            },
+            "_messagesIndexed": {
+              "oneof": [
+                "messagesIndexed"
+              ]
+            },
+            "_newestMessageMs": {
+              "oneof": [
+                "newestMessageMs"
+              ]
+            },
+            "_oldestMessageMs": {
+              "oneof": [
+                "oldestMessageMs"
+              ]
+            },
+            "_chatsTotal": {
+              "oneof": [
+                "chatsTotal"
+              ]
+            },
+            "_chatsComplete": {
+              "oneof": [
+                "chatsComplete"
+              ]
+            },
+            "_chatsAtOldest": {
+              "oneof": [
+                "chatsAtOldest"
+              ]
+            },
+            "_chatsBackfilling": {
+              "oneof": [
+                "chatsBackfilling"
+              ]
+            },
+            "_chatsNotStarted": {
+              "oneof": [
+                "chatsNotStarted"
+              ]
+            },
+            "_chatsStopped": {
+              "oneof": [
+                "chatsStopped"
+              ]
+            },
+            "_chatsWithGap": {
+              "oneof": [
+                "chatsWithGap"
+              ]
+            },
+            "_chatsNewerUnread": {
+              "oneof": [
+                "chatsNewerUnread"
+              ]
+            },
+            "_chatsOlderUnread": {
+              "oneof": [
+                "chatsOlderUnread"
+              ]
+            },
+            "_backfillPausedAt": {
+              "oneof": [
+                "backfillPausedAt"
+              ]
+            },
+            "_inIndexingList": {
+              "oneof": [
+                "inIndexingList"
+              ]
+            },
+            "_nextPassAtMs": {
+              "oneof": [
+                "nextPassAtMs"
+              ]
+            },
+            "_labyrinthRead": {
+              "oneof": [
+                "labyrinthRead"
+              ]
+            }
+          },
+          "fields": {
+            "status": {
+              "type": "Status",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "nowMs": {
+              "type": "int64",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "indexExists": {
+              "type": "bool",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "indexStartedMs": {
+              "type": "int64",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "messagesIndexed": {
+              "type": "int64",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "newestMessageMs": {
+              "type": "int64",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "oldestMessageMs": {
+              "type": "int64",
+              "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsTotal": {
+              "type": "int32",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsComplete": {
+              "type": "int32",
+              "id": 10,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsAtOldest": {
+              "type": "int32",
+              "id": 11,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsBackfilling": {
+              "type": "int32",
+              "id": 12,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsNotStarted": {
+              "type": "int32",
+              "id": 13,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsStopped": {
+              "type": "int32",
+              "id": 14,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsWithGap": {
+              "type": "int32",
+              "id": 15,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsNewerUnread": {
+              "type": "int32",
+              "id": 16,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chatsOlderUnread": {
+              "type": "int32",
+              "id": 17,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "backfillPausedAt": {
+              "type": "int64",
+              "id": 19,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "inIndexingList": {
+              "type": "bool",
+              "id": 24,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "nextPassAtMs": {
+              "type": "int64",
+              "id": 25,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "labyrinthRead": {
+              "type": "LabyrinthRead",
+              "id": 27,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "LabyrinthRead": {
+              "values": {
+                "LABYRINTH_READ_UNKNOWN": 0,
+                "READ_OK": 1,
+                "READ_REFUSED": 2,
+                "READ_FAILED": 3,
+                "NO_READ_BUNDLE": 4
+              }
+            },
+            "Status": {
+              "values": {
+                "STATUS_UNKNOWN": 0,
+                "OK": 1,
+                "REFUSED": 2,
+                "INVALID": 3,
+                "RETRY": 4,
+                "AUTH_REQUIRED": 5
+              }
+            }
+          }
+        },
+        "WasaPairingConfirm": {
+          "oneofs": {
+            "_pairingSuite": {
+              "oneof": [
+                "pairingSuite"
+              ]
+            },
+            "_pairingRoutingToken": {
+              "oneof": [
+                "pairingRoutingToken"
+              ]
+            },
+            "_offerDigest": {
+              "oneof": [
+                "offerDigest"
+              ]
+            },
+            "_confirmTag": {
+              "oneof": [
+                "confirmTag"
+              ]
+            }
+          },
+          "fields": {
+            "pairingSuite": {
+              "type": "WasaPairingSuite",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pairingRoutingToken": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "offerDigest": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "confirmTag": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "WasaPairingOffer": {
+          "oneofs": {
+            "_version": {
+              "oneof": [
+                "version"
+              ]
+            },
+            "_pairingRoutingToken": {
+              "oneof": [
+                "pairingRoutingToken"
+              ]
+            }
+          },
+          "fields": {
+            "version": {
+              "type": "uint32",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pairingRoutingToken": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "suites": {
+              "rule": "repeated",
+              "type": "WasaPairingSuiteOffer",
+              "id": 3
+            }
+          }
+        },
+        "WasaPairingSuite": {
+          "values": {
+            "WASA_PAIRING_SUITE_UNSPECIFIED": 0,
+            "WASA_PAIRING_SUITE_X25519": 1,
+            "WASA_PAIRING_SUITE_P384": 2,
+            "WASA_PAIRING_SUITE_MLKEM_768": 3,
+            "WASA_PAIRING_SUITE_MLKEM_1024": 4,
+            "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519": 5,
+            "WASA_PAIRING_SUITE_MLKEM1024_P384": 6,
+            "WASA_PAIRING_SUITE_MLKEM768_P384": 7,
+            "WASA_PAIRING_SUITE_MLKEM1024_X25519": 8
+          }
+        },
+        "WasaPairingSuiteOffer": {
+          "oneofs": {
+            "_suite": {
+              "oneof": [
+                "suite"
+              ]
+            },
+            "_classicalPublicKey": {
+              "oneof": [
+                "classicalPublicKey"
+              ]
+            },
+            "_pqPublicKey": {
+              "oneof": [
+                "pqPublicKey"
+              ]
+            },
+            "_pqKeyHash": {
+              "oneof": [
+                "pqKeyHash"
+              ]
+            }
+          },
+          "fields": {
+            "suite": {
+              "type": "WasaPairingSuite",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "classicalPublicKey": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pqPublicKey": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pqKeyHash": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
           }
         }
       }
