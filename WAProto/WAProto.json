@@ -22892,6 +22892,11 @@
                   "oneof": [
                     "status"
                   ]
+                },
+                "_coverImageOrigin": {
+                  "oneof": [
+                    "coverImageOrigin"
+                  ]
                 }
               },
               "fields": {
@@ -22985,6 +22990,13 @@
                   "options": {
                     "proto3_optional": true
                   }
+                },
+                "coverImageOrigin": {
+                  "type": "CoverImageOrigin",
+                  "id": 14,
+                  "options": {
+                    "proto3_optional": true
+                  }
                 }
               },
               "nested": {
@@ -22997,6 +23009,14 @@
                     "DELETED": 4,
                     "LEFT_EVENT": 5,
                     "REMOVED_FROM_INVITE_LIST": 6
+                  }
+                },
+                "CoverImageOrigin": {
+                  "values": {
+                    "COVER_IMAGE_ORIGIN_UNKNOWN": 0,
+                    "COVER_IMAGE_ORIGIN_USER_IMAGE": 1,
+                    "COVER_IMAGE_ORIGIN_AI_GENERATED": 2,
+                    "COVER_IMAGE_ORIGIN_PRESET_LIBRARY": 3
                   }
                 }
               }

@@ -13298,6 +13298,7 @@ export namespace proto {
             locationName?: (string|null);
             lastUpdatedTsUsec?: (number|Long|null);
             status?: (proto.Message.EventInviteMessage.EventStatus|null);
+            coverImageOrigin?: (proto.Message.EventInviteMessage.CoverImageOrigin|null);
             static create(properties: proto.Message.EventInviteMessage.$Shape): proto.Message.EventInviteMessage & proto.Message.EventInviteMessage.$Shape;
             static create(properties?: proto.Message.EventInviteMessage.$Properties): proto.Message.EventInviteMessage;
             static encode(m: proto.Message.EventInviteMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -13323,6 +13324,7 @@ export namespace proto {
                 locationName?: (string|null);
                 lastUpdatedTsUsec?: (number|Long|null);
                 status?: (proto.Message.EventInviteMessage.EventStatus|null);
+                coverImageOrigin?: (proto.Message.EventInviteMessage.CoverImageOrigin|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -13339,6 +13341,7 @@ export namespace proto {
               locationName?: string|null;
               lastUpdatedTsUsec?: number|Long|null;
               status?: proto.Message.EventInviteMessage.EventStatus|null;
+              coverImageOrigin?: proto.Message.EventInviteMessage.CoverImageOrigin|null;
               $unknowns?: Uint8Array[];
             };
 
@@ -13350,6 +13353,13 @@ export namespace proto {
                 DELETED = 4,
                 LEFT_EVENT = 5,
                 REMOVED_FROM_INVITE_LIST = 6
+            }
+
+            enum CoverImageOrigin {
+                COVER_IMAGE_ORIGIN_UNKNOWN = 0,
+                COVER_IMAGE_ORIGIN_USER_IMAGE = 1,
+                COVER_IMAGE_ORIGIN_AI_GENERATED = 2,
+                COVER_IMAGE_ORIGIN_PRESET_LIBRARY = 3
             }
         }
 

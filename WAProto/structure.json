@@ -1,8 +1,8 @@
 {
- "protoVersion": "2.3000.1060421151",
+ "protoVersion": "2.3000.1060507196",
  "counts": {
   "messages": 965,
-  "enums": 276
+  "enums": 277
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
@@ -2958,7 +2958,8 @@
    "coverImageHandle": [10, "string", "optional"],
    "locationName": [11, "string", "optional"],
    "lastUpdatedTsUsec": [12, "int64", "optional"],
-   "status": [13, "EventStatus", "optional"]
+   "status": [13, "EventStatus", "optional"],
+   "coverImageOrigin": [14, "CoverImageOrigin", "optional"]
   },
   "Message.EventMessage": {
    "contextInfo": [1, "ContextInfo", "optional"],
@@ -7516,6 +7517,12 @@
   "Message.ConditionalRevealMessage.ConditionalRevealMessageType": {
    "UNKNOWN": 0,
    "SCHEDULED_MESSAGE": 1
+  },
+  "Message.EventInviteMessage.CoverImageOrigin": {
+   "COVER_IMAGE_ORIGIN_UNKNOWN": 0,
+   "COVER_IMAGE_ORIGIN_USER_IMAGE": 1,
+   "COVER_IMAGE_ORIGIN_AI_GENERATED": 2,
+   "COVER_IMAGE_ORIGIN_PRESET_LIBRARY": 3
   },
   "Message.EventInviteMessage.EventStatus": {
    "UNKNOWN": 0,

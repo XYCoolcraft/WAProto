@@ -85054,6 +85054,7 @@ export const proto = $root.proto = (() => {
             EventInviteMessage.prototype.locationName = null;
             EventInviteMessage.prototype.lastUpdatedTsUsec = null;
             EventInviteMessage.prototype.status = null;
+            EventInviteMessage.prototype.coverImageOrigin = null;
 
             let $oneOfFields;
 
@@ -85135,6 +85136,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(EventInviteMessage.prototype, "_coverImageOrigin", {
+                get: $util.oneOfGetter($oneOfFields = ["coverImageOrigin"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             EventInviteMessage.create = function(properties) {
                 return new EventInviteMessage(properties);
             };
@@ -85172,6 +85179,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(96).int64(m.lastUpdatedTsUsec);
                 if (m.status != null && $Object.hasOwnProperty.call(m, "status"))
                     w.uint32(104).int32(m.status);
+                if (m.coverImageOrigin != null && $Object.hasOwnProperty.call(m, "coverImageOrigin"))
+                    w.uint32(112).int32(m.coverImageOrigin);
                 if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                     for (var i = 0; i < m.$unknowns.length; ++i)
                         w.raw(m.$unknowns[i]);
@@ -85296,6 +85305,13 @@ export const proto = $root.proto = (() => {
                             m._status = "status";
                             continue;
                         }
+                    case 14: {
+                            if (u !== 0)
+                                break;
+                            m.coverImageOrigin = r.int32();
+                            m._coverImageOrigin = "coverImageOrigin";
+                            continue;
+                        }
                     }
                     r.skipType(u, q, t);
                     if (!r.discardUnknown) {
@@ -85418,6 +85434,27 @@ export const proto = $root.proto = (() => {
                     if (typeof d.status === "number" && (d.status | 0) === d.status)
                         m.status = d.status;
                 }
+                switch (d.coverImageOrigin) {
+                case "COVER_IMAGE_ORIGIN_UNKNOWN":
+                case 0:
+                    m.coverImageOrigin = 0;
+                    break;
+                case "COVER_IMAGE_ORIGIN_USER_IMAGE":
+                case 1:
+                    m.coverImageOrigin = 1;
+                    break;
+                case "COVER_IMAGE_ORIGIN_AI_GENERATED":
+                case 2:
+                    m.coverImageOrigin = 2;
+                    break;
+                case "COVER_IMAGE_ORIGIN_PRESET_LIBRARY":
+                case 3:
+                    m.coverImageOrigin = 3;
+                    break;
+                default:
+                    if (typeof d.coverImageOrigin === "number" && (d.coverImageOrigin | 0) === d.coverImageOrigin)
+                        m.coverImageOrigin = d.coverImageOrigin;
+                }
                 return m;
             };
 
@@ -85483,6 +85520,9 @@ export const proto = $root.proto = (() => {
                 if (m.status != null && $Object.hasOwnProperty.call(m, "status")) {
                     d.status = o.enums === $String ? $root.proto.Message.EventInviteMessage.EventStatus[m.status] === $undefined ? m.status : $root.proto.Message.EventInviteMessage.EventStatus[m.status] : m.status;
                 }
+                if (m.coverImageOrigin != null && $Object.hasOwnProperty.call(m, "coverImageOrigin")) {
+                    d.coverImageOrigin = o.enums === $String ? $root.proto.Message.EventInviteMessage.CoverImageOrigin[m.coverImageOrigin] === $undefined ? m.coverImageOrigin : $root.proto.Message.EventInviteMessage.CoverImageOrigin[m.coverImageOrigin] : m.coverImageOrigin;
+                }
                 return d;
             };
 
@@ -85505,6 +85545,15 @@ export const proto = $root.proto = (() => {
                 values[valuesById[4] = "DELETED"] = 4;
                 values[valuesById[5] = "LEFT_EVENT"] = 5;
                 values[valuesById[6] = "REMOVED_FROM_INVITE_LIST"] = 6;
+                return values;
+            })();
+
+            EventInviteMessage.CoverImageOrigin = (function() {
+                const valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "COVER_IMAGE_ORIGIN_UNKNOWN"] = 0;
+                values[valuesById[1] = "COVER_IMAGE_ORIGIN_USER_IMAGE"] = 1;
+                values[valuesById[2] = "COVER_IMAGE_ORIGIN_AI_GENERATED"] = 2;
+                values[valuesById[3] = "COVER_IMAGE_ORIGIN_PRESET_LIBRARY"] = 3;
                 return values;
             })();
 
