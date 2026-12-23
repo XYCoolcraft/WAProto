@@ -2,6 +2,17 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1060394055 → 2.3000.1060421151
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (2)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+
 ## 2.3000.1060326500 → 2.3000.1060394055
 
 By: https://t.me/XYCoolcrafts
@@ -550,16 +561,6 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 - Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
 
 ## 2.3000.1057602794 → 2.3000.1057630035
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057578925 → 2.3000.1057602794
 
 By: https://t.me/XYCoolcrafts
 
