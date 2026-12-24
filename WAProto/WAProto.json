@@ -5196,7 +5196,8 @@
                 "WA_TEE_BOT_MSG": 2,
                 "P2P_PILLS": 3,
                 "WA_WAFFLE": 4,
-                "WA_FEATURE_PKI": 5
+                "WA_FEATURE_PKI": 5,
+                "WA_CAPI_CARD": 6
               }
             },
             "CertificateSKI": {
@@ -9165,12 +9166,24 @@
                   "oneof": [
                     "businessOwnerJid"
                   ]
+                },
+                "_originalMessageId": {
+                  "oneof": [
+                    "originalMessageId"
+                  ]
                 }
               },
               "fields": {
                 "businessOwnerJid": {
                   "type": "string",
                   "id": 1,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                },
+                "originalMessageId": {
+                  "type": "string",
+                  "id": 2,
                   "options": {
                     "proto3_optional": true
                   }
@@ -19681,6 +19694,11 @@
               "oneof": [
                 "upiQrImageMessage"
               ]
+            },
+            "_forwardedInteractiveA2UiMessage": {
+              "oneof": [
+                "forwardedInteractiveA2UiMessage"
+              ]
             }
           },
           "fields": {
@@ -20534,6 +20552,13 @@
             "upiQrImageMessage": {
               "type": "UpiQrImageMessage",
               "id": 143,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "forwardedInteractiveA2UiMessage": {
+              "type": "FutureProofMessage",
+              "id": 144,
               "options": {
                 "proto3_optional": true
               }
@@ -55467,6 +55492,11 @@
               "oneof": [
                 "senderDeviceId"
               ]
+            },
+            "_senderPrimaryIk": {
+              "oneof": [
+                "senderPrimaryIk"
+              ]
             }
           },
           "fields": {
@@ -55587,6 +55617,13 @@
             "senderDeviceId": {
               "type": "uint32",
               "id": 22,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "senderPrimaryIk": {
+              "type": "bytes",
+              "id": 23,
               "options": {
                 "proto3_optional": true
               }
@@ -58362,6 +58399,11 @@
               "oneof": [
                 "senderDeviceId"
               ]
+            },
+            "_senderPrimaryIk": {
+              "oneof": [
+                "senderPrimaryIk"
+              ]
             }
           },
           "fields": {
@@ -58397,6 +58439,13 @@
               "rule": "repeated",
               "type": "TEEResponse",
               "id": 5
+            },
+            "senderPrimaryIk": {
+              "type": "bytes",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
             }
           }
         },

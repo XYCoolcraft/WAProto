@@ -3548,7 +3548,8 @@ export namespace proto {
             WA_TEE_BOT_MSG = 2,
             P2P_PILLS = 3,
             WA_WAFFLE = 4,
-            WA_FEATURE_PKI = 5
+            WA_FEATURE_PKI = 5,
+            WA_CAPI_CARD = 6
         }
 
         interface ICertificateSKI extends proto.BotSignatureVerificationUseCaseProof.CertificateSKI.$Properties {
@@ -5473,6 +5474,7 @@ export namespace proto {
             constructor(p?: proto.ContextInfo.BusinessMessageForwardInfo.$Properties);
             $unknowns?: Uint8Array[];
             businessOwnerJid?: (string|null);
+            originalMessageId?: (string|null);
             static create(properties: proto.ContextInfo.BusinessMessageForwardInfo.$Shape): proto.ContextInfo.BusinessMessageForwardInfo & proto.ContextInfo.BusinessMessageForwardInfo.$Shape;
             static create(properties?: proto.ContextInfo.BusinessMessageForwardInfo.$Properties): proto.ContextInfo.BusinessMessageForwardInfo;
             static encode(m: proto.ContextInfo.BusinessMessageForwardInfo.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -5486,6 +5488,7 @@ export namespace proto {
         namespace BusinessMessageForwardInfo {
             interface $Properties {
                 businessOwnerJid?: (string|null);
+                originalMessageId?: (string|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.ContextInfo.BusinessMessageForwardInfo.$Properties;
@@ -11525,6 +11528,7 @@ export namespace proto {
         paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
         audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
         upiQrImageMessage?: (proto.Message.UpiQrImageMessage.$Properties|null);
+        forwardedInteractiveA2UiMessage?: (proto.Message.FutureProofMessage.$Properties|null);
         static create(properties: proto.Message.$Shape): proto.Message & proto.Message.$Shape;
         static create(properties?: proto.Message.$Properties): proto.Message;
         static encode(m: proto.Message.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -11659,6 +11663,7 @@ export namespace proto {
             paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
             audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
             upiQrImageMessage?: (proto.Message.UpiQrImageMessage.$Properties|null);
+            forwardedInteractiveA2UiMessage?: (proto.Message.FutureProofMessage.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -11784,6 +11789,7 @@ export namespace proto {
           paymentDetailsMessage?: proto.Message.PaymentDetailsMessage.$Shape|null;
           audioStickerPackMessage?: proto.Message.FutureProofMessage.$Shape|null;
           upiQrImageMessage?: proto.Message.UpiQrImageMessage.$Shape|null;
+          forwardedInteractiveA2UiMessage?: proto.Message.FutureProofMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -33460,6 +33466,7 @@ export namespace proto {
         e2EMessage?: (Uint8Array|null);
         retrievalRank?: (number|null);
         senderDeviceId?: (number|null);
+        senderPrimaryIk?: (Uint8Array|null);
         static create(properties: proto.TEEMessage.$Shape): proto.TEEMessage & proto.TEEMessage.$Shape;
         static create(properties?: proto.TEEMessage.$Properties): proto.TEEMessage;
         static encode(m: proto.TEEMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -33491,6 +33498,7 @@ export namespace proto {
             e2EMessage?: (Uint8Array|null);
             retrievalRank?: (number|null);
             senderDeviceId?: (number|null);
+            senderPrimaryIk?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -33513,6 +33521,7 @@ export namespace proto {
           e2EMessage?: Uint8Array|null;
           retrievalRank?: number|null;
           senderDeviceId?: number|null;
+          senderPrimaryIk?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -35476,6 +35485,7 @@ export namespace proto {
         threadKey?: (string|null);
         senderDeviceId?: (number|null);
         responses: proto.TEEResponse.$Properties[];
+        senderPrimaryIk?: (Uint8Array|null);
         static create(properties: proto.TEEServerInitiatedSendRequest.$Shape): proto.TEEServerInitiatedSendRequest & proto.TEEServerInitiatedSendRequest.$Shape;
         static create(properties?: proto.TEEServerInitiatedSendRequest.$Properties): proto.TEEServerInitiatedSendRequest;
         static encode(m: proto.TEEServerInitiatedSendRequest.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -35493,6 +35503,7 @@ export namespace proto {
             threadKey?: (string|null);
             senderDeviceId?: (number|null);
             responses?: (proto.TEEResponse.$Properties[]|null);
+            senderPrimaryIk?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -35501,6 +35512,7 @@ export namespace proto {
           threadKey?: string|null;
           senderDeviceId?: number|null;
           responses?: proto.TEEResponse.$Shape[]|null;
+          senderPrimaryIk?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
     }

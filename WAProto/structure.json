@@ -1,5 +1,5 @@
 {
- "protoVersion": "2.3000.1060548577",
+ "protoVersion": "2.3000.1060696341",
  "counts": {
   "messages": 965,
   "enums": 277
@@ -1167,7 +1167,8 @@
    "businessIsOpenSnapshotMs": [4, "int64", "optional"]
   },
   "ContextInfo.BusinessMessageForwardInfo": {
-   "businessOwnerJid": [1, "string", "optional"]
+   "businessOwnerJid": [1, "string", "optional"],
+   "originalMessageId": [2, "string", "optional"]
   },
   "ContextInfo.DataSharingContext": {
    "showMmDisclosure": [1, "bool", "optional"],
@@ -2676,7 +2677,8 @@
    "instantVideoMessage": [140, "VideoMessage", "optional"],
    "paymentDetailsMessage": [141, "PaymentDetailsMessage", "optional"],
    "audioStickerPackMessage": [142, "FutureProofMessage", "optional"],
-   "upiQrImageMessage": [143, "UpiQrImageMessage", "optional"]
+   "upiQrImageMessage": [143, "UpiQrImageMessage", "optional"],
+   "forwardedInteractiveA2UiMessage": [144, "FutureProofMessage", "optional"]
   },
   "Message.AlbumMessage": {
    "expectedImageCount": [2, "uint32", "optional"],
@@ -5819,7 +5821,8 @@
    "toolCallInfo": [16, "TEEToolCallInfo", "repeated"],
    "e2EMessage": [17, "bytes", "optional"],
    "retrievalRank": [19, "int32", "optional"],
-   "senderDeviceId": [22, "uint32", "optional"]
+   "senderDeviceId": [22, "uint32", "optional"],
+   "senderPrimaryIk": [23, "bytes", "optional"]
   },
   "TEEMessageAddon": {
    "targetMessageId": [1, "string", "optional"],
@@ -5927,7 +5930,8 @@
    "chatJid": [2, "string", "optional"],
    "threadKey": [3, "string", "optional"],
    "senderDeviceId": [4, "uint32", "optional"],
-   "responses": [5, "TEEResponse", "repeated"]
+   "responses": [5, "TEEResponse", "repeated"],
+   "senderPrimaryIk": [6, "bytes", "optional"]
   },
   "TEEServerInitiatedSendResponse": {
    "outcomes": [1, "TEEServerInitiatedOutcome", "repeated"]
@@ -6819,7 +6823,8 @@
    "WA_TEE_BOT_MSG": 2,
    "P2P_PILLS": 3,
    "WA_WAFFLE": 4,
-   "WA_FEATURE_PKI": 5
+   "WA_FEATURE_PKI": 5,
+   "WA_CAPI_CARD": 6
   },
   "BotSourcesMetadata.BotSourceItem.SourceProvider": {
    "UNKNOWN": 0,

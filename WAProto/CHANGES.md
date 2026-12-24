@@ -2,6 +2,38 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1060548577 → 2.3000.1060696341
+
+By: https://t.me/XYCoolcrafts
+
+### Field baru (4)
+
+- ContextInfo.BusinessMessageForwardInfo.originalMessageId = 2
+- Message.forwardedInteractiveA2UiMessage = 144
+- TEEMessage.senderPrimaryIk = 23
+- TEEServerInitiatedSendRequest.senderPrimaryIk = 6
+
+### Nilai enum baru (1)
+
+- BotSignatureVerificationUseCaseProof.BotSignatureUseCase.WA_CAPI_CARD = 6
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1060507196 → 2.3000.1060548577
 
 By: https://t.me/XYCoolcrafts
@@ -587,16 +619,6 @@ By: https://t.me/XYCoolcrafts
 - GroupRootKey.createdTimestampMs = 4
 - GroupRootKey.keySource = 5
 - MsgOpaqueData.openingEncryptionNoticeOrigin = 71
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057646942 → 2.3000.1057671794
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 
