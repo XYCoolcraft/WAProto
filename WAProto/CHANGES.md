@@ -2,6 +2,31 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1060827762 → 2.3000.1060954681
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (16)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- AmdSevSnpPolicy.minimumTcbPolicies = 3 (sudah ada: minimum_tcb_policies)
+- AppraisalPolicy.artifactPolicies = 2 (sudah ada: artifact_policies)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1060696341 → 2.3000.1060827762
 
 By: https://t.me/XYCoolcrafts
@@ -609,22 +634,6 @@ By: https://t.me/XYCoolcrafts
 By: https://t.me/XYCoolcrafts
 
 Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-
-## 2.3000.1057894411 → 2.3000.1057982925
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (1)
-
-- Message.Call.ReasonForCalling
-
-### Field baru (1)
-
-- Message.Call.reasonForCalling = 13
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
 
