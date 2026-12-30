@@ -2,6 +2,31 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1061092772 → 2.3000.1061136466
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (16)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- AmdSevSnpPolicy.minimumTcbPolicies = 3 (sudah ada: minimum_tcb_policies)
+- AppraisalPolicy.artifactPolicies = 2 (sudah ada: artifact_policies)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1061063115 → 2.3000.1061092772
 
 By: https://t.me/XYCoolcrafts
@@ -647,35 +672,3 @@ Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 - TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
 - TestRequest.configOverrides = 3 (sudah ada: config_overrides)
 - WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
-
-## 2.3000.1058460987 → 2.3000.1058617510
-
-By: https://t.me/XYCoolcrafts
-
-### Tipe baru (7)
-
-- BotResponsePartMetadata
-- SyncActionValue.TeeClusterAssignmentAction
-- TEESendOutcome
-- TEESendReason
-- TEEServerInitiatedOutcome
-- TEEServerInitiatedSendRequest
-- TEEServerInitiatedSendResponse
-
-### Field baru (3)
-
-- BotMetadata.responsePartMetadata = 46
-- SyncActionValue.teeClusterAssignmentAction = 103
-- TEEMessage.senderDeviceId = 22
-
-### Nilai enum baru (5)
-
-- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_WALLET_SETUP_UR_ENABLED = 98
-- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99
-- ContextInfo.PairedMediaType.AVIF_IMAGE_CHILD = 16
-- MessageAssociation.AssociationType.AVIF_IMAGE_DUAL_UPLOAD = 26
-- MutationProps.TEE_CLUSTER_ASSIGNMENT_ACTION = 103
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (1)
-
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
