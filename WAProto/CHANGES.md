@@ -2,6 +2,31 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1061238124 → 2.3000.1061251791
+
+By: https://t.me/XYCoolcrafts
+
+Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (16)
+
+- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
+- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
+- AmdSevSnpPolicy.minimumTcbPolicies = 3 (sudah ada: minimum_tcb_policies)
+- AppraisalPolicy.artifactPolicies = 2 (sudah ada: artifact_policies)
+- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
+- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
+- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
+- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
+- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
+- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
+- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
+- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
+
 ## 2.3000.1061209810 → 2.3000.1061238124
 
 By: https://t.me/XYCoolcrafts
@@ -638,29 +663,6 @@ By: https://t.me/XYCoolcrafts
 - TEEResponseMetadata.admissionRefusalReason = 9
 - UserDataAccessProvisioningRequest.agentStateRootEnrollment = 5
 - UserDataAccessProvisioningResponse.agentStateRootEnrollment = 2
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
-
-- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
-- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
-- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
-- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
-- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
-- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
-- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
-- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
-- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
-- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
-- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
-- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
-
-## 2.3000.1058852182 → 2.3000.1058888057
-
-By: https://t.me/XYCoolcrafts
-
-Hanya nomor versi yang naik — tidak ada tipe/field/enum baru.
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
 
