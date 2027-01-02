@@ -1,11 +1,14 @@
 {
- "protoVersion": "2.3000.1061336173",
+ "protoVersion": "2.3000.1061348208",
  "counts": {
-  "messages": 965,
+  "messages": 973,
   "enums": 277
  },
  "fields": "[nomor, tipe, label]",
  "messages": {
+  "AAD": {
+   "timestamp": [1, "uint64", "optional"]
+  },
   "ACP2Setting": {
    "enabled": [1, "bool", "optional"],
    "trigger": [2, "LimitSharing.TriggerType", "optional"],
@@ -982,6 +985,11 @@
    "documentTypes": [10, "string", "optional"],
    "features": [11, "bytes", "optional"]
   },
+  "CloudflareSignatureResponse": {
+   "signature": [1, "bytes", "optional"],
+   "keyId": [2, "uint32", "optional"],
+   "serializedMessage": [3, "bytes", "optional"]
+  },
   "CoexStateSync": {
    "collectionMutations": [1, "CollectionMutations", "repeated"]
   },
@@ -1803,6 +1811,9 @@
   "EphemeralSetting": {
    "duration": [1, "sfixed32", "optional"],
    "timestamp": [2, "sfixed64", "optional"]
+  },
+  "Epoch": {
+   "inner": [1, "uint64", "optional"]
   },
   "Epoch0Output": {
    "epochAnonId": [2, "int32", "optional"],
@@ -4101,6 +4112,15 @@
    "encPk": [5, "bytes", "optional"],
    "authPk": [6, "bytes", "optional"]
   },
+  "MetaBtProof": {
+   "checkpoint": [1, "bytes", "optional"],
+   "leafIndex": [2, "uint64", "optional"],
+   "treeSize": [3, "uint64", "optional"],
+   "auditPath": [4, "bytes", "repeated"],
+   "namespace": [5, "string", "optional"],
+   "digest": [6, "bytes", "optional"],
+   "aad": [7, "bytes", "optional"]
+  },
   "MetadataSnapshotRequest": {
    "historySync": [1, "bytes", "optional"],
    "userJid": [2, "string", "optional"]
@@ -4790,6 +4810,10 @@
    "historyChatId": [1, "string", "optional"],
    "accountLid": [2, "string", "optional"]
   },
+  "ReferenceValue": {
+   "cloudflareProof": [1, "CloudflareSignatureResponse", ""],
+   "metaBtProof": [2, "MetaBtProof", ""]
+  },
   "Reportable": {
    "minVersion": [1, "uint32", "optional"],
    "maxVersion": [2, "uint32", "optional"],
@@ -4952,6 +4976,19 @@
    "counter": [2, "uint32", "optional"],
    "previousCounter": [3, "uint32", "optional"],
    "ciphertext": [4, "bytes", "optional"]
+  },
+  "SignatureMessage": {
+   "version": [1, "uint32", "optional"],
+   "namespace": [2, "string", "optional"],
+   "timestamp": [3, "uint64", "optional"],
+   "epoch": [4, "Epoch", "optional"],
+   "digest": [5, "bytes", "optional"]
+  },
+  "SignatureResponse": {
+   "message": [1, "SignatureMessage", "optional"],
+   "signature": [2, "bytes", "optional"],
+   "keyId": [3, "uint32", "optional"],
+   "serializedMessage": [4, "bytes", "optional"]
   },
   "SignedMmkDistributionFromMailbox": {
    "mmkDistribution": [1, "MmkDistribution", "optional"],
@@ -6034,6 +6071,11 @@
   "TransparencyReport": {
    "attestationBundles": [1, "bytes", "repeated"],
    "localServiceStreams": [2, "LocalServiceStream", "repeated"]
+  },
+  "TransparentArtifact": {
+   "artifactType": [1, "string", "optional"],
+   "digest": [2, "bytes", "optional"],
+   "refVal": [3, "ReferenceValue", "repeated"]
   },
   "TrustedNode": {
    "nodeServiceName": [1, "string", "optional"],

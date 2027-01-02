@@ -2,6 +2,26 @@
 
 Terbaru di atas. Dibuat otomatis oleh update-proto.mjs.
 
+## 2.3000.1061336173 → 2.3000.1061348208
+
+By: https://t.me/XYCoolcrafts
+
+### Tipe baru (8)
+
+- AAD
+- CloudflareSignatureResponse
+- Epoch
+- MetaBtProof
+- ReferenceValue
+- SignatureMessage
+- SignatureResponse
+- TransparentArtifact
+
+### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (2)
+
+- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
+- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
+
 ## 2.3000.1061320732 → 2.3000.1061336173
 
 By: https://t.me/XYCoolcrafts
@@ -606,31 +626,6 @@ By: https://t.me/XYCoolcrafts
 ### Nilai enum baru (1)
 
 - BotCapabilityMetadata.BotCapabilityType.HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101
-
-### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
-
-- AISuggestedPromptsRequest.configOverrides = 2 (sudah ada: config_overrides)
-- AISuggestedPromptsResponse.configOverrides = 3 (sudah ada: config_overrides)
-- GaiaRequestV1.configOverrides = 6 (sudah ada: config_overrides)
-- GroupParticipationInferenceRequest.configOverrides = 3 (sudah ada: config_overrides)
-- Message.VpcRequestMessage.token = 4 (sudah ada: invitationExpiresAtMs)
-- SummaryRequest.configOverrides = 3 (sudah ada: config_overrides)
-- SyncActionValue.MusicUserIdAction.musicUserIdMap = 2 (sudah ada: music_user_id_map)
-- TEELabyrinthThreadKeys.messageKeys = 3 (sudah ada: message_keys)
-- TEETelemetry.extraFields = 2 (sudah ada: extra_fields)
-- TEEToolCallInfo.extraFields = 2 (sudah ada: extra_fields)
-- TeeChatRequest.configOverrides = 4 (sudah ada: config_overrides)
-- TeeChatResponse.configOverrides = 3 (sudah ada: config_overrides)
-- TestRequest.configOverrides = 3 (sudah ada: config_overrides)
-- WriteWithAIRequest.configOverrides = 6 (sudah ada: config_overrides)
-
-## 2.3000.1059353698 → 2.3000.1059381131
-
-By: https://t.me/XYCoolcrafts
-
-### Nilai enum baru (1)
-
-- BotCapabilityMetadata.BotCapabilityType.AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100
 
 ### Dilewati: nomor sama, nama beda (nama lama dipertahankan) (14)
 

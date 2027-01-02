@@ -59163,6 +59163,342 @@
               }
             }
           }
+        },
+        "AAD": {
+          "oneofs": {
+            "_timestamp": {
+              "oneof": [
+                "timestamp"
+              ]
+            }
+          },
+          "fields": {
+            "timestamp": {
+              "type": "uint64",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "CloudflareSignatureResponse": {
+          "oneofs": {
+            "_signature": {
+              "oneof": [
+                "signature"
+              ]
+            },
+            "_keyId": {
+              "oneof": [
+                "keyId"
+              ]
+            },
+            "_serializedMessage": {
+              "oneof": [
+                "serializedMessage"
+              ]
+            }
+          },
+          "fields": {
+            "signature": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "keyId": {
+              "type": "uint32",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "serializedMessage": {
+              "type": "bytes",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "Epoch": {
+          "oneofs": {
+            "_inner": {
+              "oneof": [
+                "inner"
+              ]
+            }
+          },
+          "fields": {
+            "inner": {
+              "type": "uint64",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "MetaBtProof": {
+          "oneofs": {
+            "_checkpoint": {
+              "oneof": [
+                "checkpoint"
+              ]
+            },
+            "_leafIndex": {
+              "oneof": [
+                "leafIndex"
+              ]
+            },
+            "_treeSize": {
+              "oneof": [
+                "treeSize"
+              ]
+            },
+            "_namespace": {
+              "oneof": [
+                "namespace"
+              ]
+            },
+            "_digest": {
+              "oneof": [
+                "digest"
+              ]
+            },
+            "_aad": {
+              "oneof": [
+                "aad"
+              ]
+            }
+          },
+          "fields": {
+            "checkpoint": {
+              "type": "bytes",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "leafIndex": {
+              "type": "uint64",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "treeSize": {
+              "type": "uint64",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "auditPath": {
+              "rule": "repeated",
+              "type": "bytes",
+              "id": 4
+            },
+            "namespace": {
+              "type": "string",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "digest": {
+              "type": "bytes",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "aad": {
+              "type": "bytes",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "ReferenceValue": {
+          "oneofs": {
+            "refVal": {
+              "oneof": [
+                "cloudflareProof",
+                "metaBtProof"
+              ]
+            }
+          },
+          "fields": {
+            "cloudflareProof": {
+              "type": "CloudflareSignatureResponse",
+              "id": 1
+            },
+            "metaBtProof": {
+              "type": "MetaBtProof",
+              "id": 2
+            }
+          }
+        },
+        "SignatureMessage": {
+          "oneofs": {
+            "_version": {
+              "oneof": [
+                "version"
+              ]
+            },
+            "_namespace": {
+              "oneof": [
+                "namespace"
+              ]
+            },
+            "_timestamp": {
+              "oneof": [
+                "timestamp"
+              ]
+            },
+            "_epoch": {
+              "oneof": [
+                "epoch"
+              ]
+            },
+            "_digest": {
+              "oneof": [
+                "digest"
+              ]
+            }
+          },
+          "fields": {
+            "version": {
+              "type": "uint32",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "namespace": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "timestamp": {
+              "type": "uint64",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "epoch": {
+              "type": "Epoch",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "digest": {
+              "type": "bytes",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "SignatureResponse": {
+          "oneofs": {
+            "_message": {
+              "oneof": [
+                "message"
+              ]
+            },
+            "_signature": {
+              "oneof": [
+                "signature"
+              ]
+            },
+            "_keyId": {
+              "oneof": [
+                "keyId"
+              ]
+            },
+            "_serializedMessage": {
+              "oneof": [
+                "serializedMessage"
+              ]
+            }
+          },
+          "fields": {
+            "message": {
+              "type": "SignatureMessage",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "signature": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "keyId": {
+              "type": "uint32",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "serializedMessage": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "TransparentArtifact": {
+          "oneofs": {
+            "_artifactType": {
+              "oneof": [
+                "artifactType"
+              ]
+            },
+            "_digest": {
+              "oneof": [
+                "digest"
+              ]
+            }
+          },
+          "fields": {
+            "artifactType": {
+              "type": "string",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "digest": {
+              "type": "bytes",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "refVal": {
+              "rule": "repeated",
+              "type": "ReferenceValue",
+              "id": 3
+            }
+          }
         }
       }
     }

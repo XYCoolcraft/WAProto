@@ -228471,6 +228471,1573 @@ export const proto = $root.proto = (() => {
         return WasaPairingSuiteOffer;
     })();
 
+    proto.AAD = (function() {
+
+        const AAD = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        AAD.prototype.timestamp = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AAD.prototype, "_timestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["timestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        AAD.create = function(properties) {
+            return new AAD(properties);
+        };
+
+        AAD.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.timestamp != null && $Object.hasOwnProperty.call(m, "timestamp"))
+                w.uint32(8).uint64(m.timestamp);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        AAD.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.AAD();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 0)
+                            break;
+                        m.timestamp = r.uint64();
+                        m._timestamp = "timestamp";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        AAD.fromObject = function (d, q) {
+            if (d instanceof $root.proto.AAD)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.AAD: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.AAD();
+            if (d.timestamp != null) {
+                if ($util.Long)
+                    m.timestamp = $util.Long.fromValue(d.timestamp, true);
+                else if (typeof d.timestamp === "string")
+                    m.timestamp = $parseInt(d.timestamp, 10);
+                else if (typeof d.timestamp === "number")
+                    m.timestamp = d.timestamp;
+                else if (typeof d.timestamp === "object")
+                    m.timestamp = new $util.LongBits(d.timestamp.low >>> 0, d.timestamp.high >>> 0).toNumber(true);
+            }
+            return m;
+        };
+
+        AAD.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.timestamp != null && $Object.hasOwnProperty.call(m, "timestamp")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.timestamp = typeof m.timestamp === "number" ? $BigInt(m.timestamp) : $util.Long.fromBits(m.timestamp.low >>> 0, m.timestamp.high >>> 0, true).toBigInt();
+                else if (typeof m.timestamp === "number")
+                    d.timestamp = o.longs === $String ? $String(m.timestamp) : m.timestamp;
+                else
+                    d.timestamp = o.longs === $String ? $util.Long.prototype.toString.call(m.timestamp) : o.longs === $Number ? new $util.LongBits(m.timestamp.low >>> 0, m.timestamp.high >>> 0).toNumber(true) : m.timestamp;
+            }
+            return d;
+        };
+
+        AAD.prototype.toJSON = function() {
+            return AAD.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        AAD.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.AAD";
+        };
+
+        return AAD;
+    })();
+
+    proto.CloudflareSignatureResponse = (function() {
+
+        const CloudflareSignatureResponse = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        CloudflareSignatureResponse.prototype.signature = null;
+        CloudflareSignatureResponse.prototype.keyId = null;
+        CloudflareSignatureResponse.prototype.serializedMessage = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CloudflareSignatureResponse.prototype, "_signature", {
+            get: $util.oneOfGetter($oneOfFields = ["signature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CloudflareSignatureResponse.prototype, "_keyId", {
+            get: $util.oneOfGetter($oneOfFields = ["keyId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CloudflareSignatureResponse.prototype, "_serializedMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["serializedMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        CloudflareSignatureResponse.create = function(properties) {
+            return new CloudflareSignatureResponse(properties);
+        };
+
+        CloudflareSignatureResponse.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.signature != null && $Object.hasOwnProperty.call(m, "signature"))
+                w.uint32(10).bytes(m.signature);
+            if (m.keyId != null && $Object.hasOwnProperty.call(m, "keyId"))
+                w.uint32(16).uint32(m.keyId);
+            if (m.serializedMessage != null && $Object.hasOwnProperty.call(m, "serializedMessage"))
+                w.uint32(26).bytes(m.serializedMessage);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        CloudflareSignatureResponse.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.CloudflareSignatureResponse();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.signature = r.bytes();
+                        m._signature = "signature";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 0)
+                            break;
+                        m.keyId = r.uint32();
+                        m._keyId = "keyId";
+                        continue;
+                    }
+                case 3: {
+                        if (u !== 2)
+                            break;
+                        m.serializedMessage = r.bytes();
+                        m._serializedMessage = "serializedMessage";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        CloudflareSignatureResponse.fromObject = function (d, q) {
+            if (d instanceof $root.proto.CloudflareSignatureResponse)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.CloudflareSignatureResponse: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.CloudflareSignatureResponse();
+            if (d.signature != null) {
+                if (typeof d.signature === "string")
+                    $util.base64.decode(d.signature, m.signature = $util.newBuffer($util.base64.length(d.signature)), 0);
+                else if (d.signature.length >= 0)
+                    m.signature = d.signature;
+            }
+            if (d.keyId != null) {
+                m.keyId = d.keyId >>> 0;
+            }
+            if (d.serializedMessage != null) {
+                if (typeof d.serializedMessage === "string")
+                    $util.base64.decode(d.serializedMessage, m.serializedMessage = $util.newBuffer($util.base64.length(d.serializedMessage)), 0);
+                else if (d.serializedMessage.length >= 0)
+                    m.serializedMessage = d.serializedMessage;
+            }
+            return m;
+        };
+
+        CloudflareSignatureResponse.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.signature != null && $Object.hasOwnProperty.call(m, "signature")) {
+                d.signature = o.bytes === $String ? $util.base64.encode(m.signature, 0, m.signature.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.signature) : m.signature;
+            }
+            if (m.keyId != null && $Object.hasOwnProperty.call(m, "keyId")) {
+                d.keyId = m.keyId;
+            }
+            if (m.serializedMessage != null && $Object.hasOwnProperty.call(m, "serializedMessage")) {
+                d.serializedMessage = o.bytes === $String ? $util.base64.encode(m.serializedMessage, 0, m.serializedMessage.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.serializedMessage) : m.serializedMessage;
+            }
+            return d;
+        };
+
+        CloudflareSignatureResponse.prototype.toJSON = function() {
+            return CloudflareSignatureResponse.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        CloudflareSignatureResponse.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.CloudflareSignatureResponse";
+        };
+
+        return CloudflareSignatureResponse;
+    })();
+
+    proto.Epoch = (function() {
+
+        const Epoch = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        Epoch.prototype.inner = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Epoch.prototype, "_inner", {
+            get: $util.oneOfGetter($oneOfFields = ["inner"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        Epoch.create = function(properties) {
+            return new Epoch(properties);
+        };
+
+        Epoch.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.inner != null && $Object.hasOwnProperty.call(m, "inner"))
+                w.uint32(8).uint64(m.inner);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        Epoch.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.Epoch();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 0)
+                            break;
+                        m.inner = r.uint64();
+                        m._inner = "inner";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        Epoch.fromObject = function (d, q) {
+            if (d instanceof $root.proto.Epoch)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.Epoch: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.Epoch();
+            if (d.inner != null) {
+                if ($util.Long)
+                    m.inner = $util.Long.fromValue(d.inner, true);
+                else if (typeof d.inner === "string")
+                    m.inner = $parseInt(d.inner, 10);
+                else if (typeof d.inner === "number")
+                    m.inner = d.inner;
+                else if (typeof d.inner === "object")
+                    m.inner = new $util.LongBits(d.inner.low >>> 0, d.inner.high >>> 0).toNumber(true);
+            }
+            return m;
+        };
+
+        Epoch.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.inner != null && $Object.hasOwnProperty.call(m, "inner")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.inner = typeof m.inner === "number" ? $BigInt(m.inner) : $util.Long.fromBits(m.inner.low >>> 0, m.inner.high >>> 0, true).toBigInt();
+                else if (typeof m.inner === "number")
+                    d.inner = o.longs === $String ? $String(m.inner) : m.inner;
+                else
+                    d.inner = o.longs === $String ? $util.Long.prototype.toString.call(m.inner) : o.longs === $Number ? new $util.LongBits(m.inner.low >>> 0, m.inner.high >>> 0).toNumber(true) : m.inner;
+            }
+            return d;
+        };
+
+        Epoch.prototype.toJSON = function() {
+            return Epoch.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        Epoch.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.Epoch";
+        };
+
+        return Epoch;
+    })();
+
+    proto.MetaBtProof = (function() {
+
+        const MetaBtProof = function (p) {
+            this.auditPath = [];
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        MetaBtProof.prototype.checkpoint = null;
+        MetaBtProof.prototype.leafIndex = null;
+        MetaBtProof.prototype.treeSize = null;
+        MetaBtProof.prototype.auditPath = $util.emptyArray;
+        MetaBtProof.prototype.namespace = null;
+        MetaBtProof.prototype.digest = null;
+        MetaBtProof.prototype.aad = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_checkpoint", {
+            get: $util.oneOfGetter($oneOfFields = ["checkpoint"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_leafIndex", {
+            get: $util.oneOfGetter($oneOfFields = ["leafIndex"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_treeSize", {
+            get: $util.oneOfGetter($oneOfFields = ["treeSize"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_namespace", {
+            get: $util.oneOfGetter($oneOfFields = ["namespace"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_digest", {
+            get: $util.oneOfGetter($oneOfFields = ["digest"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MetaBtProof.prototype, "_aad", {
+            get: $util.oneOfGetter($oneOfFields = ["aad"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        MetaBtProof.create = function(properties) {
+            return new MetaBtProof(properties);
+        };
+
+        MetaBtProof.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.checkpoint != null && $Object.hasOwnProperty.call(m, "checkpoint"))
+                w.uint32(10).bytes(m.checkpoint);
+            if (m.leafIndex != null && $Object.hasOwnProperty.call(m, "leafIndex"))
+                w.uint32(16).uint64(m.leafIndex);
+            if (m.treeSize != null && $Object.hasOwnProperty.call(m, "treeSize"))
+                w.uint32(24).uint64(m.treeSize);
+            if (m.auditPath != null && m.auditPath.length) {
+                for (var i = 0; i < m.auditPath.length; ++i)
+                    w.uint32(34).bytes(m.auditPath[i]);
+            }
+            if (m.namespace != null && $Object.hasOwnProperty.call(m, "namespace"))
+                w.uint32(42).string(m.namespace);
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest"))
+                w.uint32(50).bytes(m.digest);
+            if (m.aad != null && $Object.hasOwnProperty.call(m, "aad"))
+                w.uint32(58).bytes(m.aad);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        MetaBtProof.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.MetaBtProof();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.checkpoint = r.bytes();
+                        m._checkpoint = "checkpoint";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 0)
+                            break;
+                        m.leafIndex = r.uint64();
+                        m._leafIndex = "leafIndex";
+                        continue;
+                    }
+                case 3: {
+                        if (u !== 0)
+                            break;
+                        m.treeSize = r.uint64();
+                        m._treeSize = "treeSize";
+                        continue;
+                    }
+                case 4: {
+                        if (u !== 2)
+                            break;
+                        if (!(m.auditPath && m.auditPath.length))
+                            m.auditPath = [];
+                        m.auditPath.push(r.bytes());
+                        continue;
+                    }
+                case 5: {
+                        if (u !== 2)
+                            break;
+                        m.namespace = r.stringVerify();
+                        m._namespace = "namespace";
+                        continue;
+                    }
+                case 6: {
+                        if (u !== 2)
+                            break;
+                        m.digest = r.bytes();
+                        m._digest = "digest";
+                        continue;
+                    }
+                case 7: {
+                        if (u !== 2)
+                            break;
+                        m.aad = r.bytes();
+                        m._aad = "aad";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        MetaBtProof.fromObject = function (d, q) {
+            if (d instanceof $root.proto.MetaBtProof)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.MetaBtProof: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.MetaBtProof();
+            if (d.checkpoint != null) {
+                if (typeof d.checkpoint === "string")
+                    $util.base64.decode(d.checkpoint, m.checkpoint = $util.newBuffer($util.base64.length(d.checkpoint)), 0);
+                else if (d.checkpoint.length >= 0)
+                    m.checkpoint = d.checkpoint;
+            }
+            if (d.leafIndex != null) {
+                if ($util.Long)
+                    m.leafIndex = $util.Long.fromValue(d.leafIndex, true);
+                else if (typeof d.leafIndex === "string")
+                    m.leafIndex = $parseInt(d.leafIndex, 10);
+                else if (typeof d.leafIndex === "number")
+                    m.leafIndex = d.leafIndex;
+                else if (typeof d.leafIndex === "object")
+                    m.leafIndex = new $util.LongBits(d.leafIndex.low >>> 0, d.leafIndex.high >>> 0).toNumber(true);
+            }
+            if (d.treeSize != null) {
+                if ($util.Long)
+                    m.treeSize = $util.Long.fromValue(d.treeSize, true);
+                else if (typeof d.treeSize === "string")
+                    m.treeSize = $parseInt(d.treeSize, 10);
+                else if (typeof d.treeSize === "number")
+                    m.treeSize = d.treeSize;
+                else if (typeof d.treeSize === "object")
+                    m.treeSize = new $util.LongBits(d.treeSize.low >>> 0, d.treeSize.high >>> 0).toNumber(true);
+            }
+            if (d.auditPath) {
+                if (!$Array.isArray(d.auditPath))
+                    throw $TypeError(".proto.MetaBtProof.auditPath: array expected");
+                m.auditPath = $Array(d.auditPath.length);
+                for (var i = 0; i < d.auditPath.length; ++i) {
+                    if (typeof d.auditPath[i] === "string")
+                        $util.base64.decode(d.auditPath[i], m.auditPath[i] = $util.newBuffer($util.base64.length(d.auditPath[i])), 0);
+                    else if (d.auditPath[i].length >= 0)
+                        m.auditPath[i] = d.auditPath[i];
+                }
+            }
+            if (d.namespace != null) {
+                m.namespace = $String(d.namespace);
+            }
+            if (d.digest != null) {
+                if (typeof d.digest === "string")
+                    $util.base64.decode(d.digest, m.digest = $util.newBuffer($util.base64.length(d.digest)), 0);
+                else if (d.digest.length >= 0)
+                    m.digest = d.digest;
+            }
+            if (d.aad != null) {
+                if (typeof d.aad === "string")
+                    $util.base64.decode(d.aad, m.aad = $util.newBuffer($util.base64.length(d.aad)), 0);
+                else if (d.aad.length >= 0)
+                    m.aad = d.aad;
+            }
+            return m;
+        };
+
+        MetaBtProof.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (o.arrays || o.defaults) {
+                d.auditPath = [];
+            }
+            if (m.checkpoint != null && $Object.hasOwnProperty.call(m, "checkpoint")) {
+                d.checkpoint = o.bytes === $String ? $util.base64.encode(m.checkpoint, 0, m.checkpoint.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.checkpoint) : m.checkpoint;
+            }
+            if (m.leafIndex != null && $Object.hasOwnProperty.call(m, "leafIndex")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.leafIndex = typeof m.leafIndex === "number" ? $BigInt(m.leafIndex) : $util.Long.fromBits(m.leafIndex.low >>> 0, m.leafIndex.high >>> 0, true).toBigInt();
+                else if (typeof m.leafIndex === "number")
+                    d.leafIndex = o.longs === $String ? $String(m.leafIndex) : m.leafIndex;
+                else
+                    d.leafIndex = o.longs === $String ? $util.Long.prototype.toString.call(m.leafIndex) : o.longs === $Number ? new $util.LongBits(m.leafIndex.low >>> 0, m.leafIndex.high >>> 0).toNumber(true) : m.leafIndex;
+            }
+            if (m.treeSize != null && $Object.hasOwnProperty.call(m, "treeSize")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.treeSize = typeof m.treeSize === "number" ? $BigInt(m.treeSize) : $util.Long.fromBits(m.treeSize.low >>> 0, m.treeSize.high >>> 0, true).toBigInt();
+                else if (typeof m.treeSize === "number")
+                    d.treeSize = o.longs === $String ? $String(m.treeSize) : m.treeSize;
+                else
+                    d.treeSize = o.longs === $String ? $util.Long.prototype.toString.call(m.treeSize) : o.longs === $Number ? new $util.LongBits(m.treeSize.low >>> 0, m.treeSize.high >>> 0).toNumber(true) : m.treeSize;
+            }
+            if (m.auditPath && m.auditPath.length) {
+                d.auditPath = $Array(m.auditPath.length);
+                for (var j = 0; j < m.auditPath.length; ++j) {
+                    d.auditPath[j] = o.bytes === $String ? $util.base64.encode(m.auditPath[j], 0, m.auditPath[j].length) : o.bytes === $Array ? $Array.prototype.slice.call(m.auditPath[j]) : m.auditPath[j];
+                }
+            }
+            if (m.namespace != null && $Object.hasOwnProperty.call(m, "namespace")) {
+                d.namespace = m.namespace;
+            }
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest")) {
+                d.digest = o.bytes === $String ? $util.base64.encode(m.digest, 0, m.digest.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.digest) : m.digest;
+            }
+            if (m.aad != null && $Object.hasOwnProperty.call(m, "aad")) {
+                d.aad = o.bytes === $String ? $util.base64.encode(m.aad, 0, m.aad.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.aad) : m.aad;
+            }
+            return d;
+        };
+
+        MetaBtProof.prototype.toJSON = function() {
+            return MetaBtProof.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        MetaBtProof.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.MetaBtProof";
+        };
+
+        return MetaBtProof;
+    })();
+
+    proto.ReferenceValue = (function() {
+
+        const ReferenceValue = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        ReferenceValue.prototype.cloudflareProof = null;
+        ReferenceValue.prototype.metaBtProof = null;
+
+        let $oneOfFields;
+
+        $Object.defineProperty(ReferenceValue.prototype, "refVal", {
+            get: $util.oneOfGetter($oneOfFields = ["cloudflareProof", "metaBtProof"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        ReferenceValue.create = function(properties) {
+            return new ReferenceValue(properties);
+        };
+
+        ReferenceValue.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.cloudflareProof != null && $Object.hasOwnProperty.call(m, "cloudflareProof"))
+                $root.proto.CloudflareSignatureResponse.encode(m.cloudflareProof, w.uint32(10).fork(), q + 1).ldelim();
+            if (m.metaBtProof != null && $Object.hasOwnProperty.call(m, "metaBtProof"))
+                $root.proto.MetaBtProof.encode(m.metaBtProof, w.uint32(18).fork(), q + 1).ldelim();
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        ReferenceValue.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.ReferenceValue();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.cloudflareProof = $root.proto.CloudflareSignatureResponse.decode(r, r.size(), $undefined, q + 1, m.cloudflareProof);
+                        m.refVal = "cloudflareProof";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.metaBtProof = $root.proto.MetaBtProof.decode(r, r.size(), $undefined, q + 1, m.metaBtProof);
+                        m.refVal = "metaBtProof";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        ReferenceValue.fromObject = function (d, q) {
+            if (d instanceof $root.proto.ReferenceValue)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.ReferenceValue: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.ReferenceValue();
+            if (d.cloudflareProof != null) {
+                if (!$util.isObject(d.cloudflareProof))
+                    throw $TypeError(".proto.ReferenceValue.cloudflareProof: object expected");
+                m.cloudflareProof = $root.proto.CloudflareSignatureResponse.fromObject(d.cloudflareProof, q + 1);
+            }
+            if (d.metaBtProof != null) {
+                if (!$util.isObject(d.metaBtProof))
+                    throw $TypeError(".proto.ReferenceValue.metaBtProof: object expected");
+                m.metaBtProof = $root.proto.MetaBtProof.fromObject(d.metaBtProof, q + 1);
+            }
+            return m;
+        };
+
+        ReferenceValue.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.cloudflareProof != null && $Object.hasOwnProperty.call(m, "cloudflareProof")) {
+                d.cloudflareProof = $root.proto.CloudflareSignatureResponse.toObject(m.cloudflareProof, o, q + 1);
+                if (o.oneofs)
+                    d.refVal = "cloudflareProof";
+            }
+            if (m.metaBtProof != null && $Object.hasOwnProperty.call(m, "metaBtProof")) {
+                d.metaBtProof = $root.proto.MetaBtProof.toObject(m.metaBtProof, o, q + 1);
+                if (o.oneofs)
+                    d.refVal = "metaBtProof";
+            }
+            return d;
+        };
+
+        ReferenceValue.prototype.toJSON = function() {
+            return ReferenceValue.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        ReferenceValue.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.ReferenceValue";
+        };
+
+        return ReferenceValue;
+    })();
+
+    proto.SignatureMessage = (function() {
+
+        const SignatureMessage = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        SignatureMessage.prototype.version = null;
+        SignatureMessage.prototype.namespace = null;
+        SignatureMessage.prototype.timestamp = null;
+        SignatureMessage.prototype.epoch = null;
+        SignatureMessage.prototype.digest = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureMessage.prototype, "_version", {
+            get: $util.oneOfGetter($oneOfFields = ["version"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureMessage.prototype, "_namespace", {
+            get: $util.oneOfGetter($oneOfFields = ["namespace"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureMessage.prototype, "_timestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["timestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureMessage.prototype, "_epoch", {
+            get: $util.oneOfGetter($oneOfFields = ["epoch"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureMessage.prototype, "_digest", {
+            get: $util.oneOfGetter($oneOfFields = ["digest"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        SignatureMessage.create = function(properties) {
+            return new SignatureMessage(properties);
+        };
+
+        SignatureMessage.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.version != null && $Object.hasOwnProperty.call(m, "version"))
+                w.uint32(8).uint32(m.version);
+            if (m.namespace != null && $Object.hasOwnProperty.call(m, "namespace"))
+                w.uint32(18).string(m.namespace);
+            if (m.timestamp != null && $Object.hasOwnProperty.call(m, "timestamp"))
+                w.uint32(24).uint64(m.timestamp);
+            if (m.epoch != null && $Object.hasOwnProperty.call(m, "epoch"))
+                $root.proto.Epoch.encode(m.epoch, w.uint32(34).fork(), q + 1).ldelim();
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest"))
+                w.uint32(42).bytes(m.digest);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        SignatureMessage.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.SignatureMessage();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 0)
+                            break;
+                        m.version = r.uint32();
+                        m._version = "version";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.namespace = r.stringVerify();
+                        m._namespace = "namespace";
+                        continue;
+                    }
+                case 3: {
+                        if (u !== 0)
+                            break;
+                        m.timestamp = r.uint64();
+                        m._timestamp = "timestamp";
+                        continue;
+                    }
+                case 4: {
+                        if (u !== 2)
+                            break;
+                        m.epoch = $root.proto.Epoch.decode(r, r.size(), $undefined, q + 1, m.epoch);
+                        m._epoch = "epoch";
+                        continue;
+                    }
+                case 5: {
+                        if (u !== 2)
+                            break;
+                        m.digest = r.bytes();
+                        m._digest = "digest";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        SignatureMessage.fromObject = function (d, q) {
+            if (d instanceof $root.proto.SignatureMessage)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.SignatureMessage: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.SignatureMessage();
+            if (d.version != null) {
+                m.version = d.version >>> 0;
+            }
+            if (d.namespace != null) {
+                m.namespace = $String(d.namespace);
+            }
+            if (d.timestamp != null) {
+                if ($util.Long)
+                    m.timestamp = $util.Long.fromValue(d.timestamp, true);
+                else if (typeof d.timestamp === "string")
+                    m.timestamp = $parseInt(d.timestamp, 10);
+                else if (typeof d.timestamp === "number")
+                    m.timestamp = d.timestamp;
+                else if (typeof d.timestamp === "object")
+                    m.timestamp = new $util.LongBits(d.timestamp.low >>> 0, d.timestamp.high >>> 0).toNumber(true);
+            }
+            if (d.epoch != null) {
+                if (!$util.isObject(d.epoch))
+                    throw $TypeError(".proto.SignatureMessage.epoch: object expected");
+                m.epoch = $root.proto.Epoch.fromObject(d.epoch, q + 1);
+            }
+            if (d.digest != null) {
+                if (typeof d.digest === "string")
+                    $util.base64.decode(d.digest, m.digest = $util.newBuffer($util.base64.length(d.digest)), 0);
+                else if (d.digest.length >= 0)
+                    m.digest = d.digest;
+            }
+            return m;
+        };
+
+        SignatureMessage.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.version != null && $Object.hasOwnProperty.call(m, "version")) {
+                d.version = m.version;
+            }
+            if (m.namespace != null && $Object.hasOwnProperty.call(m, "namespace")) {
+                d.namespace = m.namespace;
+            }
+            if (m.timestamp != null && $Object.hasOwnProperty.call(m, "timestamp")) {
+                if (typeof $BigInt !== "undefined" && o.longs === $BigInt)
+                    d.timestamp = typeof m.timestamp === "number" ? $BigInt(m.timestamp) : $util.Long.fromBits(m.timestamp.low >>> 0, m.timestamp.high >>> 0, true).toBigInt();
+                else if (typeof m.timestamp === "number")
+                    d.timestamp = o.longs === $String ? $String(m.timestamp) : m.timestamp;
+                else
+                    d.timestamp = o.longs === $String ? $util.Long.prototype.toString.call(m.timestamp) : o.longs === $Number ? new $util.LongBits(m.timestamp.low >>> 0, m.timestamp.high >>> 0).toNumber(true) : m.timestamp;
+            }
+            if (m.epoch != null && $Object.hasOwnProperty.call(m, "epoch")) {
+                d.epoch = $root.proto.Epoch.toObject(m.epoch, o, q + 1);
+            }
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest")) {
+                d.digest = o.bytes === $String ? $util.base64.encode(m.digest, 0, m.digest.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.digest) : m.digest;
+            }
+            return d;
+        };
+
+        SignatureMessage.prototype.toJSON = function() {
+            return SignatureMessage.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        SignatureMessage.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.SignatureMessage";
+        };
+
+        return SignatureMessage;
+    })();
+
+    proto.SignatureResponse = (function() {
+
+        const SignatureResponse = function (p) {
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        SignatureResponse.prototype.message = null;
+        SignatureResponse.prototype.signature = null;
+        SignatureResponse.prototype.keyId = null;
+        SignatureResponse.prototype.serializedMessage = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureResponse.prototype, "_message", {
+            get: $util.oneOfGetter($oneOfFields = ["message"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureResponse.prototype, "_signature", {
+            get: $util.oneOfGetter($oneOfFields = ["signature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureResponse.prototype, "_keyId", {
+            get: $util.oneOfGetter($oneOfFields = ["keyId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SignatureResponse.prototype, "_serializedMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["serializedMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        SignatureResponse.create = function(properties) {
+            return new SignatureResponse(properties);
+        };
+
+        SignatureResponse.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.message != null && $Object.hasOwnProperty.call(m, "message"))
+                $root.proto.SignatureMessage.encode(m.message, w.uint32(10).fork(), q + 1).ldelim();
+            if (m.signature != null && $Object.hasOwnProperty.call(m, "signature"))
+                w.uint32(18).bytes(m.signature);
+            if (m.keyId != null && $Object.hasOwnProperty.call(m, "keyId"))
+                w.uint32(24).uint32(m.keyId);
+            if (m.serializedMessage != null && $Object.hasOwnProperty.call(m, "serializedMessage"))
+                w.uint32(34).bytes(m.serializedMessage);
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        SignatureResponse.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.SignatureResponse();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.message = $root.proto.SignatureMessage.decode(r, r.size(), $undefined, q + 1, m.message);
+                        m._message = "message";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.signature = r.bytes();
+                        m._signature = "signature";
+                        continue;
+                    }
+                case 3: {
+                        if (u !== 0)
+                            break;
+                        m.keyId = r.uint32();
+                        m._keyId = "keyId";
+                        continue;
+                    }
+                case 4: {
+                        if (u !== 2)
+                            break;
+                        m.serializedMessage = r.bytes();
+                        m._serializedMessage = "serializedMessage";
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        SignatureResponse.fromObject = function (d, q) {
+            if (d instanceof $root.proto.SignatureResponse)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.SignatureResponse: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.SignatureResponse();
+            if (d.message != null) {
+                if (!$util.isObject(d.message))
+                    throw $TypeError(".proto.SignatureResponse.message: object expected");
+                m.message = $root.proto.SignatureMessage.fromObject(d.message, q + 1);
+            }
+            if (d.signature != null) {
+                if (typeof d.signature === "string")
+                    $util.base64.decode(d.signature, m.signature = $util.newBuffer($util.base64.length(d.signature)), 0);
+                else if (d.signature.length >= 0)
+                    m.signature = d.signature;
+            }
+            if (d.keyId != null) {
+                m.keyId = d.keyId >>> 0;
+            }
+            if (d.serializedMessage != null) {
+                if (typeof d.serializedMessage === "string")
+                    $util.base64.decode(d.serializedMessage, m.serializedMessage = $util.newBuffer($util.base64.length(d.serializedMessage)), 0);
+                else if (d.serializedMessage.length >= 0)
+                    m.serializedMessage = d.serializedMessage;
+            }
+            return m;
+        };
+
+        SignatureResponse.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (m.message != null && $Object.hasOwnProperty.call(m, "message")) {
+                d.message = $root.proto.SignatureMessage.toObject(m.message, o, q + 1);
+            }
+            if (m.signature != null && $Object.hasOwnProperty.call(m, "signature")) {
+                d.signature = o.bytes === $String ? $util.base64.encode(m.signature, 0, m.signature.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.signature) : m.signature;
+            }
+            if (m.keyId != null && $Object.hasOwnProperty.call(m, "keyId")) {
+                d.keyId = m.keyId;
+            }
+            if (m.serializedMessage != null && $Object.hasOwnProperty.call(m, "serializedMessage")) {
+                d.serializedMessage = o.bytes === $String ? $util.base64.encode(m.serializedMessage, 0, m.serializedMessage.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.serializedMessage) : m.serializedMessage;
+            }
+            return d;
+        };
+
+        SignatureResponse.prototype.toJSON = function() {
+            return SignatureResponse.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        SignatureResponse.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.SignatureResponse";
+        };
+
+        return SignatureResponse;
+    })();
+
+    proto.TransparentArtifact = (function() {
+
+        const TransparentArtifact = function (p) {
+            this.refVal = [];
+            if (p)
+                for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        };
+
+        TransparentArtifact.prototype.artifactType = null;
+        TransparentArtifact.prototype.digest = null;
+        TransparentArtifact.prototype.refVal = $util.emptyArray;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TransparentArtifact.prototype, "_artifactType", {
+            get: $util.oneOfGetter($oneOfFields = ["artifactType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TransparentArtifact.prototype, "_digest", {
+            get: $util.oneOfGetter($oneOfFields = ["digest"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        TransparentArtifact.create = function(properties) {
+            return new TransparentArtifact(properties);
+        };
+
+        TransparentArtifact.encode = function (m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (m.artifactType != null && $Object.hasOwnProperty.call(m, "artifactType"))
+                w.uint32(10).string(m.artifactType);
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest"))
+                w.uint32(18).bytes(m.digest);
+            if (m.refVal != null && m.refVal.length) {
+                for (var i = 0; i < m.refVal.length; ++i)
+                    $root.proto.ReferenceValue.encode(m.refVal[i], w.uint32(26).fork(), q + 1).ldelim();
+            }
+            if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                for (var i = 0; i < m.$unknowns.length; ++i)
+                    w.raw(m.$unknowns[i]);
+            return w;
+        };
+
+        TransparentArtifact.decode = function (r, l, z, q, g) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (q === $undefined)
+                q = 0;
+            if (q > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var c, m;
+            if (l === $undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw $RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = g || new $root.proto.TransparentArtifact();
+            while (r.pos < c) {
+                var s = r.pos;
+                var t = r.tag();
+                if (t === z) {
+                    z = $undefined;
+                    break;
+                }
+                var u = t & 7;
+                switch (t >>>= 3) {
+                case 1: {
+                        if (u !== 2)
+                            break;
+                        m.artifactType = r.stringVerify();
+                        m._artifactType = "artifactType";
+                        continue;
+                    }
+                case 2: {
+                        if (u !== 2)
+                            break;
+                        m.digest = r.bytes();
+                        m._digest = "digest";
+                        continue;
+                    }
+                case 3: {
+                        if (u !== 2)
+                            break;
+                        if (!(m.refVal && m.refVal.length))
+                            m.refVal = [];
+                        m.refVal.push($root.proto.ReferenceValue.decode(r, r.size(), $undefined, q + 1));
+                        continue;
+                    }
+                }
+                r.skipType(u, q, t);
+                if (!r.discardUnknown) {
+                    $util.makeProp(m, "$unknowns", false);
+                    (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                }
+            }
+            if (l !== $undefined) {
+                if (r.pos !== c)
+                    throw $RangeError("index out of range");
+                r.len = l;
+            }
+            if (z !== $undefined)
+                throw $Error("missing end group");
+            return m;
+        };
+
+        TransparentArtifact.fromObject = function (d, q) {
+            if (d instanceof $root.proto.TransparentArtifact)
+                return d;
+            if (!$util.isObject(d))
+                throw $TypeError(".proto.TransparentArtifact: object expected");
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var m = new $root.proto.TransparentArtifact();
+            if (d.artifactType != null) {
+                m.artifactType = $String(d.artifactType);
+            }
+            if (d.digest != null) {
+                if (typeof d.digest === "string")
+                    $util.base64.decode(d.digest, m.digest = $util.newBuffer($util.base64.length(d.digest)), 0);
+                else if (d.digest.length >= 0)
+                    m.digest = d.digest;
+            }
+            if (d.refVal) {
+                if (!$Array.isArray(d.refVal))
+                    throw $TypeError(".proto.TransparentArtifact.refVal: array expected");
+                m.refVal = $Array(d.refVal.length);
+                for (var i = 0; i < d.refVal.length; ++i) {
+                    if (!$util.isObject(d.refVal[i]))
+                        throw $TypeError(".proto.TransparentArtifact.refVal: object expected");
+                    m.refVal[i] = $root.proto.ReferenceValue.fromObject(d.refVal[i], q + 1);
+                }
+            }
+            return m;
+        };
+
+        TransparentArtifact.toObject = function (m, o, q) {
+            if (!o)
+                o = {};
+            if (q === $undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var d = {};
+            if (o.arrays || o.defaults) {
+                d.refVal = [];
+            }
+            if (m.artifactType != null && $Object.hasOwnProperty.call(m, "artifactType")) {
+                d.artifactType = m.artifactType;
+            }
+            if (m.digest != null && $Object.hasOwnProperty.call(m, "digest")) {
+                d.digest = o.bytes === $String ? $util.base64.encode(m.digest, 0, m.digest.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.digest) : m.digest;
+            }
+            if (m.refVal && m.refVal.length) {
+                d.refVal = $Array(m.refVal.length);
+                for (var j = 0; j < m.refVal.length; ++j) {
+                    d.refVal[j] = $root.proto.ReferenceValue.toObject(m.refVal[j], o, q + 1);
+                }
+            }
+            return d;
+        };
+
+        TransparentArtifact.prototype.toJSON = function() {
+            return TransparentArtifact.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        TransparentArtifact.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TransparentArtifact";
+        };
+
+        return TransparentArtifact;
+    })();
+
     return proto;
 })();
 

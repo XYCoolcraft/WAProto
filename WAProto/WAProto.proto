@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1061336173
+/// WhatsApp Version: 2.3000.1061348208
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -10037,4 +10037,56 @@ message WasaPairingSuiteOffer {
     optional bytes classicalPublicKey = 2;
     optional bytes pqPublicKey = 3;
     optional bytes pqKeyHash = 4;
+}
+
+message AAD {
+    optional uint64 timestamp = 1;
+}
+
+message CloudflareSignatureResponse {
+    optional bytes signature = 1;
+    optional uint32 keyId = 2;
+    optional bytes serializedMessage = 3;
+}
+
+message Epoch {
+    optional uint64 inner = 1;
+}
+
+message MetaBtProof {
+    optional bytes checkpoint = 1;
+    optional uint64 leafIndex = 2;
+    optional uint64 treeSize = 3;
+    repeated bytes auditPath = 4;
+    optional string namespace = 5;
+    optional bytes digest = 6;
+    optional bytes aad = 7;
+}
+
+message ReferenceValue {
+    oneof refVal {
+        CloudflareSignatureResponse cloudflareProof = 1;
+        MetaBtProof metaBtProof = 2;
+    }
+}
+
+message SignatureMessage {
+    optional uint32 version = 1;
+    optional string namespace = 2;
+    optional uint64 timestamp = 3;
+    optional Epoch epoch = 4;
+    optional bytes digest = 5;
+}
+
+message SignatureResponse {
+    optional SignatureMessage message = 1;
+    optional bytes signature = 2;
+    optional uint32 keyId = 3;
+    optional bytes serializedMessage = 4;
+}
+
+message TransparentArtifact {
+    optional string artifactType = 1;
+    optional bytes digest = 2;
+    repeated ReferenceValue refVal = 3;
 }

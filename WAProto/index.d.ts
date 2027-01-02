@@ -36006,4 +36006,253 @@ export namespace proto {
         }
         type $Shape = proto.WasaPairingSuiteOffer.$Properties;
     }
+
+    interface IAAD extends proto.AAD.$Properties {
+    }
+
+    class AAD {
+        constructor(p?: proto.AAD.$Properties);
+        $unknowns?: Uint8Array[];
+        timestamp?: (number|Long|null);
+        static create(properties: proto.AAD.$Shape): proto.AAD & proto.AAD.$Shape;
+        static create(properties?: proto.AAD.$Properties): proto.AAD;
+        static encode(m: proto.AAD.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.AAD & proto.AAD.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.AAD;
+        static toObject(m: proto.AAD, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AAD {
+        interface $Properties {
+            timestamp?: (number|Long|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.AAD.$Properties;
+    }
+
+    interface ICloudflareSignatureResponse extends proto.CloudflareSignatureResponse.$Properties {
+    }
+
+    class CloudflareSignatureResponse {
+        constructor(p?: proto.CloudflareSignatureResponse.$Properties);
+        $unknowns?: Uint8Array[];
+        signature?: (Uint8Array|null);
+        keyId?: (number|null);
+        serializedMessage?: (Uint8Array|null);
+        static create(properties: proto.CloudflareSignatureResponse.$Shape): proto.CloudflareSignatureResponse & proto.CloudflareSignatureResponse.$Shape;
+        static create(properties?: proto.CloudflareSignatureResponse.$Properties): proto.CloudflareSignatureResponse;
+        static encode(m: proto.CloudflareSignatureResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.CloudflareSignatureResponse & proto.CloudflareSignatureResponse.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.CloudflareSignatureResponse;
+        static toObject(m: proto.CloudflareSignatureResponse, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CloudflareSignatureResponse {
+        interface $Properties {
+            signature?: (Uint8Array|null);
+            keyId?: (number|null);
+            serializedMessage?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.CloudflareSignatureResponse.$Properties;
+    }
+
+    interface IEpoch extends proto.Epoch.$Properties {
+    }
+
+    class Epoch {
+        constructor(p?: proto.Epoch.$Properties);
+        $unknowns?: Uint8Array[];
+        inner?: (number|Long|null);
+        static create(properties: proto.Epoch.$Shape): proto.Epoch & proto.Epoch.$Shape;
+        static create(properties?: proto.Epoch.$Properties): proto.Epoch;
+        static encode(m: proto.Epoch.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Epoch & proto.Epoch.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.Epoch;
+        static toObject(m: proto.Epoch, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace Epoch {
+        interface $Properties {
+            inner?: (number|Long|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.Epoch.$Properties;
+    }
+
+    interface IMetaBtProof extends proto.MetaBtProof.$Properties {
+    }
+
+    class MetaBtProof {
+        constructor(p?: proto.MetaBtProof.$Properties);
+        $unknowns?: Uint8Array[];
+        checkpoint?: (Uint8Array|null);
+        leafIndex?: (number|Long|null);
+        treeSize?: (number|Long|null);
+        auditPath: Uint8Array[];
+        namespace?: (string|null);
+        digest?: (Uint8Array|null);
+        aad?: (Uint8Array|null);
+        static create(properties: proto.MetaBtProof.$Shape): proto.MetaBtProof & proto.MetaBtProof.$Shape;
+        static create(properties?: proto.MetaBtProof.$Properties): proto.MetaBtProof;
+        static encode(m: proto.MetaBtProof.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MetaBtProof & proto.MetaBtProof.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.MetaBtProof;
+        static toObject(m: proto.MetaBtProof, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MetaBtProof {
+        interface $Properties {
+            checkpoint?: (Uint8Array|null);
+            leafIndex?: (number|Long|null);
+            treeSize?: (number|Long|null);
+            auditPath?: (Uint8Array[]|null);
+            namespace?: (string|null);
+            digest?: (Uint8Array|null);
+            aad?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.MetaBtProof.$Properties;
+    }
+
+    interface IReferenceValue extends proto.ReferenceValue.$Properties {
+    }
+
+    class ReferenceValue {
+        constructor(p?: proto.ReferenceValue.$Properties);
+        $unknowns?: Uint8Array[];
+        cloudflareProof?: (proto.CloudflareSignatureResponse.$Properties|null);
+        metaBtProof?: (proto.MetaBtProof.$Properties|null);
+        refVal?: ("cloudflareProof"|"metaBtProof");
+        static create(properties: proto.ReferenceValue.$Shape): proto.ReferenceValue & proto.ReferenceValue.$Shape;
+        static create(properties?: proto.ReferenceValue.$Properties): proto.ReferenceValue;
+        static encode(m: proto.ReferenceValue.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.ReferenceValue & proto.ReferenceValue.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.ReferenceValue;
+        static toObject(m: proto.ReferenceValue, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ReferenceValue {
+        interface $Properties {
+            cloudflareProof?: (proto.CloudflareSignatureResponse.$Properties|null);
+            metaBtProof?: (proto.MetaBtProof.$Properties|null);
+            refVal?: ("cloudflareProof"|"metaBtProof");
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = {
+          cloudflareProof?: proto.CloudflareSignatureResponse.$Shape|null;
+          metaBtProof?: proto.MetaBtProof.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ refVal?: undefined; cloudflareProof?: null; metaBtProof?: null }|{ refVal?: "cloudflareProof"; cloudflareProof: proto.CloudflareSignatureResponse.$Shape; metaBtProof?: null }|{ refVal?: "metaBtProof"; cloudflareProof?: null; metaBtProof: proto.MetaBtProof.$Shape })
+        );
+    }
+
+    interface ISignatureMessage extends proto.SignatureMessage.$Properties {
+    }
+
+    class SignatureMessage {
+        constructor(p?: proto.SignatureMessage.$Properties);
+        $unknowns?: Uint8Array[];
+        version?: (number|null);
+        namespace?: (string|null);
+        timestamp?: (number|Long|null);
+        epoch?: (proto.Epoch.$Properties|null);
+        digest?: (Uint8Array|null);
+        static create(properties: proto.SignatureMessage.$Shape): proto.SignatureMessage & proto.SignatureMessage.$Shape;
+        static create(properties?: proto.SignatureMessage.$Properties): proto.SignatureMessage;
+        static encode(m: proto.SignatureMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SignatureMessage & proto.SignatureMessage.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.SignatureMessage;
+        static toObject(m: proto.SignatureMessage, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace SignatureMessage {
+        interface $Properties {
+            version?: (number|null);
+            namespace?: (string|null);
+            timestamp?: (number|Long|null);
+            epoch?: (proto.Epoch.$Properties|null);
+            digest?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.SignatureMessage.$Properties;
+    }
+
+    interface ISignatureResponse extends proto.SignatureResponse.$Properties {
+    }
+
+    class SignatureResponse {
+        constructor(p?: proto.SignatureResponse.$Properties);
+        $unknowns?: Uint8Array[];
+        message?: (proto.SignatureMessage.$Properties|null);
+        signature?: (Uint8Array|null);
+        keyId?: (number|null);
+        serializedMessage?: (Uint8Array|null);
+        static create(properties: proto.SignatureResponse.$Shape): proto.SignatureResponse & proto.SignatureResponse.$Shape;
+        static create(properties?: proto.SignatureResponse.$Properties): proto.SignatureResponse;
+        static encode(m: proto.SignatureResponse.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SignatureResponse & proto.SignatureResponse.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.SignatureResponse;
+        static toObject(m: proto.SignatureResponse, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace SignatureResponse {
+        interface $Properties {
+            message?: (proto.SignatureMessage.$Properties|null);
+            signature?: (Uint8Array|null);
+            keyId?: (number|null);
+            serializedMessage?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.SignatureResponse.$Properties;
+    }
+
+    interface ITransparentArtifact extends proto.TransparentArtifact.$Properties {
+    }
+
+    class TransparentArtifact {
+        constructor(p?: proto.TransparentArtifact.$Properties);
+        $unknowns?: Uint8Array[];
+        artifactType?: (string|null);
+        digest?: (Uint8Array|null);
+        refVal: proto.ReferenceValue.$Properties[];
+        static create(properties: proto.TransparentArtifact.$Shape): proto.TransparentArtifact & proto.TransparentArtifact.$Shape;
+        static create(properties?: proto.TransparentArtifact.$Properties): proto.TransparentArtifact;
+        static encode(m: proto.TransparentArtifact.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.TransparentArtifact & proto.TransparentArtifact.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.TransparentArtifact;
+        static toObject(m: proto.TransparentArtifact, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparentArtifact {
+        interface $Properties {
+            artifactType?: (string|null);
+            digest?: (Uint8Array|null);
+            refVal?: (proto.ReferenceValue.$Properties[]|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = {
+          artifactType?: string|null;
+          digest?: Uint8Array|null;
+          refVal?: proto.ReferenceValue.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
 }
